@@ -15,3 +15,7 @@ class PrinterResponseSchema(BaseModel):
     usuario_id: uuid.UUID
     filamentos_aceitos: list[uuid.UUID]
     status: StatusPrinter
+
+    altura: int
+    largura: int
+    profundidade: int

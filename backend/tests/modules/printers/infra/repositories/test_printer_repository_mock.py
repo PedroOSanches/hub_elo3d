@@ -15,6 +15,9 @@ def make_printer(usuario_id=None, apelido="AD5X 1") -> Printer:
         modelo="Flashforge AD5X",
         tecnologia_impressao="FDM",
         usuario_id=usuario_id or uuid4(),
+        altura=100,
+        largura=100,
+        profundidade=100,
     )
 
 

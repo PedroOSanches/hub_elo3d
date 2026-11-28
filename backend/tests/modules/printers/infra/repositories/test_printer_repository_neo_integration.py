@@ -43,6 +43,10 @@ def printer(connection):
         tecnologia_impressao='FDM',
         usuario_id=user_id,
         filamentos_aceitos=[filament_id],
+
+        largura=100,
+        altura=100,
+        profundidade=100
     )
 
     # remove impressora, usuário e filamento de teste

@@ -16,6 +16,9 @@ class PrinterModel(BaseModel):
     usuario_id: UUID
     filamentos_aceitos: list[UUID]
     status: str
+    largura: int
+    altura: int
+    profundidade: int
 
     @classmethod
     def from_entity(cls, entity: Printer) -> PrinterModel:
@@ -27,6 +30,9 @@ class PrinterModel(BaseModel):
             usuario_id=entity.usuario_id,
             filamentos_aceitos=list(entity.filamentos_aceitos),
             status=entity.status.value,
+            largura=entity.largura,
+            altura=entity.altura,
+            profundidade=entity.profundidade,
         )
 
     def to_entity(self) -> Printer:
@@ -38,4 +44,7 @@ class PrinterModel(BaseModel):
             usuario_id=self.usuario_id,
             filamentos_aceitos=list(self.filamentos_aceitos),
             status=StatusPrinter(self.status),
+            largura=self.largura,
+            altura=self.altura,
+            profundidade=self.profundidade,
         )

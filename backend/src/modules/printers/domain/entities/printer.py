@@ -16,6 +16,10 @@ class Printer(BaseModel):
     filamentos_aceitos: list[UUID] = Field(default_factory=list)
     status: StatusPrinter = StatusPrinter.DISPONIVEL
 
+    largura: int
+    altura: int
+    profundidade: int
+
     @field_validator("filamentos_aceitos")
     @classmethod
     def _sem_duplicados(cls, v: list[int]) -> list[int]:

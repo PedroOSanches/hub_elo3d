@@ -4,3 +4,9 @@
 *.pyc
 __pycache__/
 .vscode/
+
+.vercel
+.env*
+
+*/package-lock.json
+node_modules/

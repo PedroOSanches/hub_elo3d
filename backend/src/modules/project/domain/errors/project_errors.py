@@ -15,6 +15,10 @@ class PrinterNotOwnedByUserError(BaseError):
 class PrinterNotAvailableError(BaseError):
     def __init__(self) -> None:
         super().__init__("Printer is not available")
+        
+class NoProjectsAvailable(NotFoundError):
+    def __init__(self):
+        super().__init__("No projects available for recommendation.")
 
 class ProjectStatusConflictError(ValueError):
     pass

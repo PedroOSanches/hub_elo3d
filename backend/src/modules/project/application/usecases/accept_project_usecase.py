@@ -1,16 +1,16 @@
 from uuid import UUID
 
-from src.modules.project.domain.repositories.project_repository_interface import (
-    IProjectRepository,
-)
+from src.modules.printers.domain.entities.status_printer import StatusPrinter
 from src.modules.printers.domain.repositories.i_printer_repository import (
     IPrinterRepository,
 )
 from src.modules.project.domain.enums.order_status_enum import OrderStatus
-from src.modules.printers.domain.entities.status_printer import StatusPrinter
 from src.modules.project.domain.errors.project_errors import (
+    PrinterNotAvailableError,
     PrinterNotOwnedByUserError,
-    PrinterNotAvailableError
+)
+from src.modules.project.domain.repositories.project_repository_interface import (
+    IProjectRepository,
 )
 
 

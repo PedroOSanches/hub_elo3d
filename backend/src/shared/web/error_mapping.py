@@ -1,10 +1,10 @@
 from src.shared.errors.controller_error import MissingParameters, WrongTypeParameter
 from src.shared.errors.domain_error import EntitieError, UnauthorizedAction
 from src.shared.errors.usecase_error import (
+    ConflictError,
     DuplicatedError,
     ForbiddenAction,
     NotFoundError,
-    ConflictError,
     UnprocessableEntity,
 )
 

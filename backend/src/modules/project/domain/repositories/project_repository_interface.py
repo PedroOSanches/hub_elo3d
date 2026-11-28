@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
 from uuid import UUID
 
-from src.modules.project.domain.entities.project import Project
 from src.modules.printers.domain.entities.printer import Printer
+from src.modules.project.domain.entities.project import Project
 
 
 class IProjectRepository(ABC):

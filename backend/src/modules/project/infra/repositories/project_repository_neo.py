@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from src.modules.printers.domain.entities.printer import Printer
 from src.modules.project.domain.entities.project import Project
 from src.modules.project.domain.errors.project_errors import (
     NoProjectsAvailable,
@@ -11,7 +12,6 @@ from src.modules.project.domain.repositories.project_repository_interface import
 from src.modules.project.infra.dto.project_dto import ProjectDTO
 from src.shared.environments.neo4j_connection_factory import Neo4JConnectionFactory
 from src.shared.errors.database_error import DatabaseError
-from src.modules.printers.domain.entities.printer import Printer
 
 
 class ProjectRepositoryNeo(IProjectRepository):

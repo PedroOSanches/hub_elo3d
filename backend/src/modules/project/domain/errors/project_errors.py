@@ -1,9 +1,9 @@
 from uuid import UUID
 
 from src.shared.errors.usecase_error import (
-    NotFoundError,
+    ConflictError,
     ForbiddenAction,
-    ConflictError
+    NotFoundError,
 )
 
 

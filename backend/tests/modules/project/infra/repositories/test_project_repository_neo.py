@@ -6,15 +6,19 @@ from pytest import fixture, raises
 
 from src.modules.project.domain.entities.project import Project
 from src.modules.project.domain.entities.project_file import ProjectFile
-from src.modules.project.domain.repositories.project_repository_interface import IProjectRepository
-from src.modules.project.infra.repositories.project_repository_neo import ProjectRepositoryNeo
-from src.shared.errors.database_error import DatabaseError
+from src.modules.project.domain.enums.order_status_enum import OrderStatus
 from src.modules.project.domain.errors.project_errors import (
     NoProjectsAvailable,
     ProjectNotFoundError,
 )
+from src.modules.project.domain.repositories.project_repository_interface import (
+    IProjectRepository,
+)
 from src.modules.project.infra.dto.project_dto import ProjectDTO
-from src.modules.project.domain.enums.order_status_enum import OrderStatus
+from src.modules.project.infra.repositories.project_repository_neo import (
+    ProjectRepositoryNeo,
+)
+from src.shared.errors.database_error import DatabaseError
 
 
 @fixture
@@ -271,6 +275,43 @@ def test_get_all_projects_recovers_filament_relationship(
 
     assert "USES_FILAMENT" in query
     assert "filament" in query
+
+def test_get_all_projects_without_user_does_not_filter(repo, transaction):
+    transaction.run.return_value = []
+
+    repo.get_all_projects()
+
+    args, kwargs = transaction.run.call_args
+
+    assert "HAS_PRINTER" not in args[0]
+    assert "user_id" not in kwargs
+
+def test_get_all_projects_by_user_filters_in_query(
+    repo, project, transaction
+):
+    user_id = uuid7()
+    project_data, files_data, statuses_data = (
+        ProjectDTO.entity_to_dict(project)
+    )
+    record = Mock()
+    record.data.return_value = {
+        "project": project_data,
+        "filament": {"filament_id": str(project.filament_id)},
+        "files": files_data,
+        "statuses": statuses_data
+    }
+    transaction.run.return_value = [record]
+
+    result = repo.get_all_projects(user_id)
+
+    assert result == [project]
+
+    args, kwargs = transaction.run.call_args
+
+    assert "HAS_PRINTER" in args[0]
+    assert "USE_PRINTER" in args[0]
+    assert "u.user_id = $user_id" in args[0]
+    assert kwargs["user_id"] == str(user_id)
 
 def test_get_all_projects_empty(
     repo, transaction

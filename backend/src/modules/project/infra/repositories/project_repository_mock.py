@@ -16,6 +16,11 @@ class ProjectRepositoryMock(IProjectRepository):
 
     def __init__(self):
         self.projects: dict[UUID, Project] = {}
+        # no banco isso é o relacionamento User <- HAS_PRINTER - Printer
+        self.printers_by_user: dict[UUID, set[UUID]] = {}
+
+    def add_user_printer(self, user_id: UUID, printer_id: UUID) -> None:
+        self.printers_by_user.setdefault(user_id, set()).add(printer_id)
 
     def create_project(self, project: Project) -> Project:
         self.projects[project.id] = project
@@ -29,8 +34,14 @@ class ProjectRepositoryMock(IProjectRepository):
 
         return project
 
-    def get_all_projects(self) -> list[Project]:
-        return list(self.projects.values())
+    def get_all_projects(self, user_id: UUID | None = None) -> list[Project]:
+        projects = list(self.projects.values())
+
+        if user_id is None:
+            return projects
+
+        printers = self.printers_by_user.get(user_id, set())
+        return [p for p in projects if p.printer_id in printers]
 
     def update_project(
         self,

@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, status
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from src.modules.project.application.controllers.get_all_projects_controller import (
     GetAllProjectsController,
@@ -20,12 +22,27 @@ def get_get_all_projects_dependencies() -> GetAllProjectsController:
 
     return controller
 
+def get_get_all_projects_user(request: Request) -> tuple[UUID, str]:
+    current_user = getattr(request.state, "current_user", None)
+
+    if not isinstance(current_user, dict):
+        raise HTTPException(status_code=401, detail="Usuário não autenticado")
+
+    try:
+        return UUID(current_user["user_id"]), str(current_user["role"])
+    except (KeyError, ValueError, TypeError):
+        raise HTTPException(
+            status_code=401, detail="Usuário não autenticado"
+        ) from None
+
 @get_all_projects_router.get(
     "/get_all",
     status_code=status.HTTP_200_OK,
     response_model=GetAllProjectsResponseSchema
 )
 async def get_all_projects(
-    controller: GetAllProjectsController = Depends(get_get_all_projects_dependencies)
+    controller: GetAllProjectsController = Depends(get_get_all_projects_dependencies),
+    current_user: tuple[UUID, str] = Depends(get_get_all_projects_user)
 ):
-    return controller()
+    user_id, role = current_user
+    return controller(user_id, role)

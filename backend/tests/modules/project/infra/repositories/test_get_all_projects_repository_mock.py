@@ -59,3 +59,21 @@ class TestGetAllProjectsRepositoryMock:
 
         assert len(response) == 1
         assert response[0] is valid_project
+
+    def test_get_all_projects_by_user_returns_only_user_printers(self, repo, valid_project):
+        user_id, printer_id = uuid4(), uuid4()
+        mine = valid_project.model_copy(update={"printer_id": printer_id})
+        other = valid_project.model_copy(update={"id": uuid4(), "printer_id": uuid4()})
+        no_printer = valid_project.model_copy(update={"id": uuid4()})
+
+        for project in [mine, other, no_printer]:
+            repo.create_project(project)
+        repo.add_user_printer(user_id, printer_id)
+
+        assert repo.get_all_projects(user_id) == [mine]
+        assert len(repo.get_all_projects()) == 3
+
+    def test_get_all_projects_by_user_without_printers(self, repo, valid_project):
+        repo.create_project(valid_project)
+
+        assert repo.get_all_projects(uuid4()) == []

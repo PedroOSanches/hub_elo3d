@@ -113,10 +113,23 @@ class ProjectRepositoryNeo(IProjectRepository):
         )
 
     def get_all_projects(
-        self
+        self,
+        user_id: UUID | None = None
     ) -> list[Project]:
-        query = """
-            MATCH (p:Project)
+        # com user_id, a consulta já começa pelas impressoras do usuário
+        if user_id is None:
+            match_projects = "MATCH (p:Project)"
+            params = {}
+        else:
+            match_projects = """
+            MATCH (u:User)<-[:HAS_PRINTER]-(:Printer)<-[:USE_PRINTER]-(p:Project)
+            WHERE u.user_id = $user_id
+            WITH DISTINCT p
+            """
+            params = {"user_id": str(user_id)}
+
+        query = f"""
+            {match_projects}
 
             OPTIONAL MATCH (p)-[:USES_FILAMENT]->(filament:Filament)
             WITH p, filament
@@ -138,7 +151,7 @@ class ProjectRepositoryNeo(IProjectRepository):
             results = self.connection_factory.execute_read(
                 lambda tx: [
                     result.data()
-                    for result in tx.run(query)
+                    for result in tx.run(query, **params)
                 ]
             )
         except Exception as e:

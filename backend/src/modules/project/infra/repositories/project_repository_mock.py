@@ -10,6 +10,7 @@ from src.modules.project.domain.errors.project_errors import ProjectNotFoundErro
 from src.modules.project.domain.repositories.project_repository_interface import (
     IProjectRepository,
 )
+from src.modules.printers.domain.entities.printer import Printer
 
 
 class ProjectRepositoryMock(IProjectRepository):
@@ -54,6 +55,12 @@ class ProjectRepositoryMock(IProjectRepository):
         deleted_project = self.projects.pop(project_id)
 
         return deleted_project
+
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        if project.id not in self.projects:
+            raise ProjectNotFoundError(project.id)
+
+        self.projects[project.id] = project
     
     def available_projects(self, user_id: UUID) -> list[Project]:
         return [

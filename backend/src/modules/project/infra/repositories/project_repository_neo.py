@@ -11,6 +11,7 @@ from src.modules.project.domain.repositories.project_repository_interface import
 from src.modules.project.infra.dto.project_dto import ProjectDTO
 from src.shared.environments.neo4j_connection_factory import Neo4JConnectionFactory
 from src.shared.errors.database_error import DatabaseError
+from src.modules.printers.domain.entities.printer import Printer
 
 
 class ProjectRepositoryNeo(IProjectRepository):
@@ -289,6 +290,49 @@ class ProjectRepositoryNeo(IProjectRepository):
             statuses_data=data["statuses"],
             filament_data=data["filament"]
         )
+
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        query = """
+            MATCH (pr:Project {id: $project_id})
+            MATCH (pt:Printer {id: $printer_id})
+
+            OPTIONAL MATCH (pr)-[:HAS_STATUS]->(old:ProjectStatus)
+            WITH pr, pt, collect(old) AS old_statuses
+
+            FOREACH (old IN old_statuses |
+                DETACH DELETE old
+            )
+
+            SET pt.status = $printer_status
+
+            MERGE (pr)-[:USE_PRINTER]->(pt)
+
+            FOREACH (status IN $statuses |
+                CREATE (s:ProjectStatus)
+                SET s = status
+                CREATE (pr)-[:HAS_STATUS]->(s)
+            )
+
+            RETURN pr
+        """
+
+        _, _, statuses_data = ProjectDTO.entity_to_dict(project)
+
+        try:
+            result = self.connection_factory.execute_write(
+                lambda tx: tx.run(
+                    query,
+                    project_id=str(project.id),
+                    printer_id=str(printer.id),
+                    printer_status=printer.status.value,
+                    statuses=statuses_data,
+                ).single()
+            )
+        except Exception as e:
+            raise DatabaseError() from e
+
+        if result is None:
+            raise ProjectNotFoundError(project.id)
 
     def available_projects(self, user_id: UUID) -> list[Project]:
         query = """

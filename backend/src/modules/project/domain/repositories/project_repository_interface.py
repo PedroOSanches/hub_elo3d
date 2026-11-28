@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from uuid import UUID
 
 from src.modules.project.domain.entities.project import Project
+from src.modules.printers.domain.entities.printer import Printer
 
 
 class IProjectRepository(ABC):
@@ -35,3 +36,7 @@ class IProjectRepository(ABC):
         Retorna projetos que o usuário tem capacidade de produzir
         """
         pass
+
+    @abstractmethod
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        raise NotImplementedError

@@ -4,6 +4,7 @@ from src.shared.errors.usecase_error import (
     DuplicatedError,
     ForbiddenAction,
     NotFoundError,
+    ConflictError,
     UnprocessableEntity,
 )
 
@@ -13,6 +14,7 @@ ERROR_STATUS_CODES = {
     UnauthorizedAction: 401,
     ForbiddenAction: 403,
     NotFoundError: 404,
+    ConflictError: 409,
     EntitieError: 406,
     DuplicatedError: 409,
     UnprocessableEntity: 422

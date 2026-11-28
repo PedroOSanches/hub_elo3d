@@ -13,6 +13,10 @@ from src.modules.printers.domain.entities.status_printer import StatusPrinter
 from src.modules.project.application.usecases.accept_project_usecase import (
     AcceptProjectUsecase
 )
+from src.modules.project.domain.errors.project_errors import (
+    PrinterNotOwnedByUserError,
+    PrinterNotAvailableError
+)
 
 
 def test_accept_project_successfully():
@@ -32,7 +36,9 @@ def test_accept_project_successfully():
         files=[
             ProjectFile(
                 title="Modelo 3D",
-                file_url="https://example.com/model.stl",
+                object_key="projects/mock_ortese_craniana/01a1fa0d-bcb1-73ab-8108-733b38b4bad2.stl",
+                size=123,
+                content_type="model/stl",
             )
         ],
     )
@@ -47,10 +53,6 @@ def test_accept_project_successfully():
 
     project_repository.get_project.return_value = project
     printer_repository.get_printer.return_value = printer
-
-    from src.modules.project.application.usecases.accept_project_usecase import (
-        AcceptProjectUsecase,
-    )
 
     usecase = AcceptProjectUsecase(
         project_repository,
@@ -90,7 +92,9 @@ def test_cannot_accept_project_with_unavailable_printer(status):
         files=[
             ProjectFile(
                 title="Modelo 3D",
-                file_url="https://example.com/model.stl",
+                object_key="projects/mock_ortese_craniana/01a1fa0d-bcb1-73ab-8108-733b38b4bad2.stl",
+                size=123,
+                content_type="model/stl",
             )
         ],
     )
@@ -111,7 +115,7 @@ def test_cannot_accept_project_with_unavailable_printer(status):
         printer_repository,
     )
 
-    with raises(ValueError):
+    with raises(PrinterNotAvailableError):
         usecase(
             project_id=project.id,
             printer_id=printer.id,
@@ -135,7 +139,9 @@ def test_cannot_accept_printer_owned_by_another_user():
         files=[
             ProjectFile(
                 title="Modelo 3D",
-                file_url="https://example.com/model.stl",
+                object_key="projects/mock_ortese_craniana/01a1fa0d-bcb1-73ab-8108-733b38b4bad2.stl",
+                size=123,
+                content_type="model/stl",
             )
         ],
     )
@@ -156,7 +162,7 @@ def test_cannot_accept_printer_owned_by_another_user():
         printer_repository,
     )
 
-    with raises(ValueError):
+    with raises(PrinterNotOwnedByUserError):
         usecase(
             project_id=project.id,
             printer_id=printer.id,

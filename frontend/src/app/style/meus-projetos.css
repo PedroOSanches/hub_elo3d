@@ -62,7 +62,7 @@ body {
 }
 
 .projects-table-wrapper {
-  overflow: hidden;
+  overflow: auto;
   border: 2px solid #e5ded3;
   border-radius: 7px;
   background: #fff;

@@ -80,13 +80,14 @@
 
 .partner-content {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
   gap: 12px;
   height: auto;
 }
 
 .partner-panel {
+  min-width: 0;
   padding: 12px;
   border: 1px solid #ddd6ca;
   border-radius: 7px;
@@ -128,14 +129,18 @@
   width: 100%;
   height: 300px;
   flex: none;
-  overflow: hidden;
-  overflow-x: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
   border: 1px solid #b9003c;
   border-radius: 5px;
   box-sizing: border-box;
 }
 
 .partner-project-head {
+  min-width: 640px;
+  flex: none;
   display: grid;
   grid-template-columns: 22% 22% 16% 17% 23%;
   align-items: center;
@@ -146,8 +151,11 @@
   width: 100%;
   box-sizing: border-box;
 }
+
 .partner-projects #partner-project-list {
-  height: 264px;
+  flex: 1;
+  min-height: 0;
+  min-width: 640px;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
@@ -261,7 +269,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .partner-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .partner-indicators article:nth-child(2) {
     border-right: 0;

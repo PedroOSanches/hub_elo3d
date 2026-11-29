@@ -350,6 +350,7 @@ tbody tr:last-child td {
     .projetos_conteudo {
         flex-direction: column;
         gap: 24px;
+        align-items: stretch;
     }
 
 
@@ -398,6 +399,7 @@ tbody tr:last-child td {
     .lista {
         margin-top: 0;
         padding: 16px;
+        width: 100%;
     }
 }
 
@@ -423,7 +425,7 @@ tbody tr:last-child td {
     color: #000000;
     border: none;
     border-radius: 22px;
-    overflow-y: hidden;
+    overflow-y: auto;
 }
 
 
@@ -578,6 +580,26 @@ tbody tr:last-child td {
     background-color: #7E0020;
 }
 
+@media (max-height: 760px) {
+    .modal {
+        padding-top: 56px;
+        padding-bottom: 28px;
+    }
+
+    .modal_tags {
+        margin-top: 20px;
+    }
+
+    .modal_dados {
+        min-height: auto;
+        margin-top: 28px;
+        padding: 28px 30px 24px;
+    }
+
+    .modal_acoes {
+        margin-top: 20px;
+    }
+}
 
 @media (max-width: 700px) {
     .modal {

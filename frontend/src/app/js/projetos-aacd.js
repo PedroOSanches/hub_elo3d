@@ -211,6 +211,21 @@ const statusAACDLista = {
 
 
 
+const projetosDashboardSemCadastro = {
+    "016": {
+        id: "016",
+        nome: "Órtese de punho",
+        status: "andamento",
+        etapaAtual: "Finalização"
+    },
+    "017": {
+        id: "017",
+        nome: "Órtese de punho",
+        status: "andamento",
+        etapaAtual: "Produção"
+    }
+};
+
 window.initProjetosAACD = function () {
 
     const pagina = document.querySelector(".projetos-aacd");
@@ -340,24 +355,10 @@ window.initProjetosAACD = function () {
 
         situacao.appendChild(status);
 
-        if (projeto.status !== "aguardando") {
-            const link = criar(
-                "button",
-                "projetos-aacd__status-link",
-                projeto.status === "concluido"
-                    ? "Ver histórico →"
-                    : "Acompanhar →"
-            );
-
-            link.type = "button";
-            link.dataset.action = "detalhes";
-            link.dataset.id = projeto.id;
-            situacao.appendChild(link);
-        }
 
         const acoes = criar("div", "projetos-aacd__card-actions");
 
-        const botaoMenu = criar("button", "projetos-aacd__menu-button", "⋮");
+        const botaoMenu = criar("button", "projetos-aacd__menu-button");
         botaoMenu.type = "button";
         botaoMenu.dataset.action = "menu";
         botaoMenu.dataset.id = projeto.id;
@@ -477,7 +478,7 @@ window.initProjetosAACD = function () {
     }
 
     function abrirDetalhes(id) {
-        const projeto = projetosAACDLista.find(p => p.id === id);
+        const projeto = projetosAACDLista.find(p => p.id === id) || projetosDashboardSemCadastro[id];
         if (!projeto) return;
 
         preencherTexto("detalhe-id", `Projeto #${projeto.id}`);
@@ -488,7 +489,7 @@ window.initProjetosAACD = function () {
         status.className =
             `projetos-details__status projetos-details__status--${projeto.status}`;
 
-        preencherTexto("detalhe-parceiro", projeto.parceiro || "Aguardando parceiro");
+        preencherTexto("detalhe-parceiro", projeto.parceiro || (projeto.status === "aguardando" ? "Aguardando parceiro" : "Não informado"));
         preencherTexto("detalhe-localizacao", projeto.cidade);
         preencherTexto("detalhe-contato", projeto.telefone || "Contato não informado");
 
@@ -720,4 +721,9 @@ window.initProjetosAACD = function () {
     });
 
     renderizarProjetos();
+
+    const projetoSolicitado = new URLSearchParams(window.location.search).get("projeto");
+    if (projetoSolicitado) {
+        abrirDetalhes(projetoSolicitado);
+    }
 };

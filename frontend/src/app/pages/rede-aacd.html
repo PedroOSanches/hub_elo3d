@@ -1,8 +1,8 @@
-  <header class="partner-header">
+<header class="partner-header">
     <app-navbar
       logo="assets/Group 3.png"
       logo-href="/dashboard"
-      icon="assets/account-circle-fill.png"
+      icon="assets/icons/icon-perfil.svg"
       css="style/components/navbar.css"
       profile-href="/perfil-hospital"
       first-text="Projetos"
@@ -60,11 +60,7 @@
 </main>
 
 <div class="rede-aacd-modal" id="rede-modal-parceiro" hidden>
-
-    <div
-        class="rede-aacd-modal__overlay"
-        data-rede-fechar
-    ></div>
+    <div class="rede-aacd-modal__overlay" data-rede-fechar></div>
 
     <section
         class="rede-aacd-modal__content"
@@ -73,160 +69,101 @@
         aria-labelledby="rede-modal-titulo"
         tabindex="-1"
     >
-
         <button
             type="button"
             class="rede-aacd-modal__close"
             data-rede-fechar
             aria-label="Fechar detalhes do parceiro"
-        >
-            &times;
-        </button>
+        >×</button>
 
-        <h2 id="rede-modal-titulo">
-            Meu <span>parceiro</span>
-        </h2>
+        <h2 id="rede-modal-titulo">Meu <span>parceiro</span></h2>
 
-        <div class="rede-aacd-modal__cards">
-
-            <article class="rede-aacd-modal__info-card">
-
-                <div class="rede-aacd-modal__icon">
-                    <svg
-                        viewBox="0 0 48 48"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <circle cx="24" cy="24" r="20"></circle>
-                        <path d="M24 38C18 33 11 28 11 21a8 8 0 0 1 13-6 8 8 0 0 1 13 6c0 7-7 12-13 17Z"></path>
-                    </svg>
-                </div>
-
-                <div class="rede-aacd-modal__info">
-                    <h3 id="rede-parceiro-nome">—</h3>
-
-                    <p class="rede-aacd-modal__address">
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                            <circle cx="12" cy="10" r="2.5"></circle>
+        <div class="rede-aacd-modal__layout">
+            <div class="rede-aacd-modal__cards">
+                <article class="rede-aacd-modal__info-card rede-aacd-modal__info-card--identity">
+                    <div class="rede-aacd-modal__icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="24" cy="24" r="20"></circle>
+                            <path d="M24 38C18 33 11 28 11 21a8 8 0 0 1 13-6 8 8 0 0 1 13 6c0 7-7 12-13 17Z"></path>
                         </svg>
+                    </div>
+                    <div class="rede-aacd-modal__info">
+                        <h3 id="rede-parceiro-nome">—</h3>
+                        <span class="rede-aacd-modal__active" id="rede-parceiro-status">Ativo</span>
+                        <p class="rede-aacd-modal__address">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                            <span id="rede-parceiro-endereco">—</span>
+                        </p>
+                    </div>
+                </article>
 
-                        <span id="rede-parceiro-endereco">—</span>
+                <article class="rede-aacd-modal__info-card rede-aacd-modal__info-card--printers">
+                    <div class="rede-aacd-modal__icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="11" y="4" width="26" height="12" rx="3"></rect>
+                            <rect x="5" y="15" width="38" height="22" rx="5"></rect>
+                            <rect x="12" y="28" width="24" height="16" rx="3"></rect>
+                            <path d="M34 22h3"></path>
+                        </svg>
+                    </div>
+                    <strong class="rede-aacd-modal__number" id="rede-parceiro-impressoras">00</strong>
+                    <h3>Impressoras<br>cadastradas</h3>
+                </article>
+
+                <article class="rede-aacd-modal__info-card rede-aacd-modal__info-card--contact">
+                    <div class="rede-aacd-modal__contact-heading">
+                        <div class="rede-aacd-modal__icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8 37l2-9a18 18 0 1 1 9 9Z"></path>
+                            </svg>
+                        </div>
+                        <h3>Contato</h3>
+                    </div>
+                    <p class="rede-aacd-modal__contact-line">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+                        <span id="rede-parceiro-email" class="rede-aacd-modal__email">—</span>
                     </p>
-                </div>
-
-            </article>
-
-            <article class="rede-aacd-modal__info-card">
-
-                <div class="rede-aacd-modal__icon">
-                    <svg
-                        viewBox="0 0 48 48"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <rect x="11" y="4" width="26" height="12" rx="3"></rect>
-                        <rect x="5" y="15" width="38" height="22" rx="5"></rect>
-                        <rect x="12" y="28" width="24" height="16" rx="3"></rect>
-                        <path d="M34 22h3"></path>
-                    </svg>
-                </div>
-
-                <div class="rede-aacd-modal__info">
-                    <strong
-                        class="rede-aacd-modal__number"
-                        id="rede-parceiro-impressoras"
-                    >
-                        00
-                    </strong>
-
-                    <h3>Impressoras cadastradas</h3>
-                </div>
-
-            </article>
-
-            <article class="rede-aacd-modal__info-card">
-
-                <div class="rede-aacd-modal__icon">
-                    <svg
-                        viewBox="0 0 48 48"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M8 37l2-9a18 18 0 1 1 9 9Z"></path>
-                    </svg>
-                </div>
-
-                <div class="rede-aacd-modal__info">
-                    <h3>Contato</h3>
-
-                    <p id="rede-parceiro-telefone">—</p>
-
-                    <p
-                        id="rede-parceiro-email"
-                        class="rede-aacd-modal__email"
-                    >
-                        —
+                    <p class="rede-aacd-modal__contact-line">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 10 7l-2 3a17 17 0 0 0 6 6l3-2 3.5 3.5a2 2 0 0 1-.5 3A18 18 0 0 1 3.5 4a2 2 0 0 1 3-.5Z"/></svg>
+                        <span id="rede-parceiro-telefone">—</span>
                     </p>
-                </div>
-
-            </article>
-
-        </div>
-
-        <section class="rede-aacd-modal__projects">
-
-            <h3>Projetos assumidos</h3>
-
-            <div class="rede-aacd-modal__table-frame">
-                <div class="rede-aacd-modal__table-scroll">
-
-                    <table class="rede-aacd-modal__table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Nome do Projeto</th>
-                                <th scope="col">Data de adoção</th>
-                                <th scope="col">Data de conclusão</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="rede-parceiro-projetos">
-                        </tbody>
-                    </table>
-
-                </div>
+                </article>
             </div>
 
-            <p
-                id="rede-parceiro-sem-projetos"
-                class="rede-aacd-modal__no-projects"
-                hidden
-            >
-                Este parceiro ainda não assumiu projetos.
-            </p>
-
-        </section>
-
+            <section class="rede-aacd-modal__projects">
+                <div class="rede-aacd-modal__projects-header">
+                    <div>
+                        <h3>Projetos assumidos</h3>
+                        <p>Acompanhe os projetos adotados por este parceiro</p>
+                    </div>
+                    <span class="rede-aacd-modal__projects-count" id="rede-parceiro-total-projetos">00 Projetos</span>
+                </div>
+                <div class="rede-aacd-modal__table-frame">
+                    <div class="rede-aacd-modal__table-head" aria-hidden="true">
+                        <span>Nome do Projeto</span>
+                        <span>Data de adoção</span>
+                        <span>Data de conclusão</span>
+                    </div>
+                    <div class="rede-aacd-modal__table-scroll">
+                        <table class="rede-aacd-modal__table">
+                            <thead class="rede-aacd-modal__sr-only">
+                                <tr>
+                                    <th scope="col">Nome do Projeto</th>
+                                    <th scope="col">Data de adoção</th>
+                                    <th scope="col">Data de conclusão</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rede-parceiro-projetos"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <p id="rede-parceiro-sem-projetos" class="rede-aacd-modal__no-projects" hidden>
+                    Este parceiro ainda não assumiu projetos.
+                </p>
+            </section>
+        </div>
     </section>
-
 </div>

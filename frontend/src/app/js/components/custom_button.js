@@ -42,7 +42,7 @@ class CustomButton extends HTMLElement {
           border: 2px solid var(--app-button-border, var(--app-button-background, #A10029));
           font-family: 'Sora', sans-serif;
           font-size: var(--app-button-font-size, 18px);
-          font-weight: 600;
+          font-weight: var(--app-button-font-weight, 600);
           text-decoration: none;
           border-radius: var(--app-button-radius, 25px);
           box-sizing: border-box;

@@ -14,10 +14,10 @@ body {
 }
 
 .team-page {
-  width: min(100%, 1320px);
+  width: 100%, 1320px;
   min-height: calc(100vh - 65px);
-  margin: 0 auto;
-  padding: 64px 32px 48px;
+  margin: 0;
+  padding: 48px 5% 48px;
 }
 
 .team-page__header {
@@ -29,37 +29,62 @@ body {
 }
 
 .team-page h1 {
-  margin: 0 0 14px;
+  margin: 0 0 46px;
   font-size: 34px;
-  font-weight: 700;
+  line-height: 1.25;
+  font-weight: 600;
 }
 
+
 .team-search {
-  display: block;
-  width: 360px;
+    position: relative;
+    display: block;
+    width: 480px;
+    height: 30px;
+}
+
+.team-search__icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    color: #a10029;
+    pointer-events: none;
 }
 
 .team-search input {
-  width: 100%;
-  height: 30px;
-  padding: 4px 12px;
-  background: #ffffff;
-  border: 1px solid var(--team-wine);
-  border-radius: 12px;
-  font: inherit;
-  font-size: 14px;
+    width: 100%;
+    height: 30px;
+    padding: 6px 14px 6px 43px;
+    background: #ffffff;
+    border: 1px solid var(--team-wine);
+    border-radius: 20px;
+    font: inherit;
+    font-size: 14px;
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
 }
+
 
 .team-search input:focus {
   outline: 2px solid rgba(161, 0, 41, .2);
 }
 
+
 .team-page__add {
-  width: 178px;
-  --app-button-height: 44px;
-  --app-button-font-size: .82rem;
-  --app-button-radius: 8px;
-  --app-button-border: var(--team-wine);
+    width: 200px;
+    align-self: flex-start;
+    margin-top: 0;
+    --app-button-height: 50px;
+    --app-button-font-size: 16px;
+    --app-button-font-weight: 400;
+    --app-button-radius: 10px;
+    --app-button-background: #A00032;
+    --app-button-border: #A00032;
 }
 
 .member-list {
@@ -87,7 +112,7 @@ body {
 
 @media (max-width: 600px) {
   .team-page {
-    padding: 80px 14px 32px;
+    padding: 24px 5% 32px;
   }
 
   .team-page__header {
@@ -98,4 +123,21 @@ body {
   .team-search {
     width: 100%;
   }
+}
+
+@media (min-width: 769px) {
+    .team-page__header {
+        align-items: center;
+    }
+}
+
+@media (min-width: 769px) {
+    .team-page__header {
+        align-items: flex-start;
+    }
+
+    .team-page__add {
+        align-self: flex-start;
+        margin-top: 0;
+    }
 }

@@ -2,6 +2,7 @@
 from datetime import date
 from uuid import UUID
 
+from src.modules.printers.domain.entities.printer import Printer
 from src.modules.project.domain.entities.project import Project
 from src.modules.project.domain.entities.project_file import ProjectFile
 from src.modules.project.domain.enums.category_enum import Category
@@ -16,6 +17,11 @@ class ProjectRepositoryMock(IProjectRepository):
 
     def __init__(self):
         self.projects: dict[UUID, Project] = {}
+        # no banco isso é o relacionamento User <- HAS_PRINTER - Printer
+        self.printers_by_user: dict[UUID, set[UUID]] = {}
+
+    def add_user_printer(self, user_id: UUID, printer_id: UUID) -> None:
+        self.printers_by_user.setdefault(user_id, set()).add(printer_id)
 
     def create_project(self, project: Project) -> Project:
         self.projects[project.id] = project
@@ -29,8 +35,14 @@ class ProjectRepositoryMock(IProjectRepository):
 
         return project
 
-    def get_all_projects(self) -> list[Project]:
-        return list(self.projects.values())
+    def get_all_projects(self, user_id: UUID | None = None) -> list[Project]:
+        projects = list(self.projects.values())
+
+        if user_id is None:
+            return projects
+
+        printers = self.printers_by_user.get(user_id, set())
+        return [p for p in projects if p.printer_id in printers]
 
     def update_project(
         self,
@@ -54,6 +66,12 @@ class ProjectRepositoryMock(IProjectRepository):
         deleted_project = self.projects.pop(project_id)
 
         return deleted_project
+
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        if project.id not in self.projects:
+            raise ProjectNotFoundError(project.id)
+
+        self.projects[project.id] = project
     
     def available_projects(self, user_id: UUID) -> list[Project]:
         return [

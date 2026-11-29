@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from src.modules.printers.domain.entities.printer import Printer
 from src.modules.project.domain.entities.project import Project
 from src.modules.project.domain.errors.project_errors import (
     NoProjectsAvailable,
@@ -113,10 +114,23 @@ class ProjectRepositoryNeo(IProjectRepository):
         )
 
     def get_all_projects(
-        self
+        self,
+        user_id: UUID | None = None
     ) -> list[Project]:
-        query = """
-            MATCH (p:Project)
+        # com user_id, a consulta já começa pelas impressoras do usuário
+        if user_id is None:
+            match_projects = "MATCH (p:Project)"
+            params = {}
+        else:
+            match_projects = """
+            MATCH (u:User)<-[:HAS_PRINTER]-(:Printer)<-[:USE_PRINTER]-(p:Project)
+            WHERE u.user_id = $user_id
+            WITH DISTINCT p
+            """
+            params = {"user_id": str(user_id)}
+
+        query = f"""
+            {match_projects}
 
             OPTIONAL MATCH (p)-[:USES_FILAMENT]->(filament:Filament)
             WITH p, filament
@@ -138,7 +152,7 @@ class ProjectRepositoryNeo(IProjectRepository):
             results = self.connection_factory.execute_read(
                 lambda tx: [
                     result.data()
-                    for result in tx.run(query)
+                    for result in tx.run(query, **params)
                 ]
             )
         except Exception as e:
@@ -290,27 +304,71 @@ class ProjectRepositoryNeo(IProjectRepository):
             filament_data=data["filament"]
         )
 
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        query = """
+            MATCH (pr:Project {id: $project_id})
+            MATCH (pt:Printer {id: $printer_id})
+
+            OPTIONAL MATCH (pr)-[:HAS_STATUS]->(old:ProjectStatus)
+            WITH pr, pt, collect(old) AS old_statuses
+
+            FOREACH (old IN old_statuses |
+                DETACH DELETE old
+            )
+
+            SET pt.status = $printer_status
+
+            MERGE (pr)-[:USE_PRINTER]->(pt)
+
+            FOREACH (status IN $statuses |
+                CREATE (s:ProjectStatus)
+                SET s = status
+                CREATE (pr)-[:HAS_STATUS]->(s)
+            )
+
+            RETURN pr
+        """
+
+        _, _, statuses_data = ProjectDTO.entity_to_dict(project)
+
+        try:
+            result = self.connection_factory.execute_write(
+                lambda tx: tx.run(
+                    query,
+                    project_id=str(project.id),
+                    printer_id=str(printer.id),
+                    printer_status=printer.status.value,
+                    statuses=statuses_data,
+                ).single()
+            )
+        except Exception as e:
+            raise DatabaseError() from e
+
+        if result is None:
+            raise ProjectNotFoundError(project.id)
+
     def available_projects(self, user_id: UUID) -> list[Project]:
         query = """
         MATCH (u:User)-[:HAS_PRINTER]->(p:Printer {status: 'disponivel'})
-            -[:HAS_FILAMENT]->(f:Filament)
-            <-[:USES_FILAMENT]-(pr:Project)
-            -[:HAS_STATUS]->(st:ProjectStatus)
+        -[:HAS_FILAMENT]->(f:Filament)
+        <-[:USES_FILAMENT]-(pr:Project)
+        -[:HAS_STATUS]->(st:ProjectStatus)
 
         WHERE u.user_id = $user_id
             AND st.status = 'waiting_for_partner'
 
-        WITH DISTINCT pr, p, f
+        WITH DISTINCT pr, f
 
         MATCH (pr)-[:HAS_STATUS]->(all_status:ProjectStatus)
 
-        WITH pr, f, count(all_status) AS status_count,
-            collect(all_status) AS statuses
+        WITH pr, f,
+            count(DISTINCT all_status) AS status_count,
+            collect(DISTINCT all_status) AS statuses
 
         WHERE status_count = 1
             AND statuses[0].status = 'waiting_for_partner'
 
-        MATCH (pr)-[:HAS_FILE]->(pf:ProjectFile)
+        OPTIONAL MATCH (pr)-[:HAS_FILE]->(pf:ProjectFile)
 
         RETURN
             properties(pr) AS project,

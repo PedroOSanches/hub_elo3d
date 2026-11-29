@@ -35,15 +35,19 @@ def valid_project():
         ],
     )
 
-@fixture
-def access_token():
+def make_token(role, user_id=None):
     payload = {
-        "sub": str(uuid4()),
+        "sub": str(user_id or uuid4()),
+        "role": role,
         "type": "access",
         "exp": datetime.now(UTC) + timedelta(minutes=30),
     }
 
     return jwt.encode(payload, env.jwt_secret, algorithm="HS256")
+
+@fixture
+def access_token():
+    return make_token("hospital")
 
 @fixture
 def client_and_repo(monkeypatch, access_token):
@@ -104,3 +108,29 @@ class TestGetAllProjectsIntegration:
 
             assert response.status_code == 401
             assert response.json().get("message")
+
+    def test_partner_sees_only_projects_of_own_printers(self, client_and_repo, valid_project):
+        client, repo = client_and_repo
+        user_id, printer_id = uuid4(), uuid4()
+        mine = valid_project.model_copy(update={"printer_id": printer_id})
+        other = valid_project.model_copy(update={"id": uuid4(), "printer_id": uuid4()})
+
+        repo.create_project(mine)
+        repo.create_project(other)
+        repo.add_user_printer(user_id, printer_id)
+        client.cookies.set("access_token", make_token("user", user_id))
+
+        response = client.get("/api/projects/get_all")
+
+        assert response.status_code == 200
+        assert [p["id"] for p in response.json()] == [str(mine.id)]
+
+    def test_partner_cannot_see_projects_of_other_partners(self, client_and_repo, valid_project):
+        client, repo = client_and_repo
+        repo.create_project(valid_project.model_copy(update={"printer_id": uuid4()}))
+        client.cookies.set("access_token", make_token("user"))
+
+        response = client.get("/api/projects/get_all")
+
+        assert response.status_code == 200
+        assert response.json() == []

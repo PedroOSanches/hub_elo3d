@@ -1,5 +1,8 @@
 from fastapi import APIRouter
 
+from src.modules.project.application.web.routes.accept_project import (
+    accept_project_router,
+)
 from src.modules.project.application.web.routes.available_projects import (
     available_projects_route,
 )
@@ -25,3 +28,4 @@ project_router.include_router(get_all_projects_router)
 project_router.include_router(update_project_router)
 project_router.include_router(delete_project_router)
 project_router.include_router(available_projects_route)
+project_router.include_router(accept_project_router)

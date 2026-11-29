@@ -6,15 +6,22 @@ from pytest import fixture, raises
 
 from src.modules.project.domain.entities.project import Project
 from src.modules.project.domain.entities.project_file import ProjectFile
-from src.modules.project.domain.repositories.project_repository_interface import IProjectRepository
-from src.modules.project.infra.repositories.project_repository_neo import ProjectRepositoryNeo
-from src.shared.errors.database_error import DatabaseError
+from src.modules.project.domain.enums.order_status_enum import OrderStatus
 from src.modules.project.domain.errors.project_errors import (
     NoProjectsAvailable,
     ProjectNotFoundError,
 )
+from src.modules.project.domain.repositories.project_repository_interface import (
+    IProjectRepository,
+)
 from src.modules.project.infra.dto.project_dto import ProjectDTO
 from src.modules.project.domain.enums.order_status_enum import OrderStatus
+from src.modules.printers.domain.entities.printer import Printer
+from src.modules.printers.domain.entities.status_printer import StatusPrinter
+from src.modules.project.infra.repositories.project_repository_neo import (
+    ProjectRepositoryNeo,
+)
+from src.shared.errors.database_error import DatabaseError
 
 
 @fixture
@@ -57,6 +64,19 @@ def connection_factory(transaction):
 @fixture
 def repo(connection_factory):
     return ProjectRepositoryNeo(connection_factory)
+
+
+@fixture
+def printer():
+    printer = Printer(
+        apelido="Impressora 1",
+        modelo="Ender 3",
+        tecnologia_impressao="FDM",
+        usuario_id=uuid7(),
+        status=StatusPrinter.DISPONIVEL,
+    )
+    printer.alterar_status(StatusPrinter.EM_USO)
+    return printer
 
 
 def test_implements_repository_interface(repo):
@@ -271,6 +291,43 @@ def test_get_all_projects_recovers_filament_relationship(
 
     assert "USES_FILAMENT" in query
     assert "filament" in query
+
+def test_get_all_projects_without_user_does_not_filter(repo, transaction):
+    transaction.run.return_value = []
+
+    repo.get_all_projects()
+
+    args, kwargs = transaction.run.call_args
+
+    assert "HAS_PRINTER" not in args[0]
+    assert "user_id" not in kwargs
+
+def test_get_all_projects_by_user_filters_in_query(
+    repo, project, transaction
+):
+    user_id = uuid7()
+    project_data, files_data, statuses_data = (
+        ProjectDTO.entity_to_dict(project)
+    )
+    record = Mock()
+    record.data.return_value = {
+        "project": project_data,
+        "filament": {"filament_id": str(project.filament_id)},
+        "files": files_data,
+        "statuses": statuses_data
+    }
+    transaction.run.return_value = [record]
+
+    result = repo.get_all_projects(user_id)
+
+    assert result == [project]
+
+    args, kwargs = transaction.run.call_args
+
+    assert "HAS_PRINTER" in args[0]
+    assert "USE_PRINTER" in args[0]
+    assert "u.user_id = $user_id" in args[0]
+    assert kwargs["user_id"] == str(user_id)
 
 def test_get_all_projects_empty(
     repo, transaction
@@ -525,3 +582,46 @@ def test_available_projects_database_error(
 
     with raises(DatabaseError):
         repo.available_projects(project.id)
+
+def test_accept_project_sends_correct_data(
+    repo, project, printer, transaction
+):
+    accepted = project.model_copy(deep=True)
+    accepted.register_order_status(OrderStatus.RECEIVED)
+
+    repo.accept_project(accepted, printer)
+
+    args, kwargs = transaction.run.call_args
+    query = args[0]
+
+    assert "MATCH (pr:Project" in query
+    assert "MATCH (pt:Printer" in query
+    assert "MERGE (pr)-[:USE_PRINTER]->(pt)" in query
+    assert "SET pt.status" in query
+    assert "DETACH DELETE old" in query
+    assert "HAS_STATUS" in query
+
+    assert kwargs["project_id"] == str(accepted.id)
+    assert kwargs["printer_id"] == str(printer.id)
+    assert kwargs["printer_status"] == StatusPrinter.EM_USO.value
+
+    assert len(kwargs["statuses"]) == 2
+    assert kwargs["statuses"][1]["status"] == "received"
+
+def test_accept_project_not_found(
+    repo, project, printer, transaction
+):
+    transaction.run.return_value.single.return_value = None
+
+    with raises(ProjectNotFoundError):
+        repo.accept_project(project, printer)
+
+def test_accept_project_database_error(
+    repo, project, printer, connection_factory
+):
+    connection_factory.execute_write.side_effect = RuntimeError(
+        "Database connection error"
+    )
+
+    with raises(DatabaseError):
+        repo.accept_project(project, printer)

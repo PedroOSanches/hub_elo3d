@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from typing import Any
 
 from src.modules.network.domain.entities.printer_network import PrinterNetwork
@@ -9,45 +10,45 @@ class NetworkDTO:
 
     @staticmethod
     def to_entitie(
-        user: dict,
-        address: dict[str, Any] | None,
-        printers: list[dict],
-        projects: list[dict]
+        user: dict[str, Any],
+        address: dict[str, Any],
+        printers: list[dict[str, Any]],
+        projects: list[dict[str, Any]]
     ) -> tuple[
         UserNetwork,
         list[PrinterNetwork],
         list[ProjectNetwork]
     ]:
-        user.pop('password_hash')
         user_network = UserNetwork(
-            **{
-                **user,
-                'address': address
-            }
+            user_id=user["user_id"],
+            name=user["name"],
+            email=user["email"],
+            address=address,
+            phone=user.get("phone"),
+            created_at=user.get("created_at") or datetime.now(UTC),
         )
 
         printers_network = [
-            PrinterNetwork(**{**printer, 'usuario_id': str(user_network.user_id)})
+            PrinterNetwork(id=printer["id"])
             for printer in printers
         ]
 
-        projects_network = []
-
-        for item in projects:
-
-            project_data = {
-                **item['project'],
-                'filament_id': item['filament_id'],
-                'order_status': {
-                    status['status']: status['timestamp']
-                    for status in item['statuses']
+        projects_network = [
+            ProjectNetwork(
+                id=item["project"]["id"],
+                title=item["project"]["title"],
+                date_end=item["project"]["date_end"],
+                urgency=item["project"]["urgency"],
+                order_status={
+                    status["status"]: status["timestamp"]
+                    for status in sorted(
+                        item["statuses"],
+                        key=lambda status: status.get("position", 0),
+                    )
                 },
-                'files': item['files']
-            }
-
-            projects_network.append(
-                ProjectNetwork(**project_data)
             )
+            for item in projects
+        ]
 
         return (
             user_network,

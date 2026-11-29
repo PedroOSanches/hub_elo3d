@@ -57,7 +57,8 @@ class Test_UpdateUserRoute:
                 'cep': '00000-000', 
                 'address_details': 'Casa'
                 },
-            'role': 'hospital'
+            'role': 'hospital',
+            'created_at': response.json().get('created_at')
             }
 
     def test_not_found_user(self, get_access_token):

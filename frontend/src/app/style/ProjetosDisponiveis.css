@@ -29,9 +29,10 @@ body {
 
 
 .projetos_cabecalho h1 {
-    font-size: 40px;
-    font-weight: 800;
+    margin: 0;
+    font-size: clamp(2.2rem, 4vw, 3rem);
     line-height: 1.1;
+    letter-spacing: -0.04em;
 }
 
 
@@ -41,11 +42,10 @@ body {
 
 
 .projetos_cabecalho p {
-    margin-top: 4px;
-    margin-left: 8px;
-    font-size: 13px;
-    font-weight: 600;
+    margin: 4px 0 26px;
     color: #4A4A4A;
+    font-size: 0.94rem;
+    font-weight: 600;
 }
 
 

@@ -312,6 +312,7 @@ tbody tr:last-child td {
     .projetos_conteudo {
         flex-direction: column;
         gap: 24px;
+        align-items: stretch;
     }
 
     .filtros {
@@ -352,6 +353,7 @@ tbody tr:last-child td {
     .lista {
         margin-top: 0;
         padding: 16px;
+        width: 100%;
     }
 }
 
@@ -376,9 +378,7 @@ tbody tr:last-child td {
     overflow-y: auto;
     border: 0;
     border-radius: 22px;
-    background: #F6F0E4;
-    color: #171717;
-    box-shadow: 0 20px 65px rgb(0 0 0 / 24%);
+    overflow-y: auto;
 }
 
 .modal::backdrop {
@@ -668,46 +668,24 @@ tbody tr:last-child td {
     background: #980030;
 }
 
-@media (max-width: 780px) {
+@media (max-height: 760px) {
     .modal {
-        padding: 37px 24px 26px;
+        padding-top: 56px;
+        padding-bottom: 28px;
     }
 
-    .modal_topo {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 18px;
-        padding-right: 0;
-    }
-
-    .modal_prazo {
-        min-width: 0;
-    }
-
-    .modal_cards {
-        grid-template-columns: 1fr;
-        gap: 13px;
-        margin-top: 26px;
-    }
-
-    .modal_dados,
-    .modal_arquivos {
-        min-height: 0;
-        padding: 23px;
-    }
-
-    .modal_card-conteudo,
-    .modal_download {
+    .modal_tags {
         margin-top: 20px;
     }
 
-    .modal_acoes {
-        align-items: stretch;
-        flex-direction: column;
+    .modal_dados {
+        min-height: auto;
+        margin-top: 28px;
+        padding: 28px 30px 24px;
     }
 
-    .modal_aceitar {
-        width: 100%;
+    .modal_acoes {
+        margin-top: 20px;
     }
 }
 

@@ -21,7 +21,7 @@ body {
 
 .impressoras {
     min-height: 100vh;
-    padding: 40px 24px 60px;
+    padding: 34px 3.1vw 36px;
 }
 
 .impressoras_cabecalho {
@@ -33,9 +33,10 @@ body {
 }
 
 .impressoras_cabecalho h1 {
-    font-size: 40px;
-    font-weight: 800;
+    margin: 0;
+    font-size: clamp(2.2rem, 4vw, 3rem);
     line-height: 1.1;
+    letter-spacing: -0.04em;
 }
 
 .impressoras_cabecalho h1 span {
@@ -43,10 +44,10 @@ body {
 }
 
 .impressoras_cabecalho p {
-    margin-top: 4px;
-    font-size: 13px;
-    font-weight: 600;
+    margin: 4px 0 26px;
     color: #4A4A4A;
+    font-size: 0.94rem;
+    font-weight: 600;
 }
 
 .botao-adicionar {
@@ -75,41 +76,53 @@ body {
 
 .resumo {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 205px));
-    gap: 52px;
-    margin-top: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 4.5vw, 60px);
+    margin-top: 26px;
+    margin-bottom: 26px;
     list-style: none;
 }
 
 .resumo_card {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 12px 8px;
-    background-color: #FAF8F3;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    gap: 12px;
+    min-height: 96px;
+    padding: 0 14px;
+    background-color: #FFFDFA;
+    border-radius: 20px;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
 }
 
 .resumo_card strong {
     display: block;
-    font-size: 17px;
+    font-size: 22px;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.1;
 }
 
 .resumo_card div span {
     display: block;
-    font-size: 12px;
+    font-size: 15px;
 }
 
 .resumo_icone {
     flex: none;
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
+}
+
+.resumo_icone svg {
+    width: 24px;
+    height: 24px;
+}
+
+.resumo_icone .ponto {
+    width: 18px;
+    height: 18px;
 }
 
 .resumo_icone--total {
@@ -150,52 +163,60 @@ body {
 
 .lista {
     margin-top: 24px;
-    padding: 16px;
-    background-color: #FAF8F3;
-    border: 1px solid #EFE9DA;
-    border-radius: 18px;
+    padding: 21px 18px 33px;
+    background: rgb(255 253 250 / 74%);
+    border: 1px solid #e3ddd2;
+    border-radius: 20px;
 }
 
 .lista_tabela {
-    background-color: #FFFFFF;
-    border: 1px solid #E3DCCB;
-    border-radius: 4px;
-    overflow-x: auto;
-    padding-bottom: 44px;
+    overflow: auto;
+    max-height: 420px;
+    background: #fff;
+    border: 2px solid #e5ded3;
+    border-radius: 7px;
 }
 
 table {
     width: 100%;
-    min-width: 560px;
+    min-width: 760px;
+    table-layout: fixed;
     border-collapse: collapse;
 }
 
-thead {
-    background-color: #F6F0E2;
-}
+th:nth-child(1) { width: 22%; }
+th:nth-child(2) { width: 22%; }
+th:nth-child(3) { width: 16%; }
+th:nth-child(4) { width: 17%; }
+th:nth-child(5) { width: 23%; }
 
-thead tr {
-    border-bottom: 1px solid #A10029;
+thead {
+    background: #f8f4ec;
 }
 
 th {
-    padding: 22px 12px 18px;
-    font-size: 14px;
-    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 60px;
+    padding: 0 16px;
+    background: #f8f4ec;
+    font-size: 1rem;
+    font-weight: 700;
     text-align: center;
 }
 
 td {
-    padding: 17px 12px;
-    font-size: 12px;
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e5e0d6;
+    font-size: 0.94rem;
     text-align: center;
-    border-bottom: 1px solid #E3DCCB;
+    vertical-align: middle;
 }
 
-th:first-child,
-td:first-child {
-    text-align: left;
-    padding-left: 30px;
+tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 .seta {

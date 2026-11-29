@@ -117,13 +117,12 @@ class ProjectRepositoryNeo(IProjectRepository):
         self,
         user_id: UUID | None = None
     ) -> list[Project]:
-        # com user_id, a consulta já começa pelas impressoras do usuário
         if user_id is None:
             match_projects = "MATCH (p:Project)"
             params = {}
         else:
             match_projects = """
-            MATCH (u:User)<-[:HAS_PRINTER]-(:Printer)<-[:USE_PRINTER]-(p:Project)
+            MATCH (u:User)-[:HAS_PRINTER]->(:Printer)<-[:USE_PRINTER]-(p:Project)
             WHERE u.user_id = $user_id
             WITH DISTINCT p
             """
@@ -317,7 +316,7 @@ class ProjectRepositoryNeo(IProjectRepository):
             )
 
             SET pt.status = $printer_status
-
+            SET pr.printer_id = $printer_id
             MERGE (pr)-[:USE_PRINTER]->(pt)
 
             FOREACH (status IN $statuses |

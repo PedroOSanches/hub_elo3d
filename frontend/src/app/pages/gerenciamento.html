@@ -16,10 +16,15 @@
     <div class="team-page__header">
         <div>
             <h1>Membros da equipe</h1>
-            <label class="team-search">
-                <span class="sr-only">Buscar membro</span>
-                <input id="member-search" type="search" placeholder="Buscar membro">
-            </label>
+                <label class="team-search">
+                   <span class="sr-only">Buscar membro</span>
+                   <svg class="team-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <circle cx="11" cy="11" r="7"></circle>
+                     <path d="m20 20-4-4"></path>
+                   </svg>
+                   <input id="member-search" type="search" placeholder="Buscar membro">
+                </label>
+
         </div>
         <app-button
             class="team-page__add"

@@ -1,0 +1,235 @@
+.projetos_conteudo > .filtros {
+    min-height: 0;
+    padding: 22px 20px 24px;
+    background: #fffdfa;
+    border: 1px solid #e5d8cc;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px rgb(71 38 25 / 5%);
+    color: #201b19;
+    font-size: 14px;
+}
+
+.filtros .filtros_topo {
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtros .filtros_topo h2 {
+    margin: 0;
+    color: #1e1a1a;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+}
+
+.filtros .filtros_limpar {
+    flex-shrink: 0;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #a10029;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.filtros .busca {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #ded2c9;
+    border-radius: 11px;
+    background: #fff;
+    gap: 9px;
+}
+
+.filtros .busca svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    color: #a10029;
+}
+
+.filtros .busca input {
+    min-width: 0;
+    font-size: 12px;
+    color: #201b19;
+}
+
+.filtros .busca input::placeholder {
+    color: #88817d;
+}
+
+.filtros .filtros_exemplo {
+    margin: 7px 0 21px;
+    color: #8c8580;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.filtros .grupo {
+    margin: 0;
+    padding: 0 0 21px;
+    border: 0;
+    min-width: 0;
+}
+
+.filtros .grupo + .grupo {
+    padding-top: 18px;
+    border-top: 1px solid #ece3db;
+}
+
+.filtros .grupo legend,
+.filtros .grupo > label {
+    display: block;
+    float: none;
+    width: 100%;
+    margin-bottom: 13px;
+    color: #34232a;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.filtros .grupo_opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 7px;
+}
+
+.filtros .check {
+    gap: 8px;
+    min-width: 0;
+    color: #292524;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.filtros .check input {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #b87b8b;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.filtros .check input:checked {
+    background: #a10029;
+    border-color: #a10029;
+}
+
+.filtros .check input:checked::after {
+    width: 4px;
+    height: 8px;
+    border-width: 0 2px 2px 0;
+}
+
+.filtros .grupo select {
+    min-height: 43px;
+    padding: 9px 11px;
+    border: 1px solid #ded2c9;
+    border-radius: 10px;
+    background: #fff;
+    color: #655d59;
+    font-size: 12px;
+}
+
+.filtros .grupo_opcoes--linha {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.filtros .grupo_opcoes--linha .check {
+    position: relative;
+    min-height: 34px;
+    justify-content: center;
+    padding: 7px 3px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    gap: 0;
+    font-size: 11px;
+    font-weight: 600;
+    transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+
+.filtros .grupo_opcoes--linha .check:nth-child(1) {
+    background: #e7f5e2;
+    color: #376d35;
+    border-color: #d0e9c7;
+}
+
+.filtros .grupo_opcoes--linha .check:nth-child(2) {
+    background: #fff2cf;
+    color: #80601b;
+    border-color: #f4e0a6;
+}
+
+.filtros .grupo_opcoes--linha .check:nth-child(3) {
+    background: #fbe1e1;
+    color: #9b3434;
+    border-color: #f5c7c7;
+}
+
+.filtros .grupo_opcoes--linha .check input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.filtros .grupo_opcoes--linha .check:has(input:checked) {
+    border-color: #a10029;
+    box-shadow: inset 0 0 0 1px #a10029;
+}
+
+.filtros .grupo_opcoes--linha .check:has(input:focus-visible) {
+    outline: 2px solid #a10029;
+    outline-offset: 2px;
+}
+
+.filtros .filtros_aplicar {
+    min-height: 46px;
+    margin-top: 0;
+    padding: 12px 18px;
+    background: #a10029;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgb(161 0 41 / 9%);
+}
+
+.filtros .filtros_aplicar:hover {
+    background: #830025;
+}
+
+.lista_tabela tbody tr[hidden] {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .projetos_conteudo > .filtros {
+        width: 100%;
+        max-width: 560px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .projetos_conteudo > .filtros {
+        padding: 18px 13px;
+    }
+
+    .filtros .grupo_opcoes {
+        gap: 12px 6px;
+    }
+
+    .filtros .check {
+        gap: 5px;
+        font-size: 11px;
+    }
+}

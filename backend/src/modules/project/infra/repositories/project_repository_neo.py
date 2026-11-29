@@ -117,7 +117,6 @@ class ProjectRepositoryNeo(IProjectRepository):
         self,
         user_id: UUID | None = None
     ) -> list[Project]:
-        # com user_id, a consulta já começa pelas impressoras do usuário
         if user_id is None:
             match_projects = "MATCH (p:Project)"
             params = {}

@@ -110,6 +110,10 @@ const routes = {
     background: "#F4F0E5",
   },
 };
+const api_router = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: true
+})
 
 const publicRoutes = new Set([
   "/",

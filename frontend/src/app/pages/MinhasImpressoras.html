@@ -22,7 +22,7 @@
                 <button type="button" class="botao-adicionar" data-abrir-form="adicionar">+ Adicionar impressora</button>
         </header>
 
-         <ul class="resumo">
+        <ul class="resumo">
             <li class="resumo_card">
                 <span class="resumo_icone resumo_icone--total">
                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -30,28 +30,28 @@
                     </svg>
                 </span>
                 <div>
-                    <strong>3</strong>
+                    <strong id="numero-impressoras-cadastradas"></strong>
                     <span>Impressoras cadastradas</span>
                 </div>
             </li>
             <li class="resumo_card">
                 <span class="resumo_icone resumo_icone--disponivel"><i class="ponto ponto--disponivel"></i></span>
                 <div>
-                    <strong>1</strong>
+                    <strong id="card-impressoras-disponiveis"></strong>
                     <span>Disponíveis</span>
                 </div>
             </li>
             <li class="resumo_card">
                 <span class="resumo_icone resumo_icone--uso"><i class="ponto ponto--uso"></i></span>
                 <div>
-                    <strong>1</strong>
+                    <strong id="card-impressoras-uso"></strong>
                     <span>Em uso</span>
                 </div>
             </li>
             <li class="resumo_card">
                 <span class="resumo_icone resumo_icone--pausada"><i class="ponto ponto--pausada"></i></span>
                 <div>
-                    <strong>1</strong>
+                    <strong id="card-impressoras-pausadas"></strong>
                     <span>Pausada</span>
                 </div>
             </li>
@@ -71,22 +71,44 @@
                     </thead>
 
 
-                    <tbody>
+                    <tbody id="impressoras-table">
                         <tr>
                             <td>Prusa i3 MK3S+</td>
-                            <td><i class="ponto ponto--disponivel"></i><span class="sr-only">Disponível</span></td>
+                            <td>
+                                <i class="ponto ponto--disponivel"></i>
+                                <span class="sr-only">Disponível</span>
+                            </td>
                             <td>—</td>
                             <td>03/10/2026</td>
                             <td>
-                                <button type="button" class="seta" aria-label="Ver detalhes de Prusa i3 MK3S+"
-                                        data-abrir-detalhes
-                                        data-nome="Prusa i3 MK3S+" data-tecnologia="FDM" data-modelo="Original Prusa i3 MK3S+"
-                                        data-estado="online"
-                                        data-filamentos="PLA, PETG, ABS, ASA, Policarbonato (PC), Nylon, Flexíveis"
-                                        data-largura="250" data-altura="210" data-profundidade="210">
-                                    <svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true">
-                                        <polyline points="2,2 10,10 2,18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
+                                <button 
+                                    type="button" 
+                                    class="seta" 
+                                    aria-label="Ver detalhes de Prusa i3 MK3S+"
+                                    data-abrir-detalhes
+                                    data-nome="Prusa i3 MK3S+" 
+                                    data-tecnologia="FDM" 
+                                    data-modelo="Original Prusa i3 MK3S+"
+                                    data-estado="online"
+                                    data-filamentos="PLA, PETG, ABS, ASA, Policarbonato (PC), Nylon, Flexíveis"
+                                    data-largura="250" 
+                                    data-altura="210" 
+                                    data-profundidade="210"
+                                    >
+                                    <svg 
+                                        viewBox="0 0 12 20" 
+                                        width="12" 
+                                        height="20" 
+                                        aria-hidden="true"
+                                    >
+                                    <polyline 
+                                        points="2,2 10,10 2,18" 
+                                        fill="none" 
+                                        stroke="currentColor" 
+                                        stroke-width="2" 
+                                        stroke-linecap="round" 
+                                        stroke-linejoin="round"
+                                    /></svg>
                                 </button>
                             </td>
                         </tr>

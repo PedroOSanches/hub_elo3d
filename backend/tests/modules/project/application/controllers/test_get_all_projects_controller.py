@@ -49,7 +49,7 @@ class TestGetAllProjectsController:
 
         usecase = GetAllProjectsUsecase(repo)
         controller = GetAllProjectsController(usecase)
-        response = controller()
+        response = controller(uuid4(), "hospital")
 
         assert len(response) == 2
         assert response[0]["id"] == str(valid_project.id)
@@ -63,7 +63,7 @@ class TestGetAllProjectsController:
 
         usecase = GetAllProjectsUsecase(repo)
         controller = GetAllProjectsController(usecase)
-        response = controller()
+        response = controller(uuid4(), "hospital")
 
         assert response == []
 
@@ -74,10 +74,22 @@ class TestGetAllProjectsController:
 
         usecase = GetAllProjectsUsecase(repo)
         controller = GetAllProjectsController(usecase)
-        response = controller()
+        response = controller(uuid4(), "hospital")
 
         assert isinstance(response, list)
         assert response[0]["date_end"] == "2026-11-15"
         assert response[0]["urgency"] == "high"
         assert "waiting_for_partner" in response[0]["order_status"]
         assert response[0]["files"][0]["title"] == "Modelo 3D"
+
+    def test_partner_filters_by_user(self, repo, valid_project):
+        user_id = uuid4()
+        repo.get_all_projects.return_value = [valid_project]
+
+        usecase = GetAllProjectsUsecase(repo)
+        controller = GetAllProjectsController(usecase)
+        response = controller(user_id, "user")
+
+        assert len(response) == 1
+
+        repo.get_all_projects.assert_called_once_with(user_id)

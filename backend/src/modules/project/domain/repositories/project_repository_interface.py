@@ -11,7 +11,8 @@ class IProjectRepository(ABC):
         pass
 
     @abstractmethod
-    def get_all_projects(self) -> list[Project]:
+    def get_all_projects(self, user_id: UUID | None = None) -> list[Project]:
+    
         pass
 
     @abstractmethod
@@ -32,9 +33,6 @@ class IProjectRepository(ABC):
 
     @abstractmethod
     def available_projects(self, user_id: UUID) -> list[Project]:
-        """
-        Retorna projetos que o usuário tem capacidade de produzir
-        """
         pass
 
     @abstractmethod

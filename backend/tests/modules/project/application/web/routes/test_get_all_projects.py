@@ -13,6 +13,7 @@ from src.modules.project.application.usecases.get_all_projects_usecase import (
 )
 from src.modules.project.application.web.routes.get_all_projects import (
     get_get_all_projects_dependencies,
+    get_get_all_projects_user,
 )
 from src.modules.project.application.web.routes.index import project_router
 from src.modules.project.domain.entities.project import Project
@@ -52,13 +53,15 @@ def client_and_repo():
     controller = GetAllProjectsController(usecase)
 
     app.dependency_overrides[get_get_all_projects_dependencies] = lambda: controller
+    # por padrão, usuário do hospital
+    app.dependency_overrides[get_get_all_projects_user] = lambda: (uuid4(), "hospital")
 
     with TestClient(app) as client:
-        yield client, repo
+        yield client, repo, app
 
 class TestGetAllProjectsRoute:
     def test_get_all_projects_success(self, client_and_repo, valid_project):
-        client, repo = client_and_repo
+        client, repo, _ = client_and_repo
 
         second_project = valid_project.model_copy(update={"id": uuid4(), "title": "Órtese de punho", "category": "orthosis"})
 
@@ -79,7 +82,7 @@ class TestGetAllProjectsRoute:
         assert str(second_project.id) in returned_ids
 
     def test_get_all_projects_empty(self, client_and_repo):
-        client, repo = client_and_repo
+        client, repo, _ = client_and_repo
 
         response = client.get("/projects/get_all")
 
@@ -88,7 +91,7 @@ class TestGetAllProjectsRoute:
         assert len(repo.projects) == 0
 
     def test_get_all_projects_serialization(self, client_and_repo, valid_project):
-        client, repo = client_and_repo
+        client, repo, _ = client_and_repo
 
         repo.create_project(valid_project)
 
@@ -103,3 +106,27 @@ class TestGetAllProjectsRoute:
         assert data[0]["category"] == "prosthesis"
         assert "waiting_for_partner" in data[0]["order_status"]
         assert data[0]["files"][0]["title"] == "Modelo 3D"
+
+    def test_partner_sees_only_projects_of_own_printers(self, client_and_repo, valid_project):
+        client, repo, app = client_and_repo
+        user_id, printer_id = uuid4(), uuid4()
+        mine = valid_project.model_copy(update={"printer_id": printer_id})
+        other = valid_project.model_copy(update={"id": uuid4(), "printer_id": uuid4()})
+
+        repo.create_project(mine)
+        repo.create_project(other)
+        repo.add_user_printer(user_id, printer_id)
+        app.dependency_overrides[get_get_all_projects_user] = lambda: (user_id, "user")
+
+        response = client.get("/projects/get_all")
+
+        assert response.status_code == 200
+        assert [p["id"] for p in response.json()] == [str(mine.id)]
+
+    def test_without_authenticated_user(self, client_and_repo):
+        client, _, app = client_and_repo
+        del app.dependency_overrides[get_get_all_projects_user]
+
+        response = client.get("/projects/get_all")
+
+        assert response.status_code == 401

@@ -70,8 +70,23 @@ const populaFilamentos = async (filamentos) => {
 }
 
 const popularImpressoras = async (impressoras) => {
+    
     let impressorasTable = document.getElementById('impressoras-table')
     impressorasTable.innerHTML = ""
+    
+    if(impressoras.length == 0){
+        impressorasTable.innerHTML = `
+        <tr>
+            <td colspan="5">
+                Você ainda não possui impressoras cadastradas. 
+                Cadastre sua primeira impressora e comece a utilizar o Elo!
+            </td>
+        </tr>`
+        
+        atualizarResumoImpressoras()
+        return
+    }
+    
     impressorasTable.innerHTML = impressoras.map((impressora) => {
         let estado = getEstado(impressora.status)
         let date = new Date(impressora.latest_project).toLocaleDateString("pt-BR")

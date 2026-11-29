@@ -1,12 +1,9 @@
-
 const etapasProjetoAACD = [
     "Recebido",
     "Produção",
     "Finalização",
     "Entrega"
 ];
-
-
 
 const projetosAACD = [
     { id: "016", etapaAtual: "Finalização" },
@@ -45,11 +42,7 @@ const atividadesAACD = [
     }
 ];
 
-
-
 window.initDashboardAACD = function () {
-
-    
     document.querySelectorAll("[data-indicador]").forEach((elemento) => {
         const tipo = elemento.dataset.indicador;
 
@@ -58,7 +51,6 @@ window.initDashboardAACD = function () {
         }
     });
 
-    // Atualiza os indicadores das impressoras
     document.querySelectorAll("[data-impressora]").forEach((elemento) => {
         const tipo = elemento.dataset.impressora;
 
@@ -67,13 +59,17 @@ window.initDashboardAACD = function () {
         }
     });
 
-    
     const cardsProjetos = document.querySelectorAll(
         ".aacd-dashboard__project-card"
     );
 
     cardsProjetos.forEach((card) => {
         const idProjeto = card.dataset.id;
+        const linkDetalhes = card.querySelector(".aacd-dashboard__project-link");
+
+        if (linkDetalhes && idProjeto) {
+            linkDetalhes.href = `/projetos-aacd?projeto=${encodeURIComponent(idProjeto)}`;
+        }
 
         const projeto = projetosAACD.find(
             (projeto) => projeto.id === idProjeto
@@ -82,16 +78,12 @@ window.initDashboardAACD = function () {
         if (!projeto) return;
 
         const indiceEtapa = etapasProjetoAACD.indexOf(projeto.etapaAtual);
-
         if (indiceEtapa === -1) return;
 
         const porcentagem =
             (indiceEtapa / (etapasProjetoAACD.length - 1)) * 100;
 
-        const barra = card.querySelector(
-            ".aacd-dashboard__progress"
-        );
-
+        const barra = card.querySelector(".aacd-dashboard__progress");
         if (!barra) return;
 
         barra.style.setProperty("--progresso", porcentagem + "%");
@@ -111,7 +103,6 @@ window.initDashboardAACD = function () {
         });
     });
 
-    
     const listaAtividades = document.querySelector(
         ".aacd-dashboard__activity-list"
     );

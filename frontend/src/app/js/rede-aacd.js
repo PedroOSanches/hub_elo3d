@@ -298,6 +298,14 @@ window.initRedeAACD = function () {
         preencherTexto("rede-parceiro-email", parceiro.email);
 
         preencherTabela(parceiro.projetos);
+        preencherTexto("rede-parceiro-total-projetos", `${String(parceiro.projetos.length).padStart(2, "0")} Projetos`);
+
+        const status = document.getElementById("rede-parceiro-status");
+        if (status) {
+            const ativo = parceiro.projetosAtivos > 0;
+            status.textContent = ativo ? "Ativo" : "Sem projetos ativos";
+            status.classList.toggle("rede-aacd-modal__active--inactive", !ativo);
+        }
 
         abrirModal();
     }

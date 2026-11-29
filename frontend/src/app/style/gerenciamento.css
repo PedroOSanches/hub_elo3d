@@ -79,7 +79,7 @@ body {
     width: 200px;
     align-self: flex-start;
     margin-top: 0;
-    --app-button-height: 49px;
+    --app-button-height: 50px;
     --app-button-font-size: 16px;
     --app-button-font-weight: 400;
     --app-button-radius: 10px;

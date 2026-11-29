@@ -66,18 +66,47 @@ async function initPerfilHospital() {
     toastTimer = setTimeout(() => (toast.hidden = true), 3000);
   }
 
-  const members = [
-    { nome: 'Ana Carolina da Silva', email: 'anacarolina@aacd.org.br' },
-    { nome: 'Roberto Silveira da Costa', email: 'robertosilveira@aacd.org.br' },
-  ];
+  const institutionId =
+    user.institution_id || (user.role === 'hospital' ? user.user_id : null);
+
+  let members = [];
+  try {
+    const membersResponse = await window.apiFetch(
+      `${window.ENV.API_BASE_URL}/user/get_all_users`
+    );
+    if (membersResponse.ok) {
+      const allUsers = await membersResponse.json();
+      members = allUsers
+        .filter(
+          (u) =>
+            u.role === 'user_hospital' &&
+            institutionId &&
+            u.institution_id === institutionId
+        )
+        .map((u) => ({ nome: u.name || '', email: u.email || '' }));
+    } else {
+      console.error('Falha ao listar membros:', membersResponse.status);
+    }
+  } catch (error) {
+    console.error('Falha ao listar membros:', error);
+  }
 
   function iniciais(nome) {
-    const p = nome.trim().split(/\s+/);
+    const p = (nome || '').trim().split(/\s+/).filter(Boolean);
+    if (!p.length) return '?';
     return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
   }
 
   function renderMembros() {
-    const ul = $('#members');
+    const ul = $('#members'); 
+    if (!members.length) {
+      const li = document.createElement('li');
+      li.className = 'member';
+      li.textContent = 'Nenhum membro cadastrado.';
+      ul.replaceChildren(li);
+      $('#count-membros').textContent = '0';
+      return;
+    }
     ul.replaceChildren(
       ...members.map((m) => {
         const li = document.createElement('li');

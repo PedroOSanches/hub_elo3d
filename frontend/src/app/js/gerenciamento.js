@@ -1,99 +1,138 @@
 async function initGerenciamento() {
   const sessionResponse = await window.apiFetch(
-    `${window.ENV.API_BASE_URL}/auth/me`
+    `${window.ENV.API_BASE_URL}/auth/me`,
   );
   if (!sessionResponse.ok) {
-    throw new Error('Não foi possível validar a permissão do usuário.');
+    throw new Error("Não foi possível validar a permissão do usuário.");
   }
 
   const sessionUser = await sessionResponse.json();
-  const role = sessionUser.role || window.getUserRole?.() || '';
-  const isHospitalUser = role.toLowerCase() === 'user_hospital';
+  const role = sessionUser.role || window.getUserRole?.() || "";
+  const isHospitalUser = role.toLowerCase() === "user_hospital";
   const currentUserResponse = await window.apiFetch(
-    `${window.ENV.API_BASE_URL}/user/get_user/${encodeURIComponent(sessionUser.user_id)}`
+    `${window.ENV.API_BASE_URL}/user/get_user/${encodeURIComponent(sessionUser.user_id)}`,
   );
   if (!currentUserResponse.ok) {
-    throw new Error('Não foi possível carregar os dados da instituição.');
+    throw new Error("Não foi possível carregar os dados da instituição.");
   }
   const currentUser = await currentUserResponse.json();
-  const institutionId = currentUser.institution_id || null;
+  // Usuário "hospital" é a própria instituição: o id dele é o institution_id dos funcionários.
+  const institutionId =
+    currentUser.institution_id ||
+    (currentUser.role === "hospital" ? currentUser.user_id : null);
   const institutionAddress = currentUser.address;
-  let members = [
-    {
-      name: 'Ana Carolina da Silva',
-      email: 'anacarolina@aacd.org.br',
-      phone: '(11) 999999999',
-    },
-    {
-      name: 'Roberto Silveira da Costa',
-      email: 'robertosilveira@aacd.org.br',
-      phone: '(11) 999999999',
-    },
-  ];
-  const membersResponse = await window.apiFetch(
-    `${window.ENV.API_BASE_URL}/user/get_all_users`
-  );
-  if (!membersResponse.ok) {
-    throw new Error('Não foi possível carregar os membros da instituição.');
+
+  // Backend guarda telefone como "tel:+55-11-5576-0777".
+  // Para exibir/editar, tira o "tel:" e os separadores.
+  function telefoneParaExibir(phone) {
+    return String(phone || "").replace(/^tel:/i, "");
   }
-  const allUsers = await membersResponse.json();
-  members = allUsers
-    .filter((user) => user.role === 'user_hospital'
-      && (!institutionId || user.institution_id === institutionId))
+
+  // Para enviar, normaliza para +55DDDNUMERO.
+  function telefoneParaEnvio(phone) {
+    const digits = String(phone || "").replace(/^tel:/i, "").replace(/\D/g, "");
+    if (!digits) return "";
+    return digits.startsWith("55") && digits.length >= 12
+      ? `+${digits}`
+      : `+55${digits}`;
+  }
+
+  // Lê a mensagem de erro do backend (aceita "detail" ou "message").
+  async function lerErroDaApi(response, mensagemPadrao) {
+    try {
+      const error = await response.json();
+      if (error.detail) {
+        return typeof error.detail === "string"
+          ? error.detail
+          : JSON.stringify(error.detail);
+      }
+      return error.message || mensagemPadrao;
+    } catch {
+      return mensagemPadrao;
+    }
+  }
+
+  // A lista de membros não derruba mais a página se a rota falhar (500).
+  let allUsers = [];
+  try {
+    const membersResponse = await window.apiFetch(
+      `${window.ENV.API_BASE_URL}/user/get_all_users`,
+    );
+    if (membersResponse.ok) {
+      allUsers = await membersResponse.json();
+    } else {
+      console.error("Falha ao listar membros:", membersResponse.status);
+    }
+  } catch (error) {
+    console.error("Falha ao listar membros:", error);
+  }
+
+  let members = allUsers
+    .filter(
+      (user) =>
+        user.role === "user_hospital" &&
+        institutionId &&
+        user.institution_id === institutionId,
+    )
     .map((user) => ({
       userId: user.user_id,
       name: user.name,
       email: user.email,
-      phone: user.phone,
+      phone: telefoneParaExibir(user.phone),
     }));
 
-  const list = document.getElementById('member-list');
-  const search = document.getElementById('member-search');
-  const addButton = document.querySelector('.team-page__add');
+  const list = document.getElementById("member-list");
+  const search = document.getElementById("member-search");
+  const addButton = document.querySelector(".team-page__add");
   if (isHospitalUser) {
     addButton?.remove();
   }
 
-  const modalResponse = await fetch('pages/components/membro-modal.html');
+  const modalResponse = await fetch("pages/components/membro-modal.html");
   if (!modalResponse.ok) {
-    throw new Error('Não foi possível carregar o modal de membro.');
+    throw new Error("Não foi possível carregar o modal de membro.");
   }
 
-  document.getElementById('app').insertAdjacentHTML(
-    'beforeend',
-    await modalResponse.text()
-  );
+  document
+    .getElementById("app")
+    .insertAdjacentHTML("beforeend", await modalResponse.text());
 
-  if (!document.getElementById('membro-modal-style')) {
-    const modalStyle = document.createElement('link');
-    modalStyle.id = 'membro-modal-style';
-    modalStyle.rel = 'stylesheet';
-    modalStyle.href = 'style/components/membro-modal.css?v=3';
+  if (!document.getElementById("membro-modal-style")) {
+    const modalStyle = document.createElement("link");
+    modalStyle.id = "membro-modal-style";
+    modalStyle.rel = "stylesheet";
+    modalStyle.href = "style/components/membro-modal.css?v=3";
     document.head.appendChild(modalStyle);
   }
 
-  const modal = document.getElementById('member-modal');
-  const form = document.getElementById('member-form');
-  const modalTitle = document.getElementById('member-modal-title');
-  const passwordField = document.getElementById('member-password-field');
-  const passwordInput = document.getElementById('member-password');
+  const modal = document.getElementById("member-modal");
+  const form = document.getElementById("member-form");
+  const modalTitle = document.getElementById("member-modal-title");
+  const passwordField = document.getElementById("member-password-field");
+  const passwordInput = document.getElementById("member-password");
   const emailInput = form.elements.email;
-  const message = document.getElementById('member-form-message');
-  const submitButton = modal.querySelector('[data-submit-member]');
+  const message = document.getElementById("member-form-message");
+  const submitButton = modal.querySelector("[data-submit-member]");
   let editingMember = null;
+  let enviando = false;
 
   function setButtonText(button, text) {
-    const textElement = button?.shadowRoot?.querySelector('.custom-btn span');
+    const textElement = button?.shadowRoot?.querySelector(".custom-btn span");
     if (textElement) textElement.textContent = text;
+  }
+
+  function mostrarErro(texto) {
+    message.textContent = texto;
+    message.hidden = false;
   }
 
   function openMemberModal(member = null) {
     editingMember = member;
     form.reset();
     message.hidden = true;
-    message.textContent = '';
-    modalTitle.textContent = member ? 'Editar membro' : 'Adicionar membro';
-    setButtonText(submitButton, member ? 'Salvar' : 'Adicionar');
+    message.textContent = "";
+    modalTitle.textContent = member ? "Editar membro" : "Adicionar membro";
+    setButtonText(submitButton, member ? "Salvar" : "Adicionar");
     passwordField.hidden = Boolean(member);
     passwordInput.required = !member;
     emailInput.readOnly = Boolean(member);
@@ -101,164 +140,179 @@ async function initGerenciamento() {
     if (member) {
       form.elements.name.value = member.name;
       form.elements.email.value = member.email;
-      form.elements.phone.value = member.phone;
+      form.elements.phone.value = telefoneParaExibir(member.phone);
     }
 
     modal.showModal();
   }
 
-  function renderMembers(query = '') {
+  function renderMembers(query = "") {
     const normalizedQuery = query.trim().toLowerCase();
-    list.replaceChildren(...members
-      .filter((member) => `${member.name} ${member.email}`.toLowerCase().includes(normalizedQuery))
-      .map((member) => {
-        const element = document.createElement('team-member');
-        element.setAttribute('user-id', member.userId || '');
-        element.setAttribute('name', member.name);
-        element.setAttribute('email', member.email);
-        element.setAttribute('phone', member.phone);
-        if (isHospitalUser) element.setAttribute('readonly', '');
-        return element;
-      }));
+    list.replaceChildren(
+      ...members
+        .filter((member) =>
+          `${member.name} ${member.email}`
+            .toLowerCase()
+            .includes(normalizedQuery),
+        )
+        .map((member) => {
+          const element = document.createElement("team-member");
+          element.setAttribute("user-id", member.userId || "");
+          element.setAttribute("name", member.name);
+          element.setAttribute("email", member.email);
+          element.setAttribute("phone", member.phone);
+          if (isHospitalUser) element.setAttribute("readonly", "");
+          return element;
+        }),
+    );
   }
 
-  search.addEventListener('input', () => renderMembers(search.value));
+  search.addEventListener("input", () => renderMembers(search.value));
 
-  addButton?.addEventListener('click', () => {
+  addButton?.addEventListener("click", () => {
     openMemberModal();
   });
 
-  modal.querySelectorAll('[data-close-member-modal]').forEach((button) => {
-    button.addEventListener('click', () => {
+  modal.querySelectorAll("[data-close-member-modal]").forEach((button) => {
+    button.addEventListener("click", () => {
       editingMember = null;
       modal.close();
     });
   });
 
-  modal.querySelector('[data-submit-member]')?.addEventListener(
-    'click',
-    () => form.requestSubmit()
-  );
+  modal
+    .querySelector("[data-submit-member]")
+    ?.addEventListener("click", () => form.requestSubmit());
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (enviando) return;
+
     const data = new FormData(form);
     const updatedMember = {
-      name: data.get('name'),
-      email: data.get('email'),
-      phone: data.get('phone'),
+      name: data.get("name"),
+      email: data.get("email"),
+      phone: telefoneParaEnvio(data.get("phone")),
     };
 
-    if (editingMember) {
-      if (!editingMember.userId) {
-        message.textContent = 'Não foi possível identificar o membro para atualização.';
-        message.hidden = false;
+    enviando = true;
+    try {
+      // ---------- EDITAR ----------
+      if (editingMember) {
+        if (!editingMember.userId) {
+          mostrarErro("Não foi possível identificar o membro para atualização.");
+          return;
+        }
+
+        let response;
+        try {
+          response = await window.apiFetch(
+            `${window.ENV.API_BASE_URL}/user/update_user`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                user_id: editingMember.userId,
+                new_name: updatedMember.name,
+                new_phone: updatedMember.phone,
+              }),
+            },
+          );
+        } catch {
+          mostrarErro("Erro de conexão. Tente novamente.");
+          return;
+        }
+
+        if (!response.ok) {
+          mostrarErro(
+            await lerErroDaApi(response, "Não foi possível atualizar o membro."),
+          );
+          return;
+        }
+
+        Object.assign(editingMember, {
+          name: updatedMember.name,
+          phone: updatedMember.phone,
+        });
+        renderMembers(search.value);
+        modal.close();
+        editingMember = null;
         return;
       }
 
-      const response = await window.apiFetch(
-        `${window.ENV.API_BASE_URL}/user/update_user`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_id: editingMember.userId,
-            new_name: updatedMember.name,
-            new_phone: updatedMember.phone,
-          }),
-        }
-      );
+      // ---------- CRIAR ----------
+      // O institution_id vem do usuário logado (carregado no início da página).
+      if (!institutionId) {
+        mostrarErro("Seu usuário não está vinculado a uma instituição.");
+        return;
+      }
+
+      const request = {
+        name: updatedMember.name,
+        email: updatedMember.email,
+        password: data.get("password"),
+        phone: updatedMember.phone,
+        role: "user_hospital",
+        institution_id: institutionId,
+        address: institutionAddress,
+      };
+
+      // Log temporário para depuração (remova depois).
+      console.log("payload create:", { ...request, password: "***" });
+
+      let response;
+      try {
+        response = await window.apiFetch(
+          `${window.ENV.API_BASE_URL}/user/create`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(request),
+          },
+        );
+      } catch {
+        mostrarErro("Erro de conexão. Tente novamente.");
+        return;
+      }
 
       if (!response.ok) {
-        let errorMessage = 'Não foi possível atualizar o membro.';
-        try {
-          const error = await response.json();
-          errorMessage = error.detail
-            ? (typeof error.detail === 'string'
-              ? error.detail
-              : JSON.stringify(error.detail))
-            : errorMessage;
-        } catch {
-          // Keep the generic message when the API does not return JSON.
-        }
-        message.textContent = errorMessage;
-        message.hidden = false;
+        // Log temporário para depuração (remova depois).
+        console.log("status:", response.status, await response.clone().text());
+        mostrarErro(
+          await lerErroDaApi(response, "Não foi possível adicionar o membro."),
+        );
         return;
       }
 
-      Object.assign(editingMember, {
-        name: updatedMember.name,
-        phone: updatedMember.phone,
+      const createdUser = await response.json();
+      members.push({
+        ...updatedMember,
+        userId: createdUser.user_id,
       });
       renderMembers(search.value);
       modal.close();
       editingMember = null;
-      return;
+    } finally {
+      enviando = false;
     }
-
-    const request = {
-      name: data.get('name'),
-      email: data.get('email'),
-      password: data.get('password'),
-      phone: data.get('phone'),
-      role: 'user_hospital',
-      institution_id: institutionId,
-      address: institutionAddress,
-    };
-
-    const response = await window.apiFetch(
-      `${window.ENV.API_BASE_URL}/user/create`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(request),
-      }
-    );
-
-    if (!response.ok) {
-      let errorMessage = 'Não foi possível adicionar o membro.';
-      try {
-        const error = await response.json();
-        errorMessage = error.detail
-          ? (typeof error.detail === 'string'
-            ? error.detail
-            : JSON.stringify(error.detail))
-          : errorMessage;
-      } catch {
-        // Keep the generic message when the API does not return JSON.
-      }
-      message.textContent = errorMessage;
-      message.hidden = false;
-      return;
-    }
-
-    const createdUser = await response.json();
-    members.push({
-      ...updatedMember,
-      userId: createdUser.user_id,
-    });
-    renderMembers(search.value);
-    modal.close();
-    editingMember = null;
   });
 
-  modal.addEventListener('click', (event) => {
+  modal.addEventListener("click", (event) => {
     if (event.target === modal) {
       editingMember = null;
       modal.close();
     }
   });
 
-  list.addEventListener('member-edit', (event) => {
+  list.addEventListener("member-edit", (event) => {
     const member = members.find((item) => item.userId === event.detail.userId);
     if (member) openMemberModal(member);
   });
 
-  list.addEventListener('member-delete', async (event) => {
+  list.addEventListener("member-delete", async (event) => {
     const member = members.find((item) => item.userId === event.detail.userId);
     if (!member?.userId) {
-      message.textContent = 'Não foi possível identificar o membro para exclusão.';
-      message.hidden = false;
+      window.alert("Não foi possível identificar o membro para exclusão.");
       return;
     }
 
@@ -266,25 +320,22 @@ async function initGerenciamento() {
       return;
     }
 
-    const response = await window.apiFetch(
-      `${window.ENV.API_BASE_URL}/user/delete_user/${encodeURIComponent(member.userId)}`,
-      { method: 'DELETE' }
-    );
+    let response;
+    try {
+      response = await window.apiFetch(
+        `${window.ENV.API_BASE_URL}/user/delete_user/${encodeURIComponent(member.userId)}`,
+        { method: "DELETE" },
+      );
+    } catch {
+      window.alert("Erro de conexão. Tente novamente.");
+      return;
+    }
 
     if (!response.ok) {
-      let errorMessage = 'Não foi possível excluir o membro.';
-      try {
-        const error = await response.json();
-        errorMessage = error.detail
-          ? (typeof error.detail === 'string'
-            ? error.detail
-            : JSON.stringify(error.detail))
-          : errorMessage;
-      } catch {
-        // Keep the generic message when the API does not return JSON.
-      }
-      message.textContent = errorMessage;
-      message.hidden = false;
+      // O modal está fechado aqui, então o erro vai num alert.
+      window.alert(
+        await lerErroDaApi(response, "Não foi possível excluir o membro."),
+      );
       return;
     }
 

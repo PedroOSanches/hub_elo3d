@@ -73,7 +73,8 @@ class UpdateUserUsecase:
                 gerar_hash_senha(new_password) 
                 if new_password is not None 
                 else stored_user.password_hash
-                )
+                ),
+            created_at=stored_user.created_at
         )
 
         return self.repo.update_user(updated_user=user)

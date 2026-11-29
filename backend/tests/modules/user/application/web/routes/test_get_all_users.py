@@ -63,4 +63,5 @@ class Test_GetAllUsersRoute:
                     },
                     'institution_id': None,
                     'role': 'hospital',
+                    'created_at': response.json()[0].get('created_at')
                     }

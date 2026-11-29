@@ -629,3 +629,9 @@
 
 }
 
+@media (min-width: 769px) {
+    .aacd-dashboard {
+        margin-top: 0;
+        padding-top: 48px;
+    }
+}

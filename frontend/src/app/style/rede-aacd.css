@@ -12,7 +12,7 @@
 
 .rede-aacd {
     min-height: 100vh;
-    padding: 32px 4.2% 48px;
+    padding: 48px 5% 48px;
     background: #F4F0E5;
     color: #171717;
 }
@@ -29,7 +29,7 @@
 
 .rede-aacd__header h1 {
     margin: 0;
-    font-size: 36px;
+    font-size: 34px;
     line-height: 1.25;
     font-weight: 600;
     color: #080808;
@@ -557,7 +557,7 @@
     }
 
     .rede-aacd__header h1 {
-        font-size: 29px;
+        font-size: 27px;
     }
 
     .rede-aacd__search {

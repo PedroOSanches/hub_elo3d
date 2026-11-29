@@ -1,5 +1,7 @@
+from datetime import UTC, datetime
 import uuid
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from pydantic import (
     BaseModel,
@@ -58,6 +60,10 @@ class User(BaseModel):
     role: ROLE = Field(
         ...,
         description="As funções que o usuário tem no sistema"
+    )
+
+    created_at: datetime =  Field(
+        default=datetime.now(UTC)
     )
 
 

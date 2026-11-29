@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
@@ -22,5 +23,8 @@ class UserResponseSchema(BaseModel):
     institution_id: UUID | None = Field(
         default=None,
         exclude_if=None
+    )
+    created_at: datetime = Field(
+        default=datetime.now(UTC)
     )
     role: ROLE

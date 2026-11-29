@@ -57,6 +57,20 @@ function normalizaTelefone(telefone) {
     return `+55${number}`;
 }
 
+function validarRequisitosSenha(senha) {
+  const requisitos = [
+    [senha.length >= 8, 'ao menos 8 caracteres'],
+    [/[a-z]/.test(senha), 'uma letra minúscula'],
+    [/[A-Z]/.test(senha), 'uma letra maiúscula'],
+    [/\d/.test(senha), 'um número'],
+    [/[@$!%*?&]/.test(senha), 'um caractere especial entre @$!%*?&'],
+  ];
+
+  return requisitos
+    .filter(([atendido]) => !atendido)
+    .map(([, descricao]) => descricao);
+}
+
 async function parseApiResponse(response, successMessage) {
   const body = await response.json().catch(() => ({}));
 
@@ -159,6 +173,16 @@ function initLoginPage() {
     if (dados.senha !== dados.confirma) {
       mensagem(formParceiro, 'As senhas não conferem.');
       document.getElementById('cad-confirma').focus();
+      return;
+    }
+
+    const requisitosPendentes = validarRequisitosSenha(dados.senha);
+    if (requisitosPendentes.length) {
+      mensagem(
+        formParceiro,
+        `A senha precisa ter ${requisitosPendentes.join(', ')}.`
+      );
+      document.getElementById('cad-senha').focus();
       return;
     }
 

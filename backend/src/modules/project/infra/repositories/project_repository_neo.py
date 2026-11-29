@@ -350,24 +350,25 @@ class ProjectRepositoryNeo(IProjectRepository):
     def available_projects(self, user_id: UUID) -> list[Project]:
         query = """
         MATCH (u:User)-[:HAS_PRINTER]->(p:Printer {status: 'disponivel'})
-            -[:HAS_FILAMENT]->(f:Filament)
-            <-[:USES_FILAMENT]-(pr:Project)
-            -[:HAS_STATUS]->(st:ProjectStatus)
+        -[:HAS_FILAMENT]->(f:Filament)
+        <-[:USES_FILAMENT]-(pr:Project)
+        -[:HAS_STATUS]->(st:ProjectStatus)
 
         WHERE u.user_id = $user_id
             AND st.status = 'waiting_for_partner'
 
-        WITH DISTINCT pr, p, f
+        WITH DISTINCT pr, f
 
         MATCH (pr)-[:HAS_STATUS]->(all_status:ProjectStatus)
 
-        WITH pr, f, count(all_status) AS status_count,
-            collect(all_status) AS statuses
+        WITH pr, f,
+            count(DISTINCT all_status) AS status_count,
+            collect(DISTINCT all_status) AS statuses
 
         WHERE status_count = 1
             AND statuses[0].status = 'waiting_for_partner'
 
-        MATCH (pr)-[:HAS_FILE]->(pf:ProjectFile)
+        OPTIONAL MATCH (pr)-[:HAS_FILE]->(pf:ProjectFile)
 
         RETURN
             properties(pr) AS project,

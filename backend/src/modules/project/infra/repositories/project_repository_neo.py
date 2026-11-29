@@ -316,7 +316,7 @@ class ProjectRepositoryNeo(IProjectRepository):
             )
 
             SET pt.status = $printer_status
-
+            SET pr.printer_id = $printer_id
             MERGE (pr)-[:USE_PRINTER]->(pt)
 
             FOREACH (status IN $statuses |

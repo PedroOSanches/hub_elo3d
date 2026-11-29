@@ -123,7 +123,7 @@ class ProjectRepositoryNeo(IProjectRepository):
             params = {}
         else:
             match_projects = """
-            MATCH (u:User)<-[:HAS_PRINTER]-(:Printer)<-[:USE_PRINTER]-(p:Project)
+            MATCH (u:User)-[:HAS_PRINTER]->(:Printer)<-[:USE_PRINTER]-(p:Project)
             WHERE u.user_id = $user_id
             WITH DISTINCT p
             """

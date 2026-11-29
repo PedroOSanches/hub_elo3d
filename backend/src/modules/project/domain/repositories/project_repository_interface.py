@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from uuid import UUID
 
+from src.modules.printers.domain.entities.printer import Printer
 from src.modules.project.domain.entities.project import Project
 
 
@@ -32,5 +33,8 @@ class IProjectRepository(ABC):
 
     @abstractmethod
     def available_projects(self, user_id: UUID) -> list[Project]:
-    
         pass
+
+    @abstractmethod
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        raise NotImplementedError

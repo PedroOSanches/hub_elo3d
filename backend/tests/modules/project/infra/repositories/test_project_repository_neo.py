@@ -15,6 +15,9 @@ from src.modules.project.domain.repositories.project_repository_interface import
     IProjectRepository,
 )
 from src.modules.project.infra.dto.project_dto import ProjectDTO
+from src.modules.project.domain.enums.order_status_enum import OrderStatus
+from src.modules.printers.domain.entities.printer import Printer
+from src.modules.printers.domain.entities.status_printer import StatusPrinter
 from src.modules.project.infra.repositories.project_repository_neo import (
     ProjectRepositoryNeo,
 )
@@ -61,6 +64,19 @@ def connection_factory(transaction):
 @fixture
 def repo(connection_factory):
     return ProjectRepositoryNeo(connection_factory)
+
+
+@fixture
+def printer():
+    printer = Printer(
+        apelido="Impressora 1",
+        modelo="Ender 3",
+        tecnologia_impressao="FDM",
+        usuario_id=uuid7(),
+        status=StatusPrinter.DISPONIVEL,
+    )
+    printer.alterar_status(StatusPrinter.EM_USO)
+    return printer
 
 
 def test_implements_repository_interface(repo):
@@ -566,3 +582,46 @@ def test_available_projects_database_error(
 
     with raises(DatabaseError):
         repo.available_projects(project.id)
+
+def test_accept_project_sends_correct_data(
+    repo, project, printer, transaction
+):
+    accepted = project.model_copy(deep=True)
+    accepted.register_order_status(OrderStatus.RECEIVED)
+
+    repo.accept_project(accepted, printer)
+
+    args, kwargs = transaction.run.call_args
+    query = args[0]
+
+    assert "MATCH (pr:Project" in query
+    assert "MATCH (pt:Printer" in query
+    assert "MERGE (pr)-[:USE_PRINTER]->(pt)" in query
+    assert "SET pt.status" in query
+    assert "DETACH DELETE old" in query
+    assert "HAS_STATUS" in query
+
+    assert kwargs["project_id"] == str(accepted.id)
+    assert kwargs["printer_id"] == str(printer.id)
+    assert kwargs["printer_status"] == StatusPrinter.EM_USO.value
+
+    assert len(kwargs["statuses"]) == 2
+    assert kwargs["statuses"][1]["status"] == "received"
+
+def test_accept_project_not_found(
+    repo, project, printer, transaction
+):
+    transaction.run.return_value.single.return_value = None
+
+    with raises(ProjectNotFoundError):
+        repo.accept_project(project, printer)
+
+def test_accept_project_database_error(
+    repo, project, printer, connection_factory
+):
+    connection_factory.execute_write.side_effect = RuntimeError(
+        "Database connection error"
+    )
+
+    with raises(DatabaseError):
+        repo.accept_project(project, printer)

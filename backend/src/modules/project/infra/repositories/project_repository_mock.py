@@ -2,6 +2,7 @@
 from datetime import date
 from uuid import UUID
 
+from src.modules.printers.domain.entities.printer import Printer
 from src.modules.project.domain.entities.project import Project
 from src.modules.project.domain.entities.project_file import ProjectFile
 from src.modules.project.domain.enums.category_enum import Category
@@ -65,6 +66,12 @@ class ProjectRepositoryMock(IProjectRepository):
         deleted_project = self.projects.pop(project_id)
 
         return deleted_project
+
+    def accept_project(self, project: Project, printer: Printer) -> None:
+        if project.id not in self.projects:
+            raise ProjectNotFoundError(project.id)
+
+        self.projects[project.id] = project
     
     def available_projects(self, user_id: UUID) -> list[Project]:
         return [

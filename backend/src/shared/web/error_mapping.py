@@ -1,6 +1,7 @@
 from src.shared.errors.controller_error import MissingParameters, WrongTypeParameter
 from src.shared.errors.domain_error import EntitieError, UnauthorizedAction
 from src.shared.errors.usecase_error import (
+    ConflictError,
     DuplicatedError,
     ForbiddenAction,
     NotFoundError,
@@ -13,6 +14,7 @@ ERROR_STATUS_CODES = {
     UnauthorizedAction: 401,
     ForbiddenAction: 403,
     NotFoundError: 404,
+    ConflictError: 409,
     EntitieError: 406,
     DuplicatedError: 409,
     UnprocessableEntity: 422

@@ -23,6 +23,7 @@ class TestProjectRepositoryInterface:
             "create_project",
             "update_project",
             "delete_project",
+            "accept_project",
             "available_projects",
         }
         

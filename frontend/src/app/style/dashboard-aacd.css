@@ -153,6 +153,13 @@
     min-height: 98px;
 }
 
+.aacd-dashboard__empty {
+    margin: 20px 0;
+    color: #777777;
+    font-size: 13px;
+    text-align: center;
+}
+
 
 .aacd-dashboard__project-id {
     display: flex;

@@ -17,25 +17,25 @@
   <main class="partner-dashboard">
     <header class="partner-welcome">
       <p>Olá,</p>
-      <h1>FabLab <span>Mauá</span></h1>
+      <h1><span id="partner-name">Carregando...</span></h1>
     </header>
 
     <section class="partner-indicators" aria-label="Resumo">
       <article>
         <span class="partner-indicator-icon"><i data-lucide="clock"></i></span>
-        <div><strong>4</strong><small>Projetos em andamento</small></div>
+        <div><strong id="partner-in-progress-count">—</strong><small>Projetos em andamento</small></div>
       </article>
       <article>
         <span class="partner-indicator-icon"><i data-lucide="circle-check"></i></span>
-        <div><strong>2</strong><small>Projetos concluídos</small></div>
+        <div><strong id="partner-completed-count">—</strong><small>Projetos concluídos</small></div>
       </article>
       <article>
         <span class="partner-indicator-icon"><i data-lucide="box"></i></span>
-        <div><strong>8</strong><small>Projetos disponíveis</small></div>
+        <div><strong id="partner-available-count">—</strong><small>Projetos disponíveis</small></div>
       </article>
       <article>
         <span class="partner-indicator-icon"><i data-lucide="printer"></i></span>
-        <div><strong>3</strong><small>Impressoras ativas</small></div>
+        <div><strong id="partner-active-printers-count">—</strong><small>Impressoras ativas</small></div>
       </article>
     </section>
 
@@ -46,15 +46,8 @@
           <div class="partner-project-head">
             <span>Projeto</span><span>Impressora</span><span>Prazo</span><span>Status</span><span></span>
           </div>
-          <div id="partner-project-list">
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="progress" status-label="Em produção" due-date="03/10/2026"></project-row>
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-            <project-row name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-
+          <div id="partner-project-list" aria-live="polite">
+            <p class="partner-project-empty">Carregando projetos...</p>
           </div>
         </div>
       </article>

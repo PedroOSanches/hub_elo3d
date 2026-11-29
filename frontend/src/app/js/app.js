@@ -64,13 +64,13 @@ const routes = {
   "/dashboard-aacd": {
     page: "pages/dashboard-aacd.html",
     title: "Dashboard AACD - Elo3D Hub",
-    style: "style/dashboard-aacd.css",
+    style: "style/dashboard-aacd.css?v=1",
     background: "#F4F0E5",
   },
   "/dashboard-parceiro": {
     page: "pages/dashboard-parceiro.html",
     title: "Dashboard - Elo3D Hub",
-    style: "style/dashboard-parceiro.css?v=3",
+    style: "style/dashboard-parceiro.css?v=4",
     background: "#F4F0E5",
   },
   "/perfil": {
@@ -324,27 +324,141 @@ function loadRouteStyle(stylePath) {
   document.head.appendChild(style);
 }
 
+async function getDashboardData(endpoint, label, emptyOnNotFound = false) {
+  const response = await window.apiFetch(`${ROUTER_API_BASE_URL}${endpoint}`);
+
+  if (emptyOnNotFound && response.status === 404) {
+    return [];
+  }
+
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail = Array.isArray(body?.detail)
+      ? body.detail.map((item) => item.msg).join(" ")
+      : body?.detail || body?.message;
+    throw new Error(detail || `Não foi possível carregar ${label}.`);
+  }
+
+  if (body === null) {
+    throw new Error(`A API retornou uma resposta inválida para ${label}.`);
+  }
+
+  return body;
+}
+
+window.getDashboardData = getDashboardData;
+
+function getCurrentProjectStatus(project) {
+  const statuses = Object.entries(project.order_status || {});
+  if (!statuses.length) {
+    return "waiting_for_partner";
+  }
+
+  return statuses.reduce((latest, current) =>
+    Date.parse(current[1]) > Date.parse(latest[1]) ? current : latest
+  )[0];
+}
+
+function formatDashboardDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").slice(0, 10));
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : "—";
+}
+
 window.initDashboardParceiro = async function () {
   await customElements.whenDefined("card-dashboard");
 
-  const impressoras = [
-    { nome: "Nome da impressora", status: "Em produção" },
-    { nome: "Nome da impressora", status: "Pausa" },
-    { nome: "Nome da impressora", status: "Pausa" },
-    { nome: "Nome da impressora", status: "Online" },
-  ];
+  const sessionUser = await getDashboardData("/auth/me", "a sessão");
+  if (!sessionUser?.user_id) {
+    throw new Error("A sessão não retornou o identificador do usuário.");
+  }
 
-  const prazos = [
-    { badgeText: "3/10", nome: "Nome do projeto", status: "Em produção" },
-    { badgeText: "4/10", nome: "Nome do projeto", status: "Finalizada" },
-    { badgeText: "4/10", nome: "Nome do projeto", status: "Finalizada" },
-  ];
+  const userId = encodeURIComponent(sessionUser.user_id);
+  const [user, projects, printers, availableProjects] = await Promise.all([
+    getDashboardData(`/user/get_user/${userId}`, "o perfil do parceiro"),
+    getDashboardData("/projects/get_all", "os projetos do parceiro"),
+    getDashboardData("/printer/list", "as impressoras do parceiro"),
+    getDashboardData(
+      "/projects/available_projects",
+      "os projetos disponíveis",
+      true
+    ),
+  ]);
 
-  const compImpressoras = document.getElementById("card-impressoras");
-  const compPrazos = document.getElementById("card-prazos");
+  const currentStatus = (project) => getCurrentProjectStatus(project);
+  const inProgressCount = projects.filter((project) =>
+    ["received", "in_progress"].includes(currentStatus(project))
+  ).length;
+  const completedCount = projects.filter((project) =>
+    ["finalized", "delivered"].includes(currentStatus(project))
+  ).length;
+  const activePrintersCount = printers.filter(
+    (printer) => printer.status !== "inativa"
+  ).length;
 
-  if (compImpressoras) compImpressoras.setItems(impressoras);
-  if (compPrazos) compPrazos.setItems(prazos);
+  document.getElementById("partner-name").textContent = user.name || "Parceiro";
+  document.getElementById("partner-in-progress-count").textContent =
+    inProgressCount;
+  document.getElementById("partner-completed-count").textContent =
+    completedCount;
+  document.getElementById("partner-available-count").textContent =
+    availableProjects.length;
+  document.getElementById("partner-active-printers-count").textContent =
+    activePrintersCount;
+
+  const printersById = new Map(
+    printers.map((printer) => [String(printer.id), printer])
+  );
+  const statusLabels = {
+    waiting_for_partner: { className: "waiting", label: "Aguardando parceiro" },
+    received: { className: "progress", label: "Recebido" },
+    in_progress: { className: "progress", label: "Em produção" },
+    finalized: { className: "done", label: "Finalizado" },
+    delivered: { className: "done", label: "Entregue" },
+  };
+  const projectList = document.getElementById("partner-project-list");
+  projectList.replaceChildren();
+
+  if (!projects.length) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "partner-project-empty";
+    emptyMessage.textContent =
+      "Nenhum projeto associado às suas impressoras.";
+    projectList.append(emptyMessage);
+  } else {
+    const sortedProjects = [...projects].sort(
+      (left, right) => Date.parse(left.date_end) - Date.parse(right.date_end)
+    );
+
+    sortedProjects.forEach((project) => {
+      const currentProjectStatus = currentStatus(project);
+      const status = statusLabels[currentProjectStatus] || {
+        className: "waiting",
+        label: currentProjectStatus,
+      };
+      const printer = printersById.get(String(project.printer_id));
+      const row = document.createElement("project-row");
+
+      row.setAttribute("name", project.title || "Projeto");
+      row.setAttribute("printer", printer?.apelido || "—");
+      row.setAttribute("status", status.className);
+      row.setAttribute("status-label", status.label);
+      row.setAttribute("due-date", formatDashboardDate(project.date_end));
+      projectList.append(row);
+    });
+  }
+
+  const printerStatusLabels = {
+    disponivel: "Online",
+    em_uso: "Em produção",
+    inativa: "Pausa",
+  };
+  const printerCard = document.getElementById("card-impressoras");
+  printerCard?.setItems(
+    printers.map((printer) => ({
+      nome: printer.apelido,
+      status: printerStatusLabels[printer.status] || printer.status,
+    }))
+  );
 };
 
 async function renderRoute() {
@@ -416,11 +530,11 @@ async function renderRoute() {
     }
 
     if (route.page === "pages/dashboard-aacd.html") {
-      window.initDashboardAACD?.();
+      await window.initDashboardAACD?.();
     }
 
     if (route.page === "pages/dashboard-parceiro.html") {
-      window.initDashboardParceiro?.();
+      await window.initDashboardParceiro?.();
       await window.initProjectsPage?.();
     }
 

@@ -117,13 +117,12 @@ class ProjectRepositoryNeo(IProjectRepository):
         self,
         user_id: UUID | None = None
     ) -> list[Project]:
-        # com user_id, a consulta já começa pelas impressoras do usuário
         if user_id is None:
             match_projects = "MATCH (p:Project)"
             params = {}
         else:
             match_projects = """
-            MATCH (u:User)<-[:HAS_PRINTER]-(:Printer)<-[:USE_PRINTER]-(p:Project)
+            MATCH (u:User)-[:HAS_PRINTER]->(:Printer)<-[:USE_PRINTER]-(p:Project)
             WHERE u.user_id = $user_id
             WITH DISTINCT p
             """
@@ -317,7 +316,7 @@ class ProjectRepositoryNeo(IProjectRepository):
             )
 
             SET pt.status = $printer_status
-
+            SET pr.printer_id = $printer_id
             MERGE (pr)-[:USE_PRINTER]->(pt)
 
             FOREACH (status IN $statuses |
@@ -350,24 +349,25 @@ class ProjectRepositoryNeo(IProjectRepository):
     def available_projects(self, user_id: UUID) -> list[Project]:
         query = """
         MATCH (u:User)-[:HAS_PRINTER]->(p:Printer {status: 'disponivel'})
-            -[:HAS_FILAMENT]->(f:Filament)
-            <-[:USES_FILAMENT]-(pr:Project)
-            -[:HAS_STATUS]->(st:ProjectStatus)
+        -[:HAS_FILAMENT]->(f:Filament)
+        <-[:USES_FILAMENT]-(pr:Project)
+        -[:HAS_STATUS]->(st:ProjectStatus)
 
         WHERE u.user_id = $user_id
             AND st.status = 'waiting_for_partner'
 
-        WITH DISTINCT pr, p, f
+        WITH DISTINCT pr, f
 
         MATCH (pr)-[:HAS_STATUS]->(all_status:ProjectStatus)
 
-        WITH pr, f, count(all_status) AS status_count,
-            collect(all_status) AS statuses
+        WITH pr, f,
+            count(DISTINCT all_status) AS status_count,
+            collect(DISTINCT all_status) AS statuses
 
         WHERE status_count = 1
             AND statuses[0].status = 'waiting_for_partner'
 
-        MATCH (pr)-[:HAS_FILE]->(pf:ProjectFile)
+        OPTIONAL MATCH (pr)-[:HAS_FILE]->(pf:ProjectFile)
 
         RETURN
             properties(pr) AS project,

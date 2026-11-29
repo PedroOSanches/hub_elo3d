@@ -1,14 +1,14 @@
 .partner-header {
   height: 65px;
 }
+
 .partner-dashboard {
-  height: calc(100vh - 65px);
+  min-height: calc(100vh - 65px);
   padding: 24px 40px 18px;
   box-sizing: border-box;
   background: #f4f0e5;
   color: #141414;
   font-family: "Sora", sans-serif;
-  overflow: hidden;
 }
 
 .partner-welcome {

@@ -14,6 +14,9 @@ const registrarImpressora = async (dados) => {
             `/printer/create`,
             request,
         )
+        await api_router.post(
+            '/auth/refresh'
+        ) 
         return response.data
     } catch (err){
         throw err
@@ -24,6 +27,9 @@ const carregarImpressoras = async () => {
     try{
         let response = await api_router.get(
             `/printer/list`
+        )
+        await api_router.post(
+            '/auth/refresh'
         )
         return response.data
     } catch (err) {
@@ -37,6 +43,9 @@ const resgatarImpressora = async (id) => {
         let response = await api_router.get(
             `/printer/get/${id}`
         )
+        await api_router.post(
+            '/auth/refresh'
+        )
         return response.data 
     } catch(err){
         console.error(err)
@@ -48,6 +57,9 @@ const deletarImpressora = async (id) => {
         let response = await api_router.delete(
             `/printer/delete/${id}`
         )
+        await api_router.post(
+            '/auth/refresh'
+        )
     } catch (err){
         throw err
     }
@@ -58,6 +70,9 @@ const atualizarImpressora = async (id, dados) => {
         const response = await api_router.patch(
             `/printer/update/${id}`,
             dados,
+        )
+        await api_router.post(
+            '/auth/refresh'
         )
         return response.data
     } catch (err){

@@ -1,3 +1,4 @@
+from datetime import datetime
 import uuid
 
 from pydantic import BaseModel, ConfigDict
@@ -19,3 +20,5 @@ class PrinterResponseSchema(BaseModel):
     altura: int
     largura: int
     profundidade: int
+
+    latest_project: datetime | None

@@ -62,7 +62,7 @@ def test_create_printer(valid_request, access_token):
         'altura': 100,
         'largura': 100,
         'profundidade': 100,
-            }
+        }
 
 
     assert data.get('apelido') == response_esperada.get('apelido')

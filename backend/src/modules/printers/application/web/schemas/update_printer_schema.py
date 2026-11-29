@@ -1,3 +1,4 @@
+from datetime import datetime
 import uuid
 
 from pydantic import Field
@@ -19,3 +20,7 @@ class UpdatePrinterRequestSchema(BaseRequestSchema):
     altura: int | None = None
     largura: int | None = None
     profundidade: int | None = None
+
+    latest_project: datetime | None = Field(
+        default=None
+    )

@@ -59,6 +59,9 @@ def valid_printer(user_id, status=StatusPrinter.DISPONIVEL) -> Printer:
         tecnologia_impressao="FDM",
         usuario_id=user_id,
         status=status,
+        largura=100,
+        altura=100,
+        profundidade=100,
     )
 
 @fixture

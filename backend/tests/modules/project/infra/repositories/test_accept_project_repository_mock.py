@@ -42,6 +42,9 @@ def valid_printer() -> Printer:
         tecnologia_impressao="FDM",
         usuario_id=uuid4(),
         status=StatusPrinter.DISPONIVEL,
+        largura=100,
+        altura=100,
+        profundidade=100,
     )
 
 def test_accept_project_persists_project():

@@ -429,7 +429,7 @@ async function renderRoute() {
     }
 
     if (route.page === "pages/rede-aacd.html") {
-      window.initRedeAACD?.();
+      await window.initRedeAACD?.();
     }
   } catch (error) {
     console.error(error);

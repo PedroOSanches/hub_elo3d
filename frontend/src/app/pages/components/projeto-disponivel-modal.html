@@ -1,37 +1,100 @@
 <dialog class="modal" id="modal-projeto" aria-labelledby="modal-titulo">
     <button type="button" class="modal_fechar" data-fechar-modal aria-label="Fechar">
-        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-            <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <line x1="21" y1="3" x2="3" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="20" y1="4" x2="4" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
     </button>
 
-    <div class="modal_topo">
-        <h2 id="modal-titulo">Órtese de punho</h2>
-        <p class="modal_prazo">Prazo <span id="modal-prazo">03/10</span></p>
+    <header class="modal_topo">
+        <div class="modal_identificacao">
+            <p class="modal_sobretitulo">Detalhes do projeto</p>
+            <h2 id="modal-titulo">Órtese de punho</h2>
+            <ul class="modal_tags">
+                <li>Material: <span id="modal-material">PLA</span></li>
+                <li>Processo: <span id="modal-processo">FDM</span></li>
+                <li>Tipo: <span id="modal-tipo">Órtese</span></li>
+            </ul>
+        </div>
+        <div class="modal_prazo" aria-label="Prazo de entrega">
+            <span class="modal_prazo-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M7 3v4M17 3v4M3 10h18"/>
+                    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="3"/>
+                </svg>
+            </span>
+            <span class="modal_prazo-texto">
+                <small>Prazo de entrega</small>
+                <strong id="modal-prazo">03/10</strong>
+            </span>
+        </div>
+    </header>
+
+    <div class="modal_cards">
+        <section class="modal_dados" aria-labelledby="modal-dados-titulo">
+            <div class="modal_card-cabecalho">
+                <span class="modal_card-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9V3h12v6"/>
+                        <rect x="4" y="9" width="16" height="9" rx="2"/>
+                        <path d="M7 15h10v6H7zM17 12h.01"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 id="modal-dados-titulo">Dados técnicos</h3>
+                    <p>Impressora e configurações</p>
+                </div>
+            </div>
+            <div class="modal_card-conteudo">
+                <p class="modal_campo-label">Configuração atual</p>
+                <p class="modal_equipamento">Equipamento: <span id="modal-equipamento">Prusa i3 MK3S+ (FDM, 250x210x10mm)</span></p>
+            </div>
+        </section>
+
+        <section class="modal_arquivos" aria-labelledby="modal-arquivos-titulo">
+            <div class="modal_card-cabecalho">
+                <span class="modal_card-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2"/>
+                        <path d="M3 10h18l-3 10H6L3 10z"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3 id="modal-arquivos-titulo">Arquivos do projeto</h3>
+                    <p>Documentos para a produção</p>
+                </div>
+            </div>
+            <a class="modal_download" id="modal-arquivo" href="#" aria-label="Acessar arquivo do projeto">
+                <span class="modal_download-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6M9 14l3 3 3-3M12 11v6"/>
+                    </svg>
+                </span>
+                <span class="modal_download-infos">
+                    <strong id="modal-arquivo-nome">ortese_punho_v3.stl (12MB)</strong>
+                    <small>Arquivo para impressão 3D</small>
+                </span>
+                <span class="modal_download-seta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/>
+                    </svg>
+                </span>
+            </a>
+        </section>
     </div>
 
-    <ul class="modal_tags">
-        <li>Material: <span id="modal-material">PLA</span></li>
-        <li>Processo: <span id="modal-processo">FDM</span></li>
-        <li>Tipo: <span id="modal-tipo">Órtese</span></li>
-    </ul>
-
-    <section class="modal_dados">
-        <h3>Dados e arquivos</h3>
-        <h4>Impressora e configurações</h4>
-        <p>Equipamento: <span id="modal-equipamento">Prusa i3 MK3S+ (FDM, 250x210x10mm)</span></p>
-
-        <h4 class="modal_arquivos-titulo">Arquivos do Projeto</h4>
-        <a class="modal_download" id="modal-arquivo" href="#">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span id="modal-arquivo-nome">ortese_punho_v3.stl (12MB)</span>
-        </a>
-    </section>
-
-    <div class="modal_acoes">
+    <footer class="modal_acoes">
+        <div class="modal_orientacao">
+            <span class="modal_orientacao-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v6M12 7h.01"/>
+                </svg>
+            </span>
+            <p>Ao aceitar este projeto, você se compromete com sua produção conforme os requisitos e o prazo informados.</p>
+        </div>
         <button type="button" class="modal_aceitar">Aceitar Projeto</button>
-    </div>
+    </footer>
 </dialog>

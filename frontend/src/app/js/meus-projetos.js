@@ -86,7 +86,9 @@ async function initProjectsPage() {
   }
 
   document.addEventListener('project-detail-request', openModal);
-  modal.querySelector('[data-open-status]')?.addEventListener('click', openStatusModal);
+  modal.querySelectorAll('[data-open-status]').forEach(button => {
+    button.addEventListener('click', openStatusModal);
+  });
   modal.querySelectorAll('[data-modal-close]').forEach(element => {
     element.addEventListener('click', closeModal);
   });

@@ -1,55 +1,105 @@
 <div class="project-modal" id="project-modal" hidden>
   <div class="project-modal__backdrop" data-modal-close></div>
-  <section class="project-modal__content" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+  <section class="project-modal__content" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" tabindex="-1">
     <button class="project-modal__close" type="button" aria-label="Fechar" data-modal-close>
       <i data-lucide="x"></i>
     </button>
 
     <header class="project-modal__header">
-      <div>
+      <div class="project-modal__heading">
+        <p class="project-modal__eyebrow">Detalhes do projeto</p>
         <h2 id="project-modal-title">Órtese de punho</h2>
-        <div class="project-modal__tags">
+        <div class="project-modal__tags" aria-label="Especificações do projeto">
           <span>Material: PLA</span>
           <span>Processo: FDM</span>
           <span>Tipo: Órtese</span>
         </div>
       </div>
-      <strong>Prazo <span id="project-modal-due-date">03/10</span></strong>
+      <div class="project-modal__deadline" aria-label="Prazo do projeto">
+        <i data-lucide="calendar-days" aria-hidden="true"></i>
+        <div>
+          <span>Prazo de entrega</span>
+          <strong id="project-modal-due-date">03/10</strong>
+        </div>
+      </div>
     </header>
 
-    <article class="project-modal__data">
-      <h3>Dados e arquivos</h3>
-      <p class="project-modal__subtitle">Impressora e configurações</p>
-      <p id="project-modal-printer">Equipamento: Prusa i3 MK3S+ (FDM, 250x210x210mm)</p>
-      <h4>Arquivos do Projeto</h4>
-      <a href="#" download>
-        <i data-lucide="download"></i>
-        ortese_punho_v3.stl (12MB)
-      </a>
-    </article>
+    <div class="project-modal__information">
+      <article class="project-modal__data">
+        <div class="project-modal__card-heading">
+          <span class="project-modal__card-icon" aria-hidden="true">
+            <i data-lucide="printer"></i>
+          </span>
+          <div>
+            <h3>Dados técnicos</h3>
+            <p>Impressora e configurações</p>
+          </div>
+        </div>
+        <p class="project-modal__field-label">Configuração atual</p>
+        <p class="project-modal__printer" id="project-modal-printer">Equipamento: Prusa i3 MK3S+ (FDM, 250x210x210mm)</p>
+      </article>
 
-    <div class="project-modal__timeline" aria-label="Etapas do projeto">
-      <div class="project-modal__step is-complete">
-        <span><i data-lucide="check"></i></span>
-        <small>Assumido<br>(21/09)</small>
-      </div>
-      <div class="project-modal__connector"></div>
-      <div class="project-modal__step is-complete">
-        <span><i data-lucide="check"></i></span>
-        <small>Preparação<br>(25/09)</small>
-      </div>
-      <div class="project-modal__connector"></div>
-      <div class="project-modal__step is-complete">
-        <span><i data-lucide="check"></i></span>
-        <small>Em produção<br>(27/09)</small>
-      </div>
-      <div class="project-modal__connector"></div>
-      <div class="project-modal__step">
-        <button class="project-modal__status-button" type="button" data-open-status aria-label="Adicionar status">
-          <i data-lucide="plus"></i>
-        </button>
-        <small>Adicionar status</small>
-      </div>
+      <article class="project-modal__files">
+        <div class="project-modal__card-heading">
+          <span class="project-modal__card-icon" aria-hidden="true">
+            <i data-lucide="folder-open"></i>
+          </span>
+          <div>
+            <h3>Arquivos do projeto</h3>
+            <p>Documentos para a produção</p>
+          </div>
+        </div>
+        <a class="project-modal__file-link" href="#" download>
+          <span class="project-modal__file-icon" aria-hidden="true"><i data-lucide="file-box"></i></span>
+          <span class="project-modal__file-details">
+            <strong>ortese_punho_v3.stl</strong>
+            <small>Arquivo STL · 12 MB</small>
+          </span>
+          <i data-lucide="download" aria-hidden="true"></i>
+        </a>
+      </article>
     </div>
+
+    <section class="project-modal__tracking" aria-labelledby="project-modal-tracking-title">
+      <div class="project-modal__tracking-header">
+        <div>
+          <h3 id="project-modal-tracking-title">Acompanhamento da produção</h3>
+          <p>Confira as etapas registradas neste projeto.</p>
+        </div>
+        <span class="project-modal__tracking-badge">Em produção</span>
+      </div>
+
+      <div class="project-modal__timeline" aria-label="Etapas do projeto">
+        <div class="project-modal__step is-complete">
+          <span><i data-lucide="check"></i></span>
+          <small>Assumido <em>21/09</em></small>
+        </div>
+        <div class="project-modal__connector is-complete"></div>
+        <div class="project-modal__step is-complete">
+          <span><i data-lucide="check"></i></span>
+          <small>Preparação <em>25/09</em></small>
+        </div>
+        <div class="project-modal__connector is-complete"></div>
+        <div class="project-modal__step is-current" aria-current="step">
+          <span><i data-lucide="settings-2"></i></span>
+          <small>Em produção <em>27/09</em></small>
+        </div>
+        <div class="project-modal__connector"></div>
+        <div class="project-modal__step project-modal__step--action">
+          <button class="project-modal__timeline-add" type="button" data-open-status aria-label="Adicionar status">
+            <i data-lucide="plus"></i>
+          </button>
+          <small>Adicionar status</small>
+        </div>
+      </div>
+
+      <div class="project-modal__tracking-footer">
+        <p>Atualize o andamento para manter a AACD informada.</p>
+        <button class="project-modal__status-button" type="button" data-open-status>
+          <i data-lucide="plus" aria-hidden="true"></i>
+          <span>Adicionar status</span>
+        </button>
+      </div>
+    </section>
   </section>
 </div>

@@ -37,7 +37,9 @@ const rede = async () => {
             projetos
         };
     });
-
+    await api_router.post(
+        '/auth/refresh'
+    )
     return parceirosFormatados;
 };
 

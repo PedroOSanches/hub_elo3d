@@ -237,69 +237,72 @@ body {
 .lista {
     flex: 1;
     min-width: 0;
-    background-color: #FAF8F3;
-    border: 1px solid #E3DCCB;
-    border-radius: 18px;
-    padding: 28px;
     margin-top: 28px;
+    padding: 21px 18px 33px;
+    background: rgb(255 253 250 / 74%);
+    border: 1px solid #e3ddd2;
+    border-radius: 20px;
 }
 
 
 .lista_tabela {
-    background-color: #FFFFFF;
-    border: 1px solid #E8E2D3;
-    border-radius: 6px;
-    overflow-x: auto;
-    padding-bottom: 28px;
+    overflow: auto;
+    max-height: 420px;
+    background: #fff;
+    border: 2px solid #e5ded3;
+    border-radius: 7px;
 }
-
 
 table {
     width: 100%;
-    min-width: 560px;
+    min-width: 760px;
+    table-layout: fixed;
     border-collapse: collapse;
 }
 
+th:nth-child(1) { width: 22%; }
+th:nth-child(2) { width: 22%; }
+th:nth-child(3) { width: 16%; }
+th:nth-child(4) { width: 17%; }
+th:nth-child(5) { width: 23%; }
 
 thead {
-    background-color: #F6F0E2;
+    background: #f8f4ec;
 }
-
 
 th {
-    padding: 14px 12px;
-    font-size: 20px;
-    font-weight: 400;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 60px;
+    padding: 0 16px;
+    background: #f8f4ec;
+    font-size: 1rem;
+    font-weight: 700;
     text-align: center;
 }
-
-
-th:first-child,
-td:first-child {
-    text-align: left;
-    padding-left: 12px;
-}
-
 
 td {
-    padding: 14px 12px;
-    font-size: 17px;
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e5e0d6;
+    font-size: 0.94rem;
     text-align: center;
-    border-bottom: 1px solid #E3DCCB;
+    vertical-align: middle;
 }
 
-
 tbody tr:last-child td {
-    border-bottom: none;
+    border-bottom: 0;
 }
 
 
 .urgencia {
     display: inline-block;
-    min-width: 88px;
-    padding: 2px 14px;
+    min-width: 80px;
+    padding: 3px 14px;
     border-radius: 20px;
-    font-size: 17px;
+    font-size: 0.82rem;
+    font-weight: 600;
 }
 
 
@@ -324,8 +327,11 @@ tbody tr:last-child td {
     justify-content: center;
     width: 32px;
     height: 32px;
+    background: none;
+    border: none;
     border-radius: 50%;
     color: #A10029;
+    cursor: pointer;
     transition: background-color 0.2s;
 }
 

@@ -274,6 +274,15 @@
   .partner-indicators article:nth-child(2) {
     border-right: 0;
   }
+  .partner-indicators article {
+    justify-content: flex-start;
+    padding-left: 12%;
+    box-sizing: border-box;
+  }
+
+  .partner-indicator-icon {
+    flex: 0 0 38px;
+  }
 }
 
 @media (max-width: 500px) {
@@ -308,4 +317,8 @@
   .partner-projects #partner-project-list {
     height: 214px;
   }
+  .partner-indicators article {
+    padding-left: 12%;
+  }
 }
+

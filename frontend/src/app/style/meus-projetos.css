@@ -177,3 +177,105 @@ body {
 @media (max-width: 480px) {
   .project-summary { grid-template-columns: 1fr; }
 }
+
+
+@media (max-width: 800px) {
+  .projects-page,
+  .projects-table-card,
+  .projects-table-wrapper {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .projects-table-card {
+    height: auto;
+    padding: 16px;
+  }
+
+  .projects-table-wrapper {
+    display: block;
+    flex: none;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+  }
+
+  .projects-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .projects-table-header {
+    display: none;
+  }
+
+  #projects-list {
+    display: grid;
+    gap: 14px;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  #projects-list project-row {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.projects-mobile-search {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .projects-mobile-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .projects-mobile-search > label {
+    color: #4a4a4a;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .projects-mobile-search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #e3ddd2;
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  .projects-mobile-search-field:focus-within {
+    border-color: #b9003c;
+  }
+
+  .projects-mobile-search-field span {
+    color: #b9003c;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .projects-mobile-search-field input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #151515;
+    font: inherit;
+    font-size: 13px;
+  }
+}

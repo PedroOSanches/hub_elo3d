@@ -62,3 +62,65 @@
   line-height: 0;
   cursor: pointer;
 }
+
+@media (max-width: 800px) {
+  :host(:not([compact])) {
+    display: block;
+    min-width: 0;
+  }
+
+  :host(:not([compact])) .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 12px;
+    min-height: 0;
+    padding: 20px;
+    background: #fffdfa;
+    border: 1px solid #e3ddd2;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+
+  :host(:not([compact])) .row > div {
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :host(:not([compact])) .row > div::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 5px;
+    color: #777;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  :host(:not([compact])) .row > div:first-child {
+    grid-column: 1 / -1;
+    color: #151515;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  :host(:not([compact])) .row > div:nth-child(4) {
+    align-self: center;
+  }
+
+  :host(:not([compact])) .project-action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: center;
+  }
+
+  :host(:not([compact])) .project-action::before {
+    display: none;
+  }
+
+  :host(:not([compact])) .project-detail-link {
+    font-size: 32px;
+    line-height: 1;
+  }
+}

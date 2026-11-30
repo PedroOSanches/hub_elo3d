@@ -14,6 +14,7 @@ async function initProjectsPage() {
   document.head.appendChild(statusModalStyle);
 
   const search = document.getElementById('project-search');
+  const mobileSearch = document.getElementById('project-search-mobile');
   const rows = [...document.querySelectorAll('#projects-list project-row')];
   let modal = document.getElementById('project-modal');
 
@@ -76,14 +77,24 @@ async function initProjectsPage() {
     statusModal.hidden = false;
   };
 
-  if (search) {
-    search.addEventListener('input', () => {
-      const query = search.value.trim().toLowerCase();
-      rows.forEach(row => {
-        row.hidden = query !== '' && !row.dataset.project.includes(query);
-      });
+  
+  const filterProjects = query => {
+   const normalizedQuery = query.trim().toLowerCase();
+
+    rows.forEach(row => {
+     row.hidden = normalizedQuery !== '' &&
+       !row.dataset.project.includes(normalizedQuery);
     });
-  }
+   };
+
+   [search, mobileSearch].forEach(input => {
+     if (input) {
+       input.addEventListener('input', () => {
+         filterProjects(input.value);
+       });
+      }
+    });
+
 
   document.addEventListener('project-detail-request', openModal);
   modal.querySelectorAll('[data-open-status]').forEach(button => {

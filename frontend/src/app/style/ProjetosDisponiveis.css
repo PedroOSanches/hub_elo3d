@@ -357,6 +357,7 @@ tbody tr:last-child td {
     }
 }
 
+
 @media (max-width: 480px) {
     .projetos {
         padding: 28px 16px 40px;
@@ -365,7 +366,12 @@ tbody tr:last-child td {
     .projetos_cabecalho h1 {
         font-size: 30px;
     }
+
+    .projetos_conteudo {
+        margin-top: 40px;
+    }
 }
+
 
 .modal {
     position: relative;

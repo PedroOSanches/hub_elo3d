@@ -116,6 +116,7 @@
 .nav-menu-toggle,
 .nav-mobile-menu {
   display: none;
+  width: 100%;
 }
 
 .nav-logo:focus-visible,
@@ -142,6 +143,7 @@
   .navbar {
     overflow: visible;
     border-radius: 0;
+    width: 100%;
     background: #A10029;
   }
 
@@ -197,7 +199,7 @@
     position: absolute;
     top: 65px;
     right: 0;
-    width: min(360px, 100%);
+    width: min(100%, 100%);
     padding: 0 0 14px 22px;
     background: transparent;
     filter: drop-shadow(0 12px 16px rgb(42 0 15 / 16%));

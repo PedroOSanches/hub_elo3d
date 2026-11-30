@@ -7,17 +7,16 @@
 
     <h2 id="status-modal-title">Adicionar Status</h2>
 
-    <label for="project-status">Status</label>
-    <select id="project-status">
-      <option value="" selected disabled>Selecione um status</option>
-      <option value="assumido">Em Progresso</option>
-      <option value="preparacao">Finalizado</option>
-      <option value="producao">Enviado</option>
-      <option value="finalizado">Recebido</option>
+    <label for="status-select">Status</label>
+    <select id="status-select" name="status">
+      <option value="">Selecione um status</option>
+      <option value="received">Assumido</option>
+      <option value="in_progress">Em produção</option>
+      <option value="finalized">Finalizado</option>
+      <option value="delivered">Entregue</option>
     </select>
 
-    <label for="project-status-date">Data</label>
-    <input id="project-status-date" type="date">
+    
 
     <app-button
       class="status-modal__save"

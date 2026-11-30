@@ -1,5 +1,8 @@
-import { carregarProjetosDisponiveis } from './projetos.js?v=2';
-async function initProjetosDisponiveis() {
+import {
+  carregarProjetosDisponiveis,
+  aceitarProjeto,
+  carregarImpressoras,
+} from './projetos.js?v=3';async function initProjetosDisponiveis() {
   const app = document.getElementById("app");
 
   document.getElementById("filtros-projetos-disponiveis-style")?.remove();
@@ -55,13 +58,17 @@ async function initProjetosDisponiveis() {
     if (Array.isArray(responseData)) {
       projetos = responseData;
     } else if (responseData && typeof responseData === "object") {
-      projetos = responseData.projects || responseData.data || [responseData];
+      projetos = responseData.projects || responseData.data || [];
     }
   } catch (error) {
-    console.error("Erro ao carregar projetos disponíveis:", error);
-    tbody.innerHTML =
-      '<tr><td colspan="5" style="text-align: center; padding: 20px; color: #d9534f;">Erro ao carregar projetos disponíveis da API.</td></tr>';
-    return;
+    if (error.response?.status === 404) {
+      projetos = []; // sem projetos disponíveis: não é erro
+    } else {
+      console.error("Erro ao carregar projetos disponíveis:", error);
+      tbody.innerHTML =
+        '<tr><td colspan="5" style="text-align: center; padding: 20px; color: #d9534f;">Erro ao carregar projetos disponíveis da API.</td></tr>';
+      return;
+    }
   }
 
   const traduzirUrgencia = (urg) => {
@@ -74,7 +81,7 @@ async function initProjetosDisponiveis() {
 
     if (!lista || lista.length === 0) {
       tbody.innerHTML =
-        '<tr><td colspan="5" style="text-align: center; padding: 20px;">Nenhum projeto disponível encontrado.</td></tr>';
+        '<tr><td colspan="5" style="text-align: center; padding: 20px;">Nenhum projeto disponível encontrado. Verifique se tem impressoras dísponíveis para aceitar projetos. </td></tr>';
       return;
     }
 
@@ -114,6 +121,7 @@ async function initProjetosDisponiveis() {
                         data-material="${filamento}"
                         data-processo="${processo}"
                         data-tipo="${tipo}"
+                        data-id="${projeto.id}"
                         data-equipamento="${equipamento}"
                         data-arquivo="${arquivoNome}"
                         data-arquivo-url="${arquivoUrl}">
@@ -130,6 +138,8 @@ async function initProjetosDisponiveis() {
     reassociarEventosModal();
   };
 
+  let projetoAtual = null;
+
   const reassociarEventosModal = () => {
     app.querySelectorAll("[data-abrir-modal]").forEach((botao) => {
       botao.onclick = () => {
@@ -143,6 +153,7 @@ async function initProjetosDisponiveis() {
         campos.equipamento.textContent = d.equipamento;
         campos.arquivoNome.textContent = d.arquivo;
         campos.arquivoLink.href = d.arquivoUrl || "#";
+        projetoAtual = { id: d.id };
 
         modal.showModal();
       };
@@ -150,6 +161,40 @@ async function initProjetosDisponiveis() {
   };
 
   renderTabela(projetos);
+
+  const selectImpressora = document.getElementById("modal-impressora");
+    try {
+      const impressoras = await carregarImpressoras();
+      selectImpressora.length = 1; // mantém só o placeholder
+      impressoras.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.apelido;
+        selectImpressora.appendChild(opt);
+      });
+    } catch (e) {
+      console.error("Erro ao carregar impressoras:", e);
+    }
+
+    const botaoAceitar = modal.querySelector(".modal_aceitar");
+    botaoAceitar.onclick = async () => {
+      if (!projetoAtual?.id) return;
+      if (!selectImpressora.value) {
+        alert("Selecione a impressora que vai produzir o projeto.");
+        return;
+      }
+      botaoAceitar.disabled = true;
+      try {
+        await aceitarProjeto(projetoAtual.id, selectImpressora.value);
+        modal.close();
+        await initProjetosDisponiveis(); // recarrega a lista
+      } catch (e) {
+        console.error(e);
+        alert("Não foi possível aceitar o projeto.");
+      } finally {
+        botaoAceitar.disabled = false;
+      }
+    };
 
   modal
     .querySelector("[data-fechar-modal]")

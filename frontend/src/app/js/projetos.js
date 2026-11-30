@@ -91,6 +91,24 @@ const deletarProjeto = async (id) => {
   }
 };
 
+const aceitarProjeto = async (id, impressoraId) => {
+  try {
+    const response = await api_router.patch(`/projects/accept/${id}`, {
+      printer_id: impressoraId,
+    });
+    await api_router.post("/auth/refresh");
+    return response.data;
+  } catch (err) {
+    throw err;
+  }
+};
+
+const carregarImpressoras = async () => {
+  const response = await api_router.get(`/printer/list`);
+  await api_router.post("/auth/refresh");
+  return response.data;
+};
+
 // ---------- Upload de arquivos ----------
 
 const gerarUrlsUpload = async (nomeProjeto, arquivos) => {
@@ -179,9 +197,23 @@ const resgatarImpressora = async (id) => {
   }
 };
 
+const atualizarStatusProjeto = async (id, novoStatus) => {
+  try {
+    const response = await api_router.patch(`/projects/update/${id}`, {
+      new_status: novoStatus,
+    });
+    await api_router.post("/auth/refresh");
+    return response.data;
+  } catch (err) {
+    throw err;
+  }
+};
+
 export {
   cadastrarProjeto,
   carregarProjetos,
+  aceitarProjeto,
+  carregarImpressoras,
   carregarProjetosDisponiveis,
   resgatarProjeto,
   atualizarProjeto,
@@ -191,4 +223,5 @@ export {
   enviarArquivosProjeto,
   carregarFilamentos,
   resgatarImpressora,
+  atualizarStatusProjeto,
 };

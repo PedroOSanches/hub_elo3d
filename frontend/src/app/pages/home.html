@@ -48,17 +48,34 @@
         <h2 class="title">Uma rede<br><span class="highlight">mais forte</span></h2>
         <p class="description">Conheça os laboratórios, instituições e voluntários que fazem parte do Elo3D Hub.</p>
       </header>
-      <div class="search-container">
-        <div class="search-box">
-          <i class="ri-search-line search-icon"></i>
-          <input type="text" placeholder="Pesquisar laboratórios..." aria-label="Pesquisar laboratórios">
-        </div>
-      </div>
-      <div class="cards-grid">
-        <lab-card title="FabLab Mauá" location="São Caetano do Sul" image="assets/images (2) 1.png" materials="PLA, PETG, ABS, TPU" css="style/components/card_rede.css" href="#"></lab-card>
-        <lab-card title="FabLab Mauá" location="São Caetano do Sul" image="assets/images (2) 1.png" materials="PLA, PETG, ABS, TPU" css="style/components/card_rede.css" href="#"></lab-card>
-        <lab-card title="FabLab Mauá" location="São Caetano do Sul" image="assets/images (2) 1.png" materials="PLA, PETG, ABS, TPU" css="style/components/card_rede.css" href="#"></lab-card>
-        <lab-card title="FabLab Mauá" location="São Caetano do Sul" image="assets/images (2) 1.png" materials="PLA, PETG, ABS, TPU" css="style/components/card_rede.css" href="#"></lab-card>
+
+      <div class="cards-grid" id="rede-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px;">
+        
+        <lab-card 
+          variant="category"
+          title="Laboratórios" 
+          icon="ri-flask-line"
+          placeholder="Foto do laboratório"
+          description="FabLabs e espaços maker que imprimem as peças e levam a tecnologia até quem precisa."></lab-card>
+        </lab-card>
+
+        <lab-card 
+          variant="category"
+          title="Instituições" 
+          icon="ri-community-line"
+          placeholder="Foto da instituição"
+          description="Organizações como a AACD, que cadastram demandas de tecnologia assistiva e acompanham cada entrega."
+          >
+        </lab-card>
+
+        <lab-card 
+          variant="category"
+          title="Voluntários" 
+          icon="ri-heart-line"
+          placeholder="Foto de voluntários"
+          description="Pessoas com uma impressora 3D que doam tempo e material para transformar peças em autonomia.">
+        </lab-card>
+
       </div>
     </div>
   </section>

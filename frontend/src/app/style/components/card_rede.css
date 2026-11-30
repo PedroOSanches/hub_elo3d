@@ -1,3 +1,4 @@
+
 :host {
   display: block;
   width: 100%;
@@ -9,7 +10,7 @@
   align-items: stretch;
   gap: 14px;
   width: 100%;
-  min-height: 260px;
+  min-height: 150px;
   background-color: #f9e9d6;
   border: 2px solid #ad002c;
   border-radius: 28px;
@@ -46,7 +47,7 @@
 .card-content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   flex: 1;
   min-width: 0;
 }
@@ -54,7 +55,7 @@
 .card-title {
   font-family: 'Sora', sans-serif;
   font-size: clamp(18px, 1.8vw, 26px);
-  font-weight: 400;
+  font-weight: 600;
   color: #090909;
   margin: 0 0 6px;
 }
@@ -91,14 +92,121 @@
   line-height: 1;
 }
 
+.card-location:last-child {
+  margin-bottom: 0;            
+}
+  
+
+.card.category-card {
+  gap: 20px;
+  padding: 20px;
+  border-radius: 32px;
+  height: 100%;
+}
+
+.card.category-card .card-image-wrapper {
+  position: relative;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.card.category-card .card-image-wrapper.is-placeholder {
+  background: repeating-linear-gradient(
+    -45deg,
+    #e8cfc0,
+    #e8cfc0 12px,
+    #efd9cb 12px,
+    #efd9cb 24px
+  );
+}
+
+.card.category-card .card-image-wrapper img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-badge {
+  position: relative;
+  z-index: 1;
+  background-color: #f9e9d6;
+  color: #1c1917;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.card.category-card .card-content {
+  padding: 0 4px 4px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f4d5df;
+  color: #ad002c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.card-description {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(14px, 1.1vw, 15px);
+  line-height: 1.5;
+  color: #1c1917;
+  margin: 0 0 24px;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+}
+
+.card-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ad002c;
+  background-color: transparent;
+  border: 1.5px solid #ad002c;
+  border-radius: 999px;
+  padding: 11px 24px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-button:hover {
+  background-color: #ad002c;
+  color: #f9e9d6;
+}
+
 @media (max-width: 700px) {
   .card {
-    gap: 22px;
+    gap: 12px;
     border-radius: 32px;
     padding: 22px;
   }
 
-  .card-image-wrapper {
+  .card-image-wrapper { 
     width: 100%;
     height: 190px;
     border-radius: 32px;

@@ -47,6 +47,33 @@ const form = document.getElementById('form-impressora');
 let impressoras = await carregarImpressoras()
 const filamentos = await carregarFilamentos()
 
+const carregarProjetosParceiro = async () => {
+    try {
+        const response = await api_router.get(`/projects/get_all`);
+        return Array.isArray(response.data) ? response.data : [];
+    } catch (err) {
+        if (err.response?.status !== 404) console.error(err);
+        return [];
+    }
+};
+
+const statusDoProjeto = (projeto) => {
+    const entradas = Object.entries(projeto.order_status || {});
+    if (!entradas.length) return 'waiting_for_partner';
+    return entradas.reduce((a, b) =>
+        Date.parse(b[1]) > Date.parse(a[1]) ? b : a
+    )[0];
+};
+
+const projetos = await carregarProjetosParceiro();
+
+const projetoAtualDaImpressora = (impressoraId) =>
+    projetos.find(
+        (p) =>
+            String(p.printer_id) === String(impressoraId) &&
+            ['received', 'in_progress'].includes(statusDoProjeto(p))
+    );
+
 const populaFilamentos = async (filamentos) => {
     try{
         let filamentosAceitos = document.getElementById('filamentos_aceitos')
@@ -90,6 +117,7 @@ const popularImpressoras = async (impressoras) => {
     impressorasTable.innerHTML = impressoras.map((impressora) => {
         let estado = getEstado(impressora.status)
         let date = new Date(impressora.latest_project).toLocaleDateString("pt-BR")
+        const projetoAtual = projetoAtualDaImpressora(impressora.id)
         return `
         <tr>
             <td>${impressora.apelido}</td>
@@ -97,13 +125,7 @@ const popularImpressoras = async (impressoras) => {
                 <i class="ponto ${estado.ponto}"></i>
                 <span class="sr-only">${estado.texto}</span>
             </td>
-            <td>—</td>
-            <td>
-                ${impressora.latest_project == null
-                    ? `—` 
-                    : date
-                }
-            </td>
+            <td>${projetoAtual ? projetoAtual.title : '—'}</td>
             <td>
                 <button 
                     type="button" 

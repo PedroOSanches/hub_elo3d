@@ -111,9 +111,9 @@ const routes = {
   },
 };
 const api_router = axios.create({
-  baseURL: API_BASE_URL,
-  withCredentials: true
-})
+  baseURL: ROUTER_API_BASE_URL,
+  withCredentials: true,
+});
 
 const publicRoutes = new Set([
   "/",
@@ -125,7 +125,7 @@ const publicRoutes = new Set([
   "/cadastro/instituicao",
 ]);
 const protectedRoutes = new Set(
-  Object.keys(routes).filter((route) => !publicRoutes.has(route))
+  Object.keys(routes).filter((route) => !publicRoutes.has(route)),
 );
 protectedRoutes.add("/dashboard");
 
@@ -215,10 +215,7 @@ function showAuthMessage(title, text) {
 function handleExpiredSession() {
   localStorage.removeItem("elo3d-user");
   localStorage.removeItem("elo3d-role");
-  showAuthMessage(
-    "Sessão expirada",
-    "Faça login novamente para continuar."
-  );
+  showAuthMessage("Sessão expirada", "Faça login novamente para continuar.");
 
   if (!publicRoutes.has(getCurrentRoute()) && !sessionRedirectInProgress) {
     sessionRedirectInProgress = true;
@@ -227,7 +224,7 @@ function handleExpiredSession() {
       sessionRedirectInProgress = false;
       showAuthMessage(
         "Sessão expirada",
-        "Faça login novamente para continuar."
+        "Faça login novamente para continuar.",
       );
     });
   }
@@ -289,7 +286,7 @@ async function ensureAuthenticated() {
   if (!response.ok) {
     if (response.status !== 401) {
       console.error(
-        `Não foi possível validar a sessão. Status: ${response.status}`
+        `Não foi possível validar a sessão. Status: ${response.status}`,
       );
     }
     return false;
@@ -306,7 +303,7 @@ async function ensureAuthenticated() {
 function showLoginRequiredMessage() {
   showAuthMessage(
     "Acesso restrito",
-    "Você precisa estar logado para acessar esta página."
+    "Você precisa estar logado para acessar esta página.",
   );
 }
 
@@ -355,12 +352,14 @@ function getCurrentProjectStatus(project) {
   }
 
   return statuses.reduce((latest, current) =>
-    Date.parse(current[1]) > Date.parse(latest[1]) ? current : latest
+    Date.parse(current[1]) > Date.parse(latest[1]) ? current : latest,
   )[0];
 }
 
 function formatDashboardDate(value) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").slice(0, 10));
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(
+    String(value || "").slice(0, 10),
+  );
   return match ? `${match[3]}/${match[2]}/${match[1]}` : "—";
 }
 
@@ -380,19 +379,19 @@ window.initDashboardParceiro = async function () {
     getDashboardData(
       "/projects/available_projects",
       "os projetos disponíveis",
-      true
+      true,
     ),
   ]);
 
   const currentStatus = (project) => getCurrentProjectStatus(project);
   const inProgressCount = projects.filter((project) =>
-    ["received", "in_progress"].includes(currentStatus(project))
+    ["received", "in_progress"].includes(currentStatus(project)),
   ).length;
   const completedCount = projects.filter((project) =>
-    ["finalized", "delivered"].includes(currentStatus(project))
+    ["finalized", "delivered"].includes(currentStatus(project)),
   ).length;
   const activePrintersCount = printers.filter(
-    (printer) => printer.status !== "inativa"
+    (printer) => printer.status !== "inativa",
   ).length;
 
   document.getElementById("partner-name").textContent = user.name || "Parceiro";
@@ -406,7 +405,7 @@ window.initDashboardParceiro = async function () {
     activePrintersCount;
 
   const printersById = new Map(
-    printers.map((printer) => [String(printer.id), printer])
+    printers.map((printer) => [String(printer.id), printer]),
   );
   const statusLabels = {
     waiting_for_partner: { className: "waiting", label: "Aguardando parceiro" },
@@ -421,12 +420,11 @@ window.initDashboardParceiro = async function () {
   if (!projects.length) {
     const emptyMessage = document.createElement("p");
     emptyMessage.className = "partner-project-empty";
-    emptyMessage.textContent =
-      "Nenhum projeto associado às suas impressoras.";
+    emptyMessage.textContent = "Nenhum projeto associado às suas impressoras.";
     projectList.append(emptyMessage);
   } else {
     const sortedProjects = [...projects].sort(
-      (left, right) => Date.parse(left.date_end) - Date.parse(right.date_end)
+      (left, right) => Date.parse(left.date_end) - Date.parse(right.date_end),
     );
 
     sortedProjects.forEach((project) => {
@@ -457,7 +455,7 @@ window.initDashboardParceiro = async function () {
     printers.map((printer) => ({
       nome: printer.apelido,
       status: printerStatusLabels[printer.status] || printer.status,
-    }))
+    })),
   );
 };
 
@@ -601,6 +599,8 @@ async function logout() {
     await renderRoute();
   }
 }
+
+
 
 document.addEventListener("app-logout", logout);
 document.addEventListener("click", (event) => {

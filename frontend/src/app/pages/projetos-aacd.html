@@ -1,4 +1,4 @@
-  <header class="partner-header">
+<header class="partner-header">
     <app-navbar
       logo="assets/Group 3.png"
       logo-href="/dashboard"
@@ -29,19 +29,19 @@
   <section class="projetos-aacd__controls">
     <div class="projetos-aacd__tabs" role="group" aria-label="Filtrar projetos">
       <button type="button" class="tab active" data-filter="todos">
-        Todos <span>(10)</span>
+        Todos <span>(0)</span>
       </button>
 
       <button type="button" class="tab" data-filter="aguardando">
-        Aguardando parceiro <span>(4)</span>
+        Aguardando parceiro <span>(0)</span>
       </button>
 
       <button type="button" class="tab" data-filter="andamento">
-        Em andamento <span>(3)</span>
+        Em andamento <span>(0)</span>
       </button>
 
       <button type="button" class="tab" data-filter="concluido">
-        Concluídos <span>(3)</span>
+        Concluídos <span>(0)</span>
       </button>
     </div>
 
@@ -120,25 +120,23 @@
 
           <div class="projetos-form__field">
             <label for="projeto-categoria">Categoria: *</label>
+            <!-- Enum da API (category): orthosis, prosthesis, accessory, adapter ou other -->
             <select id="projeto-categoria" name="categoria" required>
               <option value="">Selecione</option>
-              <option value="Órtese">Órtese</option>
-              <option value="Prótese">Prótese</option>
-              <option value="Acessório">Acessório</option>
-              <option value="Adaptador">Adaptador</option>
-              <option value="Outro">Outro</option>
+              <option value="orthosis">Órtese</option>
+              <option value="prosthesis">Prótese</option>
+              <option value="accessory">Acessório</option>
+              <option value="adapter">Adaptador</option>
+              <option value="other">Outro</option>
             </select>
           </div>
 
           <div class="projetos-form__field">
-            <label for="projeto-material">Material: *</label>
-            <input
-              type="text"
-              id="projeto-material"
-              name="material"
-              placeholder="Ex.: PLA, PETG, FDM"
-              required
-            />
+            <label for="projeto-filamento">Filamento: *</label>
+            <!-- Preenchido pelo JS com GET /filament/get_all -->
+            <select id="projeto-filamento" name="filamento" required>
+              <option value="">Carregando...</option>
+            </select>
           </div>
         </div>
       </fieldset>
@@ -218,12 +216,12 @@
 
           <div class="projetos-form__field">
             <label for="projeto-prioridade">Prioridade: *</label>
+            <!-- Enum da API (urgency): low, medium ou high -->
             <select id="projeto-prioridade" name="prioridade" required>
               <option value="">Selecione</option>
-              <option value="Baixa">Baixa</option>
-              <option value="Média">Média</option>
-              <option value="Alta">Alta</option>
-              <option value="Urgente">Urgente</option>
+              <option value="low">Baixa</option>
+              <option value="medium">Média</option>
+              <option value="high">Alta</option>
             </select>
           </div>
         </div>

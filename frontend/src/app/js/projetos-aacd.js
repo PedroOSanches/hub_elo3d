@@ -1,207 +1,4 @@
-
-
-
-const projetosAACDLista = [
-    {
-        id: "014",
-        nome: "Órtese de punho",
-        categoria: "Órtese",
-        tecnologia: "FDM",
-        material: "PLA",
-        quantidade: 3,
-        cidade: "São Caetano do Sul - SP",
-        dataTexto: "Cadastrado há 2 horas",
-        status: "aguardando",
-        etapaAtual: "Recebido",
-        descricao: "Órtese de punho personalizada.",
-        prazo: "2026-11-09",
-        prioridade: "Alta"
-    },
-    {
-        id: "009",
-        nome: "Órtese de joelho",
-        categoria: "Órtese",
-        tecnologia: "FDM",
-        material: "PLA",
-        quantidade: 1,
-        cidade: "São Bernardo do Campo - SP",
-        dataTexto: "Cadastrado há 4 dias",
-        status: "aguardando",
-        etapaAtual: "Recebido",
-        descricao: "Órtese de joelho sob medida.",
-        prazo: "2026-11-15",
-        prioridade: "Média"
-    },
-    {
-        id: "020",
-        nome: "Suporte de caneta adaptado",
-        categoria: "Acessório",
-        tecnologia: "FDM",
-        material: "PETG",
-        quantidade: 5,
-        cidade: "São Caetano do Sul - SP",
-        dataTexto: "Iniciado em 09/09/26",
-        status: "andamento",
-        etapaAtual: "Produção",
-        descricao: "Suporte adaptado para facilitar a escrita.",
-        prazo: "2026-11-12",
-        prioridade: "Média",
-        parceiro: "FabLab Mauá",
-        telefone: "(11) 99999-9999",  
-        impressora: "Bambu Lab P1S",
-        cor: "Branco",
-        historico: [
-        {
-         data: "09/09/2026",
-         titulo: "Início da produção",
-         descricao: "Projeto encaminhado para impressão."
-        },
-        {
-          data: "08/09/2026",
-          titulo: "Projeto assumido pelo FabLab Mauá",
-          descricao: "Parceiro responsável definido."
-        },
-        {
-          data: "07/09/2026",
-          titulo: "Projeto publicado pela AACD",
-          descricao: "Projeto disponibilizado na plataforma."
-        }
-        ]
-
-    },
-    {
-        id: "021",
-        nome: "Corset toracolombar",
-        categoria: "Órtese",
-        tecnologia: "SLS",
-        material: "Nylon",
-        quantidade: 1,
-        cidade: "Rio de Janeiro - RJ",
-        dataTexto: "Concluído em 09/08/26",
-        status: "concluido",
-        etapaAtual: "Entrega",
-        descricao: "Órtese toracolombar personalizada.",
-        prazo: "2026-08-09",
-        prioridade: "Alta",
-        parceiro: "FabLab Mauá",
-        impressora: "Impressora SLS",
-        cor: "Branco"
-    },
-    {
-        id: "018",
-        nome: "Órtese de punho",
-        categoria: "Órtese",
-        tecnologia: "FDM",
-        material: "PLA",
-        quantidade: 2,
-        cidade: "São Caetano do Sul - SP",
-        dataTexto: "Iniciado em 26/09/26",
-        status: "andamento",
-        etapaAtual: "Produção",
-        descricao: "Órtese de punho com fabricação personalizada.",
-        prazo: "2026-11-09",
-        prioridade: "Alta",
-        parceiro: "FabLab Mauá",
-        telefone: "(11) 99999-9999",
-        impressora: "Bambu Lab P1S",
-        cor: "Branco",
-        historico: [
-            {
-                data: "28/09/2026",
-                titulo: "Início da impressão",
-                descricao: "Arquivo validado e parâmetros ajustados para PLA."
-            },
-            {
-                data: "26/09/2026",
-                titulo: "Projeto assumido pelo FabLab Mauá",
-                descricao: ""
-            },
-            {
-                data: "24/09/2026",
-                titulo: "Projeto publicado pela AACD",
-                descricao: "Projeto disponibilizado na plataforma."
-            }
-        ]
-    },
-    {
-        id: "022",
-        nome: "Adaptador de talher",
-        categoria: "Adaptador",
-        tecnologia: "FDM",
-        material: "PLA",
-        quantidade: 4,
-        cidade: "São Caetano do Sul - SP",
-        dataTexto: "Cadastrado há 6 dias",
-        status: "aguardando",
-        etapaAtual: "Recebido",
-        prazo: "2026-11-20",
-        prioridade: "Média"
-    },
-    {
-        id: "023",
-        nome: "Prótese de mão",
-        categoria: "Prótese",
-        tecnologia: "FDM",
-        material: "PETG",
-        quantidade: 1,
-        cidade: "Santo André - SP",
-        dataTexto: "Iniciado em 15/10/26",
-        status: "andamento",
-        etapaAtual: "Finalização",
-        prazo: "2026-11-18",
-        prioridade: "Alta",
-        parceiro: "Laboratório parceiro"
-    },
-    {
-        id: "024",
-        nome: "Suporte de copo adaptado",
-        categoria: "Acessório",
-        tecnologia: "FDM",
-        material: "PLA",
-        quantidade: 3,
-        cidade: "São Bernardo do Campo - SP",
-        dataTexto: "Cadastrado há 1 dia",
-        status: "aguardando",
-        etapaAtual: "Recebido",
-        prazo: "2026-11-25",
-        prioridade: "Baixa"
-    },
-    {
-        id: "025",
-        nome: "Adaptador de escova",
-        categoria: "Adaptador",
-        tecnologia: "FDM",
-        material: "PLA",
-        quantidade: 2,
-        cidade: "São Caetano do Sul - SP",
-        dataTexto: "Concluído em 12/10/26",
-        status: "concluido",
-        etapaAtual: "Entrega",
-        prazo: "2026-10-12",
-        prioridade: "Média"
-    },
-    {
-        id: "026",
-        nome: "Órtese de tornozelo",
-        categoria: "Órtese",
-        tecnologia: "FDM",
-        material: "PETG",
-        quantidade: 1,
-        cidade: "Santo André - SP",
-        dataTexto: "Concluído em 18/10/26",
-        status: "concluido",
-        etapaAtual: "Entrega",
-        prazo: "2026-10-18",
-        prioridade: "Alta"
-    }
-];
-
-const etapasAACDLista = [
-    "Recebido",
-    "Produção",
-    "Finalização",
-    "Entrega"
-];
+const etapasAACDLista = ["Recebido", "Produção", "Finalização", "Entrega"];
 
 const statusAACDLista = {
     aguardando: "Aguardando parceiro",
@@ -209,24 +6,30 @@ const statusAACDLista = {
     concluido: "Concluído"
 };
 
-
-
-const projetosDashboardSemCadastro = {
-    "016": {
-        id: "016",
-        nome: "Órtese de punho",
-        status: "andamento",
-        etapaAtual: "Finalização"
-    },
-    "017": {
-        id: "017",
-        nome: "Órtese de punho",
-        status: "andamento",
-        etapaAtual: "Produção"
-    }
+const statusApi = {
+    waiting_for_partner: { grupo: "aguardando", etapa: -1, historico: "Projeto publicado pela AACD", detalhe: "Aguardando um parceiro assumir o projeto." },
+    received: { grupo: "andamento", etapa: 0, historico: "Projeto recebido pelo parceiro", detalhe: "" },
+    in_progress: { grupo: "andamento", etapa: 1, historico: "Projeto entrou em produção", detalhe: "" },
+    finalized: { grupo: "concluido", etapa: 2, historico: "Projeto finalizado", detalhe: "" },
+    delivered: { grupo: "concluido", etapa: 3, historico: "Projeto entregue", detalhe: "" }
 };
 
-window.initProjetosAACD = function () {
+const rotulosCategoria = {
+    orthosis: "Órtese",
+    prosthesis: "Prótese",
+    accessory: "Acessório",
+    adapter: "Adaptador",
+    other: "Outro"
+};
+
+const rotulosUrgencia = {
+    low: "Baixa",
+    medium: "Média",
+    high: "Alta",
+    urgent: "Urgente"
+};
+
+window.initProjetosAACD = async function () {
 
     const pagina = document.querySelector(".projetos-aacd");
     if (!pagina) return;
@@ -250,6 +53,13 @@ window.initProjetosAACD = function () {
     let modalAberto = null;
     let focoAnterior = null;
 
+    let projetos = [];
+    let filamentos = [];
+    let estadoLista = "carregando"; // carregando | erro | ok
+    let detalheAtualId = null;
+
+    const API = () => window.ENV.API_BASE_URL;
+
     const criar = (tag, classe, texto) => {
         const elemento = document.createElement(tag);
         if (classe) elemento.className = classe;
@@ -259,25 +69,114 @@ window.initProjetosAACD = function () {
 
     const formatarData = (data) => {
         if (!data) return "Não informada";
-        const partes = data.split("-");
+        const partes = String(data).split("-");
         if (partes.length !== 3) return data;
         return `${partes[2]}/${partes[1]}/${partes[0]}`;
     };
 
-    
+    const formatarDataHora = (timestamp) => {
+        const data = new Date(timestamp);
+        return Number.isNaN(data.getTime())
+            ? "—"
+            : data.toLocaleDateString("pt-BR");
+    };
+
+    async function lerErroDaApi(response, padrao) {
+        try {
+            const erro = await response.json();
+            if (erro.detail) {
+                return typeof erro.detail === "string"
+                    ? erro.detail
+                    : JSON.stringify(erro.detail);
+            }
+            return erro.message || padrao;
+        } catch {
+            return padrao;
+        }
+    }
+
+    /* ---------- Dados da API ---------- */
+
+    function normalizarProjeto(p) {
+        const eventos = Object.entries(p.order_status || {})
+            .filter(([status]) => statusApi[status])
+            .map(([status, timestamp]) => ({
+                status,
+                timestamp,
+                tempo: Date.parse(timestamp)
+            }))
+            .sort((a, b) => b.tempo - a.tempo);
+
+        const statusAtual = eventos[0]?.status || "waiting_for_partner";
+        const info = statusApi[statusAtual];
+
+        return {
+            id: p.id,
+            idCurto: String(p.id || "").slice(0, 8).toUpperCase(),
+            nome: p.title || "Projeto sem título",
+            categoria: p.category,
+            urgencia: p.urgency,
+            quantidade: p.pieces_quantity ?? 0,
+            prazo: p.date_end,
+            descricao: p.description,
+            informacoesTecnicas: p.technical_info,
+            printerId: p.printer_id || null,
+            filamentId: p.filament_id || null,
+            arquivos: p.files || [],
+            eventos,
+            cadastro: eventos.length ? eventos[eventos.length - 1].timestamp : null,
+            status: info.grupo,
+            etapaAtual: info.etapa
+        };
+    }
+
+    async function carregarProjetos() {
+        const resposta = await window.apiFetch(`${API()}/projects/get_all`);
+        if (!resposta.ok) {
+            throw new Error("Não foi possível carregar os projetos.");
+        }
+        const dados = await resposta.json();
+        projetos = dados.map(normalizarProjeto);
+    }
+
+    // GET /filament/get_all -> [{ filament_id, tipo }]
+    async function carregarFilamentos() {
+        const select = document.getElementById("projeto-filamento");
+
+        try {
+            const resposta = await window.apiFetch(`${API()}/filament/get_all`);
+            if (!resposta.ok) throw new Error(String(resposta.status));
+            filamentos = await resposta.json();
+        } catch (erro) {
+            console.error("Falha ao carregar filamentos:", erro);
+            filamentos = [];
+        }
+
+        if (!select) return;
+
+        select.replaceChildren(new Option("Selecione", ""));
+        filamentos.forEach(filamento => {
+            select.appendChild(
+                new Option(filamento.tipo || filamento.filament_id, filamento.filament_id)
+            );
+        });
+
+        if (!filamentos.length) {
+            select.replaceChildren(
+                new Option("Não foi possível carregar os filamentos", "")
+            );
+        }
+        atualizarEstadoBotao();
+    }
+
+    /* ---------- Lista ---------- */
 
     function atualizarContadores() {
         const contagens = {
-            todos: projetosAACDLista.length,
-            aguardando: projetosAACDLista.filter(
-                p => p.status === "aguardando"
-            ).length,
-            andamento: projetosAACDLista.filter(
-                p => p.status === "andamento"
-            ).length,
-            concluido: projetosAACDLista.filter(
-                p => p.status === "concluido"
-            ).length
+            todos: projetos.length,
+            aguardando: projetos.filter(p => p.status === "aguardando").length,
+            andamento: projetos.filter(p => p.status === "andamento").length,
+            concluido: projetos.filter(p => p.status === "concluido").length
         };
 
         abas.forEach(aba => {
@@ -288,7 +187,6 @@ window.initProjetosAACD = function () {
         });
     }
 
-    
     function criarMeta(nomeIcone, texto) {
         const linha = criar("div", "projetos-aacd__meta-row");
 
@@ -304,9 +202,6 @@ window.initProjetosAACD = function () {
         return linha;
     }
 
-
-    
-
     function criarCard(projeto) {
         const card = criar("article", "projetos-aacd__card");
         card.dataset.id = projeto.id;
@@ -316,12 +211,17 @@ window.initProjetosAACD = function () {
         const principal = criar("div", "projetos-aacd__card-main");
         principal.append(
             criar("h3", "", projeto.nome),
-            criar("span", "projetos-aacd__card-id", `Projeto #${projeto.id}`)
+            criar("span", "projetos-aacd__card-id", `Projeto #${projeto.idCurto}`)
         );
 
         const tags = criar("div", "projetos-aacd__tags");
 
-        [projeto.tecnologia, projeto.material, projeto.categoria]
+        [
+            rotulosCategoria[projeto.categoria] || projeto.categoria,
+            rotulosUrgencia[projeto.urgencia]
+                ? `Prioridade ${rotulosUrgencia[projeto.urgencia].toLowerCase()}`
+                : null
+        ]
             .filter(Boolean)
             .forEach(texto => {
                 tags.appendChild(criar("span", "projetos-aacd__tag", texto));
@@ -331,17 +231,16 @@ window.initProjetosAACD = function () {
 
         const meta = criar("div", "projetos-aacd__card-meta");
         meta.append(
-           criarMeta(
-              "projeto-localizacao.svg",
-               projeto.cidade || "Localização não informada"
-            ),
-           criarMeta(
-              "projeto-data.svg",
-               projeto.dataTexto || "Projeto cadastrado"
+            criarMeta("projeto-calendario.svg", `Prazo: ${formatarData(projeto.prazo)}`),
+            criarMeta(
+                "projeto-data.svg",
+                projeto.cadastro
+                    ? `Cadastrado em ${formatarDataHora(projeto.cadastro)}`
+                    : "Projeto cadastrado"
             ),
             criarMeta(
-               "projeto-quantidade.svg",
-               `${projeto.quantidade} ${projeto.quantidade === 1 ? "unidade" : "unidades"}`
+                "projeto-quantidade.svg",
+                `${projeto.quantidade} ${projeto.quantidade === 1 ? "unidade" : "unidades"}`
             )
         );
 
@@ -355,14 +254,13 @@ window.initProjetosAACD = function () {
 
         situacao.appendChild(status);
 
-
         const acoes = criar("div", "projetos-aacd__card-actions");
 
         const botaoMenu = criar("button", "projetos-aacd__menu-button");
         botaoMenu.type = "button";
         botaoMenu.dataset.action = "menu";
         botaoMenu.dataset.id = projeto.id;
-        botaoMenu.setAttribute("aria-label", `Ações do projeto ${projeto.id}`);
+        botaoMenu.setAttribute("aria-label", `Ações do projeto ${projeto.idCurto}`);
         botaoMenu.setAttribute("aria-expanded", "false");
 
         const menu = criar("div", "projetos-aacd__menu");
@@ -373,7 +271,12 @@ window.initProjetosAACD = function () {
         verDetalhes.dataset.action = "detalhes";
         verDetalhes.dataset.id = projeto.id;
 
-        menu.appendChild(verDetalhes);
+        const excluir = criar("button", "", "Excluir");
+        excluir.type = "button";
+        excluir.dataset.action = "excluir";
+        excluir.dataset.id = projeto.id;
+
+        menu.append(verDetalhes, excluir);
         acoes.append(botaoMenu, menu);
 
         card.append(faixa, principal, meta, situacao, acoes);
@@ -385,14 +288,14 @@ window.initProjetosAACD = function () {
         const pesquisa = busca.value.trim().toLocaleLowerCase("pt-BR");
         const filtro = filtroAtual.trim().toLocaleLowerCase("pt-BR");
 
-        const filtrados = projetosAACDLista.filter(projeto => {
+        const filtrados = projetos.filter(projeto => {
             const correspondeStatus =
                 filtro === "todos" || projeto.status === filtro;
 
             const correspondeBusca =
-                `${projeto.nome} ${projeto.id} ${projeto.categoria} ${
-                    projeto.tecnologia
-                } ${projeto.material} ${projeto.cidade}`
+                `${projeto.nome} ${projeto.idCurto} ${
+                    rotulosCategoria[projeto.categoria] || projeto.categoria || ""
+                }`
                     .toLocaleLowerCase("pt-BR")
                     .includes(pesquisa);
 
@@ -405,7 +308,17 @@ window.initProjetosAACD = function () {
             lista.appendChild(criarCard(projeto));
         });
 
-        vazio.hidden = filtrados.length > 0;
+        if (estadoLista === "carregando") {
+            vazio.textContent = "Carregando projetos...";
+            vazio.hidden = false;
+        } else if (estadoLista === "erro") {
+            vazio.textContent = "Não foi possível carregar os projetos.";
+            vazio.hidden = false;
+        } else {
+            vazio.textContent = "Nenhum projeto encontrado.";
+            vazio.hidden = filtrados.length > 0;
+        }
+
         atualizarContadores();
     }
 
@@ -432,7 +345,7 @@ window.initProjetosAACD = function () {
 
     busca.addEventListener("input", renderizarProjetos);
 
-    
+    /* ---------- Modais ---------- */
 
     function abrirModal(modal) {
         if (!modal) return;
@@ -450,6 +363,7 @@ window.initProjetosAACD = function () {
 
         modalAberto.hidden = true;
         modalAberto = null;
+        detalheAtualId = null;
         document.body.style.overflow = "";
 
         if (focoAnterior?.isConnected) {
@@ -460,7 +374,8 @@ window.initProjetosAACD = function () {
     document.getElementById("btn-novo-projeto")
         ?.addEventListener("click", () => {
             form.reset();
-            atualizarEstadoBotao;
+            limparErroForm();
+            atualizarEstadoBotao();
             atualizarContadorDescricao();
             document.getElementById("nome-arquivo").textContent = "";
             abrirModal(modalAdicionar);
@@ -470,18 +385,20 @@ window.initProjetosAACD = function () {
         botao.addEventListener("click", fecharModal);
     });
 
-    
+    /* ---------- Detalhes ---------- */
 
     function preencherTexto(id, valor) {
         const elemento = document.getElementById(id);
         if (elemento) elemento.textContent = valor ?? "—";
     }
 
-    function abrirDetalhes(id) {
-        const projeto = projetosAACDLista.find(p => p.id === id) || projetosDashboardSemCadastro[id];
+    async function abrirDetalhes(id) {
+        const projeto = projetos.find(p => p.id === id);
         if (!projeto) return;
 
-        preencherTexto("detalhe-id", `Projeto #${projeto.id}`);
+        detalheAtualId = id;
+
+        preencherTexto("detalhe-id", `Projeto #${projeto.idCurto}`);
         preencherTexto("detalhe-nome", projeto.nome);
 
         const status = document.getElementById("detalhe-status");
@@ -489,18 +406,25 @@ window.initProjetosAACD = function () {
         status.className =
             `projetos-details__status projetos-details__status--${projeto.status}`;
 
-        preencherTexto("detalhe-parceiro", projeto.parceiro || (projeto.status === "aguardando" ? "Aguardando parceiro" : "Não informado"));
-        preencherTexto("detalhe-localizacao", projeto.cidade);
-        preencherTexto("detalhe-contato", projeto.telefone || "Contato não informado");
+        preencherTexto(
+            "detalhe-parceiro",
+            projeto.status === "aguardando" ? "Aguardando parceiro" : "Não informado"
+        );
+        preencherTexto("detalhe-localizacao", "—");
+        preencherTexto("detalhe-contato", "Contato não informado");
 
-        preencherTexto("detalhe-impressora", projeto.impressora || "Não definida");
-        preencherTexto("detalhe-tecnologia", `Tecnologia: ${projeto.tecnologia || "—"}`);
-        preencherTexto("detalhe-material", `Material: ${projeto.material || "—"}`);
-        preencherTexto("detalhe-cor", `Cor: ${projeto.cor || "Não informada"}`);
+        preencherTexto("detalhe-impressora", projeto.printerId ? "Carregando..." : "Não definida");
+        preencherTexto("detalhe-tecnologia", "Tecnologia: —");
+
+        const filamento = filamentos.find(
+            f => f.filament_id === projeto.filamentId
+        );
+        preencherTexto("detalhe-material", `Material: ${filamento?.tipo || "—"}`);
+        preencherTexto("detalhe-cor", "Cor: Não informada");
         preencherTexto("detalhe-previsao", formatarData(projeto.prazo));
 
         const progresso = document.getElementById("detalhe-progresso");
-        const indiceAtual = etapasAACDLista.indexOf(projeto.etapaAtual);
+        const indiceAtual = projeto.etapaAtual;
 
         const porcentagem =
             indiceAtual >= 0
@@ -524,11 +448,17 @@ window.initProjetosAACD = function () {
         const listaHistorico = document.getElementById("detalhe-historico");
         listaHistorico.replaceChildren();
 
-        const historico = projeto.historico || [{
-            data: formatarData(projeto.prazo),
-            titulo: "Projeto cadastrado na plataforma",
-            descricao: "Histórico detalhado ainda não disponível."
-        }];
+        const historico = projeto.eventos.length
+            ? projeto.eventos.map(evento => ({
+                data: formatarDataHora(evento.timestamp),
+                titulo: statusApi[evento.status].historico,
+                descricao: statusApi[evento.status].detalhe
+            }))
+            : [{
+                data: "—",
+                titulo: "Projeto cadastrado na plataforma",
+                descricao: "Histórico detalhado ainda não disponível."
+            }];
 
         historico.forEach(evento => {
             const item = criar("li");
@@ -545,9 +475,62 @@ window.initProjetosAACD = function () {
         });
 
         abrirModal(modalDetalhes);
+
+        if (projeto.printerId) {
+            try {
+                const resposta = await window.apiFetch(
+                    `${API()}/printer/get/${encodeURIComponent(projeto.printerId)}`
+                );
+                if (!resposta.ok) throw new Error(String(resposta.status));
+                const impressora = await resposta.json();
+
+                if (detalheAtualId !== id) return;
+                preencherTexto(
+                    "detalhe-impressora",
+                    impressora.apelido || impressora.modelo || "Não informada"
+                );
+                preencherTexto(
+                    "detalhe-tecnologia",
+                    `Tecnologia: ${impressora.tecnologia_impressao || "—"}`
+                );
+            } catch (erro) {
+                console.error("Falha ao carregar a impressora:", erro);
+                if (detalheAtualId === id) {
+                    preencherTexto("detalhe-impressora", "Não foi possível carregar");
+                }
+            }
+        }
     }
 
-    
+    /* ---------- Excluir ---------- */
+
+    async function excluirProjeto(id) {
+        const projeto = projetos.find(p => p.id === id);
+        if (!projeto) return;
+
+        if (!window.confirm(`Deseja excluir o projeto "${projeto.nome}"?`)) return;
+
+        let resposta;
+        try {
+            resposta = await window.apiFetch(
+                `${API()}/projects/delete/${encodeURIComponent(id)}`,
+                { method: "DELETE" }
+            );
+        } catch {
+            window.alert("Erro de conexão. Tente novamente.");
+            return;
+        }
+
+        if (!resposta.ok) {
+            window.alert(await lerErroDaApi(resposta, "Não foi possível excluir o projeto."));
+            return;
+        }
+
+        projetos = projetos.filter(p => p.id !== id);
+        renderizarProjetos();
+    }
+
+    /* ---------- Ações dos cards ---------- */
 
     lista.addEventListener("click", event => {
         const botao = event.target.closest("[data-action]");
@@ -557,6 +540,11 @@ window.initProjetosAACD = function () {
 
         if (botao.dataset.action === "detalhes") {
             abrirDetalhes(id);
+            return;
+        }
+
+        if (botao.dataset.action === "excluir") {
+            excluirProjeto(id);
             return;
         }
 
@@ -590,22 +578,36 @@ window.initProjetosAACD = function () {
         });
     });
 
-    
+    /* ---------- Formulário de novo projeto ---------- */
 
     const descricao = document.getElementById("projeto-descricao");
     const contador = document.getElementById("contador-descricao");
     const arquivoInput = document.getElementById("projeto-arquivo");
-
-      
     const botaoAdicionar = form.querySelector(".projetos-form__submit");
 
+    const erroForm = criar("p", "projetos-form__error");
+    erroForm.setAttribute("role", "alert");
+    erroForm.style.color = "#9b1c2e";
+    erroForm.hidden = true;
+    botaoAdicionar.before(erroForm);
+
+    function mostrarErroForm(texto) {
+        erroForm.textContent = texto;
+        erroForm.hidden = false;
+    }
+
+    function limparErroForm() {
+        erroForm.textContent = "";
+        erroForm.hidden = true;
+    }
+
     function atualizarEstadoBotao() {
-         const camposObrigatorios = Array.from(
+        const camposObrigatorios = Array.from(
             form.querySelectorAll("[required]")
         );
 
         const todosPreenchidos = camposObrigatorios.every((campo) => {
-             return campo.checkValidity() &&
+            return campo.checkValidity() &&
                 String(campo.value).trim() !== "";
         });
 
@@ -616,7 +618,6 @@ window.initProjetosAACD = function () {
     form.addEventListener("change", atualizarEstadoBotao);
 
     atualizarEstadoBotao();
-
 
     function atualizarContadorDescricao() {
         contador.textContent = `${descricao.value.length}/280 caracteres`;
@@ -631,55 +632,123 @@ window.initProjetosAACD = function () {
             arquivo ? arquivo.name : "";
     });
 
-    form.addEventListener("submit", event => {
+    // O mesmo content_type precisa ir na geração da URL e no PUT (ele fica assinado na URL).
+    const tipoDoArquivo = (arquivo) => arquivo.type || "model/stl";
+
+    // POST /projects/upload/generate_upload_url, depois PUT em cada URL assinada.
+    async function enviarArquivos(nomeProjeto, arquivos) {
+        const resposta = await window.apiFetch(`${API()}/projects/upload/generate_upload_url`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                project_name: nomeProjeto,
+                files: arquivos.map(arquivo => ({
+                    file_name: arquivo.name,
+                    size: arquivo.size,
+                    content_type: tipoDoArquivo(arquivo)
+                }))
+            })
+        });
+
+        if (!resposta.ok) {
+            throw new Error(await lerErroDaApi(resposta, "Não foi possível preparar o envio do arquivo."));
+        }
+
+        const urls = await resposta.json();
+
+        await Promise.all(urls.map(async ({ upload_url }, i) => {
+            const arquivo = arquivos[i];
+            const envio = await fetch(upload_url, {
+                method: "PUT",
+                headers: { "Content-Type": tipoDoArquivo(arquivo) },
+                body: arquivo
+            });
+            if (!envio.ok) {
+                throw new Error(`Falha ao enviar o arquivo ${arquivo.name}.`);
+            }
+        }));
+
+        return urls.map(({ object_key }, i) => ({
+            title: arquivos[i].name,
+            object_key,
+            size: arquivos[i].size,
+            content_type: tipoDoArquivo(arquivos[i])
+        }));
+    }
+
+    form.addEventListener("submit", async event => {
         event.preventDefault();
 
         if (!form.reportValidity()) return;
 
+        limparErroForm();
+
         const dados = new FormData(form);
+        const titulo = String(dados.get("nome")).trim();
+        const arquivo = arquivoInput.files[0] || null;
 
-        const proximoId = String(
-            Math.max(...projetosAACDLista.map(p => Number(p.id))) + 1
-        ).padStart(3, "0");
+        const textoOriginal = botaoAdicionar.textContent;
+        botaoAdicionar.disabled = true;
+        botaoAdicionar.textContent = "Enviando...";
 
-        const novoProjeto = {
-            id: proximoId,
-            nome: String(dados.get("nome")).trim(),
-            quantidade: Number(dados.get("quantidade")),
-            categoria: String(dados.get("categoria")),
-            material: String(dados.get("material")).trim(),
-            tecnologia: "FDM",
-            descricao: String(dados.get("descricao")).trim(),
-            informacoesTecnicas: String(dados.get("informacoesTecnicas")),
-            prazo: String(dados.get("prazo")),
-            prioridade: String(dados.get("prioridade")),
-            cidade: "Localização não informada",
-            dataTexto: "Cadastrado agora",
-            status: "aguardando",
-            etapaAtual: "Recebido",
-            arquivoNome: arquivoInput.files[0]?.name || null
-        };
+        try {
+            const files = arquivo ? await enviarArquivos(titulo, [arquivo]) : [];
 
-        projetosAACDLista.unshift(novoProjeto);
+            // POST /projects/create (caminho ainda não confirmado no Swagger)
+            const resposta = await window.apiFetch(`${API()}/projects/create`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    title: titulo,
+                    date_end: String(dados.get("prazo")),
+                    pieces_quantity: Number(dados.get("quantidade")),
+                    category: String(dados.get("categoria")),
+                    description: String(dados.get("descricao")).trim(),
+                    urgency: String(dados.get("prioridade")),
+                    filament_id: String(dados.get("filamento")),
+                    files,
+                    technical_info: String(dados.get("informacoesTecnicas") || "")
+                })
+            });
 
-        filtroAtual = "todos";
-        busca.value = "";
+            if (!resposta.ok) {
+                throw new Error(await lerErroDaApi(resposta, "Não foi possível adicionar o projeto."));
+            }
 
-        abas.forEach(aba => {
-            const ativa = aba.dataset.filter === "todos";
-            aba.classList.toggle("active", ativa);
-            aba.setAttribute("aria-pressed", String(ativa));
-        });
+            try {
+                await carregarProjetos();
+                estadoLista = "ok";
+            } catch (erro) {
+                console.error(erro);
+            }
 
-        renderizarProjetos();
-        fecharModal();
-        form.reset();
-        atualizarContadorDescricao();
+            filtroAtual = "todos";
+            busca.value = "";
 
-        alert(`Projeto #${novoProjeto.id} adicionado nesta demonstração!`);
+            abas.forEach(aba => {
+                const ativa = aba.dataset.filter === "todos";
+                aba.classList.toggle("active", ativa);
+                aba.setAttribute("aria-pressed", String(ativa));
+            });
+
+            renderizarProjetos();
+            fecharModal();
+            form.reset();
+            atualizarContadorDescricao();
+        } catch (erro) {
+            console.error(erro);
+            mostrarErroForm(
+                erro instanceof TypeError
+                    ? "Erro de conexão. Tente novamente."
+                    : erro.message || "Não foi possível adicionar o projeto."
+            );
+        } finally {
+            botaoAdicionar.textContent = textoOriginal;
+            atualizarEstadoBotao();
+        }
     });
 
-    
+    /* ---------- Teclado ---------- */
 
     pagina.querySelectorAll("[data-filter]").forEach(aba => {
         aba.setAttribute(
@@ -689,12 +758,13 @@ window.initProjetosAACD = function () {
     });
 
     document.addEventListener("keydown", event => {
+        if (!pagina.isConnected) return;
         if (!modalAberto || event.key !== "Escape") return;
         fecharModal();
     });
 
-    
     document.addEventListener("keydown", event => {
+        if (!pagina.isConnected) return;
         if (!modalAberto || event.key !== "Tab") return;
 
         const elementos = Array.from(
@@ -720,10 +790,30 @@ window.initProjetosAACD = function () {
         }
     });
 
+    /* ---------- Carga inicial ---------- */
+
+    renderizarProjetos();
+
+    const [resultadoProjetos] = await Promise.allSettled([
+        carregarProjetos(),
+        carregarFilamentos()
+    ]);
+
+    if (resultadoProjetos.status === "fulfilled") {
+        estadoLista = "ok";
+    } else {
+        console.error(resultadoProjetos.reason);
+        estadoLista = "erro";
+    }
+
     renderizarProjetos();
 
     const projetoSolicitado = new URLSearchParams(window.location.search).get("projeto");
     if (projetoSolicitado) {
-        abrirDetalhes(projetoSolicitado);
+        const alvo = projetos.find(
+            p => p.id === projetoSolicitado ||
+                p.idCurto === projetoSolicitado.toUpperCase()
+        );
+        if (alvo) abrirDetalhes(alvo.id);
     }
 };

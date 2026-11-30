@@ -15,9 +15,9 @@ api_router.include_router(user_router, prefix='/user', tags=['User'])
 api_router.include_router(auth_router, prefix='/auth', tags=['Auth'])
 api_router.include_router(printers_router, prefix='/printer', tags=['Printer'])
 api_router.include_router(project_router, prefix="/projects", tags=["Projects"])
-api_router.include_router(storage_router, prefix='/projects/upload', tags=[
+api_router.include_router(storage_router, prefix='/projects/storage', tags=[
     'Projects', 
-    'Uploads'
+    'Storage'
     ])
 api_router.include_router(filament_router, prefix='/filament', tags=['Filament'])
 api_router.include_router(network, prefix='/network', tags=['Network'])

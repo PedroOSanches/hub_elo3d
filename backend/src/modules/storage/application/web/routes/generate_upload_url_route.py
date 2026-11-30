@@ -25,7 +25,7 @@ def get_dependencies_upload_url():
 generate_upload_route = APIRouter()
 
 @generate_upload_route.post(
-        path='/generate_upload_url', 
+        path='/upload', 
         response_model=list[UploadUrlResponseSchema]
         )
 def generate_upload_url(

@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from src.app.easter_egg import teapot
 from src.modules.auth.application.web.routes.index import auth_router
 from src.modules.filaments.application.web.routes.index import router as filament_router
+from src.modules.network.application.web.routes import router as network
 from src.modules.printers.application.web.routes.index import router as printers_router
 from src.modules.project.application.web.routes.index import project_router
 from src.modules.storage.application.web.routes import upload_route
@@ -19,4 +20,5 @@ api_router.include_router(upload_route, prefix='/projects/upload', tags=[
     'Uploads'
     ])
 api_router.include_router(filament_router, prefix='/filament', tags=['Filament'])
+api_router.include_router(network, prefix='/network', tags=['Network'])
 api_router.include_router(teapot)

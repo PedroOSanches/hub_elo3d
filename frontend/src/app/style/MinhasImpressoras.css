@@ -250,6 +250,20 @@ tbody tr:last-child td {
         padding: 28px 16px 40px;
     }
 
+    .resumo {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .resumo_card {
+        min-width: 0;
+        padding: 16px 20px;
+    }
+
+    .resumo_card div {
+        min-width: 0;
+    }
+
     .impressoras_cabecalho h1 {
         font-size: 30px;
     }

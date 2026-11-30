@@ -13,18 +13,23 @@ class ProjectRow extends HTMLElement {
     const compact = this.hasAttribute('compact');
 
     this.dataset.project = `${name} ${printer}`.toLowerCase();
+    
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="style/components/project_row.css?v=2">
       <div class="row${compact ? ' row--compact' : ''}" role="row">
-        <div role="cell">${name}</div>
-        <div role="cell">${printer}</div>
-        <div role="cell">${dueDate}</div>
-        ${compact ? '' : `<div role="cell"><span class="status-label status-label--${status}">${statusLabel}</span></div>`}
-        ${compact ? '' : `<div role="cell">
+        <div role="cell" data-label="Projeto">${name}</div>
+        <div role="cell" data-label="Impressora">${printer}</div>
+        <div role="cell" data-label="Prazo">${dueDate}</div>
+        <div role="cell" data-label="Status">
+          <span class="status-label status-label--${status}">${statusLabel}</span>
+        </div>
+        <div role="cell" class="project-action">
           <button class="project-detail-link" type="button" aria-label="Ver ${name}">›</button>
-        </div>`}
+        </div>
       </div>
     `;
+
+
 
     const detailLink = this.shadowRoot.querySelector('.project-detail-link');
     detailLink?.addEventListener('click', event => {

@@ -1,206 +1,214 @@
-# Template Clean Architecture
+# Elo3D Hub - Backend
 
-Template de projeto organizado por **módulos**, com cada módulo dividido em camadas (`application`, `domain`, `infra`) seguindo os princípios de Clean Architecture.
+API do Elo3D Hub desenvolvida com **Python 3.14**, **FastAPI** e **Clean Architecture**.
+O backend atende ao frontend da plataforma e integra Neo4j para persistência, AWS S3 para arquivos e JWT para autenticação.
 
-## Estrutura do projeto
+## Stack
 
-```
-.
-├───docs
-├───iac
-├───src
-│   ├───app
-│   ├───modules
-│   │   └───example_module
-│   │       ├───application
-│   │       │   ├───controllers
-│   │       │   ├───viewmodels
-│   │       │   └───web
-│   │       │       ├───middlewares
-│   │       │       ├───routes
-│   │       │       └───schemas
-│   │       ├───domain
-│   │       │   ├───entities
-│   │       │   ├───errors
-│   │       │   ├───gateways
-│   │       │   ├───observability
-│   │       │   └───repositories
-│   │       └───infra
-│   │           ├───dto
-│   │           ├───external
-│   │           │   └───gateways
-│   │           └───repositories
-│   └───shared
-│       ├───errors
-│       └───middlewares
-└───tests
-    ├───app
-    ├───modules
-    │   └───example_module
-    │       ├───application
-    │       │   ├───controllers
-    │       │   ├───viewmodels
-    │       │   └───web
-    │       │       ├───middlewares
-    │       │       ├───routes
-    │       │       └───schemas
-    │       ├───domain
-    │       │   ├───entities
-    │       │   ├───errors
-    │       │   ├───gateways
-    │       │   ├───observability
-    │       │   └───repositories
-    │       └───infra
-    │           ├───dto
-    │           ├───external
-    │           │   └───gateways
-    │           └───repositories
-    └───shared
-        ├───errors
-        ├───middlewares
-        └───utils
+- Python 3.14
+- FastAPI e Uvicorn
+- Pydantic
+- Neo4j
+- boto3 / AWS S3
+- PyJWT e bcrypt
+- pytest, pytest-bdd e Ruff
+
+## Arquitetura
+
+O código em `src/modules` é organizado por contexto de domínio. Cada módulo segue três camadas principais:
+
+```text
+src/
+├── app/
+│   ├── app.py                 # Aplicação FastAPI, CORS e middleware
+│   ├── router.py              # Registro das rotas da API
+│   ├── auth_middleware.py     # Autenticação JWT por cookie
+│   └── easter_egg.py
+├── modules/
+│   ├── auth/                  # Login, logout, refresh e usuário autenticado
+│   ├── filaments/             # Consulta de filamentos
+│   ├── network/               # Visão da rede de projetos e parceiros
+│   ├── printers/              # Cadastro e consulta de impressoras
+│   ├── project/               # Projetos, disponibilidade e aceitação
+│   ├── storage/               # Geração de URLs para upload no S3
+│   └── user/                  # Usuários e instituições
+└── shared/
+    ├── environments/          # Configuração de ambiente e conexões
+    ├── errors/                # Erros e mapeamento HTTP compartilhados
+    └── web/                   # Tratamento global de erros
 ```
 
-## Camadas de um módulo
+Cada módulo pode conter:
 
-### `application/`
-Ponto de entrada do módulo. Conhece HTTP e orquestra o fluxo, mas não contém regra de negócio.
+```text
+<modulo>/
+├── application/
+│   ├── controllers/           # Orquestra casos de uso
+│   ├── usecases/              # Regras de aplicação
+│   └── web/
+│       ├── routes/            # Definição das rotas HTTP
+│       ├── schemas/           # Entrada e saída da API
+│       └── dependencies.py
+├── domain/
+│   ├── entities/              # Objetos e regras de negócio
+│   ├── enums/
+│   ├── errors/
+│   ├── gateways/              # Contratos com outros módulos ou serviços
+│   └── repositories/          # Contratos de persistência
+└── infra/
+    ├── dto/
+    ├── external/gateways/     # Implementações de S3 e outros módulos
+    └── repositories/          # Implementações mock e Neo4j
+```
 
-| Pasta | Responsabilidade |
+### Fluxo de dependências
+
+```text
+application -> domain <- infra
+```
+
+- `domain` não depende de FastAPI, banco ou implementações externas.
+- `application` implementa a orquestração dos casos de uso por meio das interfaces do domínio.
+- `infra` implementa os contratos de repositórios e gateways.
+- Repositórios podem possuir implementações mock e Neo4j, selecionadas pelas dependências de cada módulo.
+
+## Executando localmente
+
+Execute os comandos a partir da raiz do repositório.
+
+### Com Python
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+```
+
+Configure as variáveis de ambiente descritas abaixo e inicie o servidor:
+
+```powershell
+uvicorn src.app.app:app --reload --host 0.0.0.0 --port 8000
+```
+
+Após iniciar, acesse:
+
+- API: `http://localhost:8000`
+- Swagger: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+- OpenAPI: `http://localhost:8000/openapi.json`
+
+### Com Docker Compose
+
+A partir da raiz do repositório:
+
+```powershell
+docker compose up --build
+```
+
+Os serviços expõem:
+
+- Backend: `http://localhost:8000`
+- Frontend: `http://localhost`
+
+O Compose utiliza o arquivo `.env` da raiz do repositório.
+
+## Variáveis de ambiente
+
+Use `.env.example` como referência.
+
+| Variável | Finalidade |
 |---|---|
-| `web/routes` | Declara as rotas (método + path) e delega para os controllers. Um arquivo por recurso, mais um `index` que exporta o roteador do módulo. |
-| `web/schemas` | Formato de entrada e saída da API (validação de body, query e path params). |
-| `web/middlewares` | Middlewares específicos do módulo (ex.: permissão própria). Os globais ficam em `shared/middlewares`. |
-| `controllers` | Recebe os dados já validados, orquestra o caso de uso, chama repositórios e gateways e devolve o resultado. |
-| `viewmodels` | Monta a resposta final enviada ao cliente, inclusive combinando dados de mais de uma fonte. |
+| `STAGE` | Ambiente: `DOTENV`, `TEST` ou `PROD` |
+| `JWT_SECRET` | Chave usada para assinar e validar tokens JWT |
+| `FRONTEND_ORIGINS` | Origens permitidas pelo CORS, separadas por vírgulas |
+| `NEO_HOST` | Host do Neo4j |
+| `NEO_PORT` | Porta do Neo4j em ambiente local |
+| `NEO_USER` | Usuário do Neo4j |
+| `NEO_PASS` | Senha do Neo4j |
+| `NEO_DATABASE` | Banco ou database do Neo4j |
+| `AWS_ACCESS_KEY_ID` | Chave de acesso da AWS |
+| `AWS_SECRET_ACCESS_KEY` | Chave secreta da AWS |
+| `AWS_DEFAULT_REGION` | Região padrão da AWS |
+| `AWS_S3_BUCKET_NAME` | Bucket usado pelo módulo de storage |
 
-### `domain/`
-Coração do módulo. **Não conhece HTTP, banco de dados nem frameworks.**
+O backend exige `JWT_SECRET` e `AWS_S3_BUCKET_NAME` durante a inicialização.
+Em `PROD`, o Neo4j é configurado por uma conexão segura baseada em `NEO_HOST`.
 
-| Pasta | Responsabilidade |
-|---|---|
-| `entities` | Objetos de negócio e suas regras. |
-| `errors` | Erros de domínio (ex.: `XNotFoundError`). A camada web converte em status HTTP. |
-| `repositories` | Interfaces (contratos) de persistência. |
-| `gateways` | Interfaces (contratos) para dados ou serviços de outros contextos/módulos. |
-| `observability` | Interfaces de logging, métricas e tracing usadas pelo domínio. |
+## API
 
-### `infra/`
-Implementações concretas dos contratos do domínio.
+Todas as APIs da aplicação são registradas sob o prefixo `/api`.
 
-| Pasta | Responsabilidade |
-|---|---|
-| `repositories` | Implementação dos repositórios (banco de dados). Converte modelo de persistência ↔ entidade. |
-| `external/gateways` | Implementação dos gateways (outro módulo, API externa etc.). |
-| `dto` | Formato de dados de persistência e de serviços externos. Veja a seção "Formatos de dados". |
-
-### `shared/`
-Código usado por mais de um módulo: erros base (`AppError`, `NotFoundError`, `ValidationError`) e middlewares globais (logging, CORS, autenticação geral, tratamento global de erros). Crie novas pastas (`config`, `utils`, `types`) apenas quando houver necessidade real.
-
-## Regra de dependência
-
-As dependências sempre apontam para dentro, em direção ao domínio:
-
-```
-application  ──►  domain  ◄──  infra
-```
-
-- `domain` **nunca** importa de `application` nem de `infra`.
-- `infra` implementa as interfaces definidas em `domain`.
-- `application` usa as interfaces do `domain`; as implementações concretas são injetadas na composição (`src/app`).
-- Módulos **não importam entidades uns dos outros**. A comunicação entre módulos acontece por gateways (veja abaixo).
-
-## Formatos de dados
-
-Cada borda tem o seu próprio formato, e a **entidade** é a língua comum entre eles:
-
-| Formato | Onde fica | Sufixo sugerido |
+| Prefixo | Módulo | Principais recursos |
 |---|---|---|
-| Entrada/saída da API | `application/web/schemas` | `Request`, `Response` |
-| Persistência (tabela/documento) | `infra` | `Model` |
-| Payload de serviço externo | `infra/external` | `Dto` |
+| `/api/auth` | auth | Login, logout, refresh de token e usuário atual |
+| `/api/user` | user | Cadastro, consulta, atualização e exclusão de usuários |
+| `/api/printer` | printers | Cadastro, consulta, listagem e atualização de impressoras |
+| `/api/projects` | project | CRUD de projetos, projetos disponíveis e aceitação |
+| `/api/projects/upload` | storage | Geração de URLs para upload |
+| `/api/filament` | filament | Consulta de filamentos |
+| `/api/network` | network | Informações da rede de projetos e parceiros |
 
-Regras:
-
-- `web/schemas` nunca é importado em `infra`, e formatos de `infra` nunca são devolvidos direto pela rota.
-- A conversão acontece nas bordas: repositórios convertem `Model ↔ Entidade`, e viewmodels/schemas de resposta convertem `Entidade → Response`.
-- Ter `Request`, `Entidade` e `Model` parecidos é esperado. É o custo de manter as camadas independentes; não reaproveite uma classe só para evitar repetição.
-
-## Relacionamento entre entidades
-
-| Situação | Solução |
-|---|---|
-| A entidade filha não existe sem a mãe (ex.: `X` e `XItem`) | Mesmo aggregate, **um repositório só** para o aggregate root. |
-| Uma entidade precisa que outra exista, mas ambas vivem sozinhas (ex.: `X` e `Y`) | Aggregates separados. A entidade guarda apenas o **ID** da outra, e a existência é validada no controller. |
-| A outra entidade está em outro módulo | O módulo que precisa declara uma interface em `domain/gateways`, e a implementação fica em `infra/external/gateways`. |
-
-### Exemplo: X precisa de Y
-
-```
-modules/
-├── y/                                     # domínio próprio de Y
-└── x/
-    ├── domain/
-    │   ├── entities/x.*                   # guarda apenas y_id
-    │   ├── errors/y_not_found_error.*
-    │   └── gateways/y_gateway.*           # interface: exists(y_id)
-    └── infra/
-        └── external/gateways/
-            └── y_gateway_impl.*           # única classe que conhece o módulo y
-```
-
-O nome do gateway reflete o **papel que ele cumpre para o módulo** (`YGateway`), não o módulo de origem.
-
-## Onde colocar cada coisa
-
-| Preciso de... | Coloque em... |
-|---|---|
-| Uma nova rota | `application/web/routes` |
-| Validar o body de uma requisição | `application/web/schemas` |
-| Autorização válida só para um módulo | `application/web/middlewares` |
-| Middleware válido para todo o app | `shared/middlewares` |
-| Uma regra de negócio | `domain/entities` |
-| Um novo erro de negócio | `domain/errors` |
-| Contrato de acesso a dados | `domain/repositories` |
-| Contrato para falar com outro módulo/serviço | `domain/gateways` |
-| Implementação de acesso a dados | `infra/repositories` |
-| Implementação de chamada externa | `infra/external/gateways` |
-| Erro base reutilizável | `shared/errors` |
-
-## Convenções
-
-- **Nomes de pastas no plural** (`entities`, `errors`, `gateways`, `repositories`, `controllers`).
-- **Sufixos consistentes** nos tipos: `Request`, `Response`, `Model`, `Dto`, `Gateway`, `Repository`.
-- **Erros de domínio não conhecem HTTP**: o mapeamento para status code fica na camada `web`.
-- **Crie pastas só quando precisar**: evite pastas vazias ou com um único arquivo sem perspectiva de crescimento.
+O middleware de autenticação exige o cookie `access_token` na maioria das rotas.
+As rotas públicas incluem login, logout, refresh, criação de usuário e a documentação.
+A origem das requisições é controlada por `FRONTEND_ORIGINS`.
 
 ## Testes
 
-A pasta `tests/` espelha a estrutura de `src/`, para que o teste de qualquer arquivo seja fácil de encontrar:
+Os testes ficam em `backend/tests` e espelham a organização de `backend/src`:
 
-```
+```text
 tests/
-└── modules/
-    └── example_module/
-        ├── application/
-        ├── domain/
-        └── infra/
+├── app/                       # Testes de integração da aplicação
+├── modules/
+│   ├── auth/
+│   ├── filaments/
+│   ├── printers/
+│   ├── project/
+│   ├── storage/
+│   └── user/
+└── shared/
 ```
 
-- **Domínio**: testes unitários puros, sem mocks de framework.
-- **Controllers**: testes com repositórios e gateways substituídos por dobles (fakes/mocks).
-- **Infra**: testes de integração (banco, serviços externos).
+Execute a partir de `backend`:
 
-## Como criar um novo módulo
+```powershell
+pytest
+```
 
-1. Copie `src/modules/example_module` para `src/modules/<nome_do_modulo>`.
-2. Defina as entidades e erros em `domain`.
-3. Declare as interfaces necessárias (`repositories`, `gateways`) em `domain`.
-4. Implemente as interfaces em `infra`.
-5. Crie controllers, schemas e viewmodels em `application`.
-6. Declare as rotas em `application/web/routes` e exporte o roteador pelo `index`.
-7. Registre o roteador do módulo em `src/app`.
-8. Crie os testes correspondentes em `tests/modules/<nome_do_modulo>`.
+Exemplo para executar um módulo:
 
-## Diagrama de Pacotes do Template
-!["Diagrama de Pacotes"](diagrama_pacotes.png)
+```powershell
+pytest tests/modules/project
+```
+
+Lint:
+
+```powershell
+ruff check .
+```
+
+## Testes por camada
+
+- **domain:** regras de entidades e erros, sem dependência de framework.
+- **application:** casos de uso e controllers com repositórios substituídos por mocks.
+- **infra:** implementação mock/Neo4j e integrações externas.
+- **routes:** contratos HTTP e serialização das respostas.
+- **app:** integração das rotas no FastAPI.
+
+## Convenções
+
+- Dependências devem apontar para o domínio.
+- Módulos não devem importar entidades uns dos outros; use gateways para comunicação entre módulos.
+- Interfaces ficam em `domain/repositories` ou `domain/gateways`.
+- Implementações concretas ficam em `infra`.
+- `application/web/schemas` define formatos HTTP e não deve ser usado pela infraestrutura.
+- DTOs e models de persistência não devem ser retornados diretamente pelas rotas.
+- Erros de domínio não conhecem status HTTP; o mapeamento fica na camada web.
+- Testes de cada arquivo devem seguir a estrutura correspondente em `src`.
+
+## Diagrama de pacotes
+
+![Diagrama de pacotes do backend](diagrama_pacotes.png)

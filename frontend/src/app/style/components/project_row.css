@@ -22,10 +22,11 @@
 }
 
 .row--compact {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 22% 22% 16% 17% 23%;
   min-height: 42px;
   font-size: .72rem;
 }
+
 
 .row--compact > div {
   padding: 0 12px;

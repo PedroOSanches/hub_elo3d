@@ -1,214 +1,208 @@
-# Elo3D Hub - Backend
+<div align="center">
+  <img src="./logo_api.svg" alt="Logo Elo3D Hub API" width="600">
+  <br>
+  <h3>API REST da plataforma Elo3D Hub</h3>
+</div>
 
-API do Elo3D Hub desenvolvida com **Python 3.14**, **FastAPI** e **Clean Architecture**.
-O backend atende ao frontend da plataforma e integra Neo4j para persistência, AWS S3 para arquivos e JWT para autenticação.
+<div align="center">
 
-## Stack
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-4581C3?style=for-the-badge&logo=neo4j&logoColor=white)
+![AWS S3](https://img.shields.io/badge/AWS-S3-FF9900?style=for-the-badge&logo=amazons3&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-- Python 3.14
-- FastAPI e Uvicorn
-- Pydantic
-- Neo4j
-- boto3 / AWS S3
-- PyJWT e bcrypt
-- pytest, pytest-bdd e Ruff
+</div>
 
-## Arquitetura
+<br>
 
-O código em `src/modules` é organizado por contexto de domínio. Cada módulo segue três camadas principais:
+<table width="100%">
+  <tr>
+    <td width="25%" align="center"><strong>AUTH</strong></td>
+    <td width="25%" align="center"><strong>PROJECTS</strong></td>
+    <td width="25%" align="center"><strong>PRINTERS</strong></td>
+    <td width="25%" align="center"><strong>NETWORK</strong></td>
+  </tr>
+  <tr>
+    <td align="center">JWT e usuários</td>
+    <td align="center">Demandas assistivas</td>
+    <td align="center">Equipamentos</td>
+    <td align="center">Rede colaborativa</td>
+  </tr>
+</table>
+
+<br>
+
+<h2 id="sumario"><font color="#C8102E">Sumário</font></h2>
+
+- [Visão geral](#visao-geral)
+- [Arquitetura](#arquitetura)
+- [Módulos da API](#modulos-da-api)
+- [Endpoints](#endpoints)
+- [Configuração](#configuracao)
+- [Execução local](#execucao-local)
+- [Testes](#testes)
+- [Outras Documentações](#documentacao-tecnica)
+
+<h2 id="visao-geral"><font color="#C8102E">Visão geral</font></h2>
+
+A API do Elo3D Hub fornece os recursos de autenticação, usuários, projetos, impressoras, filamentos, armazenamento e rede utilizados pela plataforma.
+
+O serviço é desenvolvido com **Python 3.14**, **FastAPI** e **Clean Architecture**, integrando **Neo4j** para persistência, **AWS S3** para arquivos e **JWT** para autenticação.
+
+<h2 id="arquitetura"><font color="#C8102E">Arquitetura</font></h2>
+
+```mermaid
+flowchart LR
+    F[Frontend] -->|HTTP| A[API FastAPI]
+    A -->|JWT| J[Autenticação]
+    A -->|Persistência| N[(Neo4j)]
+    A -->|Arquivos| S[(AWS S3)]
+
+    classDef red fill:#C8102E,stroke:#C8102E,color:#fff
+    classDef yellow fill:#E0A500,stroke:#E0A500,color:#111
+```
+
+O código é organizado por contexto de domínio em `src/modules`:
 
 ```text
 src/
 ├── app/
-│   ├── app.py                 # Aplicação FastAPI, CORS e middleware
-│   ├── router.py              # Registro das rotas da API
-│   ├── auth_middleware.py     # Autenticação JWT por cookie
+│   ├── app.py                 # Aplicação, CORS e middleware
+│   ├── router.py              # Registro dos routers
+│   ├── auth_middleware.py     # Autenticação por cookie JWT
 │   └── easter_egg.py
-├── modules/
-│   ├── auth/                  # Login, logout, refresh e usuário autenticado
-│   ├── filaments/             # Consulta de filamentos
-│   ├── network/               # Visão da rede de projetos e parceiros
-│   ├── printers/              # Cadastro e consulta de impressoras
-│   ├── project/               # Projetos, disponibilidade e aceitação
-│   ├── storage/               # Geração de URLs para upload no S3
-│   └── user/                  # Usuários e instituições
-└── shared/
-    ├── environments/          # Configuração de ambiente e conexões
-    ├── errors/                # Erros e mapeamento HTTP compartilhados
-    └── web/                   # Tratamento global de erros
-```
-
-Cada módulo pode conter:
-
-```text
-<modulo>/
-├── application/
-│   ├── controllers/           # Orquestra casos de uso
-│   ├── usecases/              # Regras de aplicação
-│   └── web/
-│       ├── routes/            # Definição das rotas HTTP
-│       ├── schemas/           # Entrada e saída da API
-│       └── dependencies.py
-├── domain/
-│   ├── entities/              # Objetos e regras de negócio
-│   ├── enums/
-│   ├── errors/
-│   ├── gateways/              # Contratos com outros módulos ou serviços
-│   └── repositories/          # Contratos de persistência
-└── infra/
-    ├── dto/
-    ├── external/gateways/     # Implementações de S3 e outros módulos
-    └── repositories/          # Implementações mock e Neo4j
-```
-
-### Fluxo de dependências
-
-```text
-application -> domain <- infra
-```
-
-- `domain` não depende de FastAPI, banco ou implementações externas.
-- `application` implementa a orquestração dos casos de uso por meio das interfaces do domínio.
-- `infra` implementa os contratos de repositórios e gateways.
-- Repositórios podem possuir implementações mock e Neo4j, selecionadas pelas dependências de cada módulo.
-
-## Executando localmente
-
-Execute os comandos a partir da raiz do repositório.
-
-### Com Python
-
-```powershell
-cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pip install -r requirements-dev.txt
-```
-
-Configure as variáveis de ambiente descritas abaixo e inicie o servidor:
-
-```powershell
-uvicorn src.app.app:app --reload --host 0.0.0.0 --port 8000
-```
-
-Após iniciar, acesse:
-
-- API: `http://localhost:8000`
-- Swagger: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
-- OpenAPI: `http://localhost:8000/openapi.json`
-
-### Com Docker Compose
-
-A partir da raiz do repositório:
-
-```powershell
-docker compose up --build
-```
-
-Os serviços expõem:
-
-- Backend: `http://localhost:8000`
-- Frontend: `http://localhost`
-
-O Compose utiliza o arquivo `.env` da raiz do repositório.
-
-## Variáveis de ambiente
-
-Use `.env.example` como referência.
-
-| Variável | Finalidade |
-|---|---|
-| `STAGE` | Ambiente: `DOTENV`, `TEST` ou `PROD` |
-| `JWT_SECRET` | Chave usada para assinar e validar tokens JWT |
-| `FRONTEND_ORIGINS` | Origens permitidas pelo CORS, separadas por vírgulas |
-| `NEO_HOST` | Host do Neo4j |
-| `NEO_PORT` | Porta do Neo4j em ambiente local |
-| `NEO_USER` | Usuário do Neo4j |
-| `NEO_PASS` | Senha do Neo4j |
-| `NEO_DATABASE` | Banco ou database do Neo4j |
-| `AWS_ACCESS_KEY_ID` | Chave de acesso da AWS |
-| `AWS_SECRET_ACCESS_KEY` | Chave secreta da AWS |
-| `AWS_DEFAULT_REGION` | Região padrão da AWS |
-| `AWS_S3_BUCKET_NAME` | Bucket usado pelo módulo de storage |
-
-O backend exige `JWT_SECRET` e `AWS_S3_BUCKET_NAME` durante a inicialização.
-Em `PROD`, o Neo4j é configurado por uma conexão segura baseada em `NEO_HOST`.
-
-## API
-
-Todas as APIs da aplicação são registradas sob o prefixo `/api`.
-
-| Prefixo | Módulo | Principais recursos |
-|---|---|---|
-| `/api/auth` | auth | Login, logout, refresh de token e usuário atual |
-| `/api/user` | user | Cadastro, consulta, atualização e exclusão de usuários |
-| `/api/printer` | printers | Cadastro, consulta, listagem e atualização de impressoras |
-| `/api/projects` | project | CRUD de projetos, projetos disponíveis e aceitação |
-| `/api/projects/upload` | storage | Geração de URLs para upload |
-| `/api/filament` | filament | Consulta de filamentos |
-| `/api/network` | network | Informações da rede de projetos e parceiros |
-
-O middleware de autenticação exige o cookie `access_token` na maioria das rotas.
-As rotas públicas incluem login, logout, refresh, criação de usuário e a documentação.
-A origem das requisições é controlada por `FRONTEND_ORIGINS`.
-
-## Testes
-
-Os testes ficam em `backend/tests` e espelham a organização de `backend/src`:
-
-```text
-tests/
-├── app/                       # Testes de integração da aplicação
 ├── modules/
 │   ├── auth/
 │   ├── filaments/
+│   ├── network/
 │   ├── printers/
 │   ├── project/
 │   ├── storage/
 │   └── user/
 └── shared/
+    ├── environments/
+    ├── errors/
+    └── web/
 ```
 
-Execute a partir de `backend`:
+Cada módulo separa as responsabilidades em três camadas:
+
+| Camada | Responsabilidade |
+|---|---|
+| `application` | Rotas, schemas, controllers e casos de uso |
+| `domain` | Entidades, regras, erros, gateways e repositórios |
+| `infra` | Implementações Neo4j, mock e integrações externas |
+
+```text
+application -> domain <- infra
+```
+
+- `domain` não conhece FastAPI, bancos ou frameworks externos.
+- `application` orquestra os casos de uso por meio das interfaces do domínio.
+- `infra` implementa persistência e integrações externas.
+
+<h2 id="modulos-da-api"><font color="#C8102E">Módulos da API</font></h2>
+
+| Módulo | Responsabilidade |
+|---|---|
+| `auth` | Login, logout, refresh de token e usuário autenticado |
+| `user` | Usuários e instituições |
+| `printers` | Cadastro e gerenciamento de impressoras 3D |
+| `project` | Projetos, disponibilidade e aceitação |
+| `storage` | Geração de URLs para upload no AWS S3 |
+| `filaments` | Consulta de materiais disponíveis |
+| `network` | Visão da rede de projetos e parceiros |
+
+<h2 id="endpoints"><font color="#C8102E">Endpoints</font></h2>
+
+Todas as rotas são registradas sob o prefixo `/api`.
+
+| Prefixo | Recursos principais |
+|---|---|
+| `/api/auth` | Login, logout, refresh de token e usuário atual |
+| `/api/user` | Cadastro, consulta, atualização e exclusão de usuários |
+| `/api/printer` | Listagem e gerenciamento de impressoras |
+| `/api/projects` | CRUD, disponibilidade e aceitação de projetos |
+| `/api/projects/upload` | Geração de URLs de upload |
+| `/api/filament` | Consulta de filamentos |
+| `/api/network` | Informações da rede |
+
+O middleware exige o cookie `access_token` na maioria das rotas. Login, logout, refresh, criação de usuário e documentação são públicos.
+
+<h2 id="configuracao"><font color="#C8102E">Configuração</font></h2>
+
+Use o [`.env.example`](../../.env.example) como referência.
+
+| Variável | Finalidade |
+|---|---|
+| `STAGE` | `DOTENV`, `TEST` ou `PROD` |
+| `JWT_SECRET` | Chave dos tokens JWT |
+| `FRONTEND_ORIGINS` | Origens autorizadas pelo CORS |
+| `NEO_HOST` | Host do Neo4j |
+| `NEO_PORT` | Porta do Neo4j local |
+| `NEO_USER` | Usuário do Neo4j |
+| `NEO_PASS` | Senha do Neo4j |
+| `NEO_DATABASE` | Banco do Neo4j |
+| `AWS_ACCESS_KEY_ID` | Chave de acesso da AWS |
+| `AWS_SECRET_ACCESS_KEY` | Chave secreta da AWS |
+| `AWS_DEFAULT_REGION` | Região da AWS |
+| `AWS_S3_BUCKET_NAME` | Bucket utilizado para uploads |
+
+`JWT_SECRET` e `AWS_S3_BUCKET_NAME` são obrigatórios na inicialização.
+
+<h2 id="execucao-local"><font color="#C8102E">Execução local</font></h2>
+
+### Python
+
+Na raiz do repositório:
 
 ```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
+uvicorn src.app.app:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Docker
+
+Na raiz do repositório:
+
+```powershell
+docker compose up --build
+```
+
+| Serviço | Endereço |
+|---|---|
+| API | `http://localhost:8000` |
+| Swagger | `http://localhost:8000/docs` |
+| ReDoc | `http://localhost:8000/redoc` |
+| OpenAPI | `http://localhost:8000/openapi.json` |
+
+<h2 id="testes"><font color="#C8102E">Testes</font></h2>
+
+Os testes ficam em `backend/tests` e espelham `backend/src`.
+
+```powershell
+cd backend
 pytest
 ```
 
-Exemplo para executar um módulo:
+Executar um módulo:
 
 ```powershell
 pytest tests/modules/project
 ```
 
-Lint:
+Verificar o lint:
 
 ```powershell
 ruff check .
 ```
 
-## Testes por camada
+<h2 id="documentacao-tecnica"><font color="#C8102E">Outras Documentações</font></h2>
 
-- **domain:** regras de entidades e erros, sem dependência de framework.
-- **application:** casos de uso e controllers com repositórios substituídos por mocks.
-- **infra:** implementação mock/Neo4j e integrações externas.
-- **routes:** contratos HTTP e serialização das respostas.
-- **app:** integração das rotas no FastAPI.
-
-## Convenções
-
-- Dependências devem apontar para o domínio.
-- Módulos não devem importar entidades uns dos outros; use gateways para comunicação entre módulos.
-- Interfaces ficam em `domain/repositories` ou `domain/gateways`.
-- Implementações concretas ficam em `infra`.
-- `application/web/schemas` define formatos HTTP e não deve ser usado pela infraestrutura.
-- DTOs e models de persistência não devem ser retornados diretamente pelas rotas.
-- Erros de domínio não conhecem status HTTP; o mapeamento fica na camada web.
-- Testes de cada arquivo devem seguir a estrutura correspondente em `src`.
-
-## Diagrama de pacotes
-
-![Diagrama de pacotes do backend](diagrama_pacotes.png)
+- [README do repositório](../../docs/README.md)
+- [Diagrama de pacotes](./diagrama_pacotes.png)

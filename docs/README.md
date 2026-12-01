@@ -154,3 +154,13 @@ Configure as variáveis de ambiente descritas em [`.env.example`](../.env.exampl
 - [README do Backend](../backend/docs/README.md)
 - [README do Frontend](../frontend/docs/README.md)
 - [Diagrama de pacotes do backend](../backend/docs/diagrama_pacotes.png)
+
+<h2 id="contribuidores"><font color="#C8102E">Contribuidores</font></h2>
+
+
+  [@arsriedel](https://github.com/arsriedel)
+  [@Giu0601](https://github.com/Giu0601)
+  [@luizadias1107](https://github.com/luizadias1107)
+  [@MiguellReny](https://github.com/MiguellReny)
+  [@PedroOsSanches](https://github.com/PedroOSanches)
+  [@yyoshda](https://github.com/yyoshda)

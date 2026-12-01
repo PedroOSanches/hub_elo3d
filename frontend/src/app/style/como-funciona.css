@@ -131,11 +131,20 @@ html, body {
   }
 }
 
+
 @media (max-width: 768px) {
+  .how-it-works-section {
+    padding: 60px 24px;
+  }
+
+  .how-it-works-container {
+    gap: 56px;
+  }
+
   .steps-wrapper {
     flex-direction: column;
     align-items: center;
-    gap: 28px;
+    gap: 0;
   }
 
   .step-item {
@@ -143,7 +152,29 @@ html, body {
     max-width: 240px;
   }
 
+  .step-text {
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+
   .step-connector {
-    display: none;
+    display: block;
+    flex: 0 0 38px;
+    align-self: center;
+    width: 2px;
+    height: 38px;
+    margin: 0 0 18px;
+    background-color: #961528;
+    position: relative;
+  }
+
+  .step-connector::after {
+    right: auto;
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translateX(-50%);
   }
 }

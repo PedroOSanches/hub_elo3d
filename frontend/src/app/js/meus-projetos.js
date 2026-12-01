@@ -81,6 +81,7 @@ async function initProjectsPage() {
   document.head.appendChild(statusModalStyle);
 
   let modal = document.getElementById("project-modal");
+
   if (!modal) {
     const response = await fetch("pages/components/project-modal.html");
     if (!response.ok) {
@@ -396,6 +397,28 @@ async function initProjectsPage() {
   });
   modal.querySelectorAll("[data-modal-close]").forEach((element) => {
     element.addEventListener("click", closeModal);
+  
+  const filterProjects = query => {
+   const normalizedQuery = query.trim().toLowerCase();
+
+    rows.forEach(row => {
+     row.hidden = normalizedQuery !== '' &&
+       !row.dataset.project.includes(normalizedQuery);
+    });
+   };
+
+   [search, mobileSearch].forEach(input => {
+     if (input) {
+       input.addEventListener('input', () => {
+         filterProjects(input.value);
+       });
+      }
+    });
+
+
+  document.addEventListener('project-detail-request', openModal);
+  modal.querySelectorAll('[data-open-status]').forEach(button => {
+    button.addEventListener('click', openStatusModal);
   });
   statusModal.querySelectorAll("[data-status-close]").forEach((element) => {
     element.addEventListener("click", closeStatusModal);

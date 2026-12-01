@@ -69,3 +69,21 @@ main > section {
 .footer {
   margin: 0;
 }
+
+@media (max-width: 600px) {
+    .hero__image {
+        width: 145%;
+        max-width: none;
+        right: -35%;
+        bottom: 0;
+        opacity: 0.40;
+    }
+
+    .hero__image img {
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        object-fit: contain;
+    }
+}

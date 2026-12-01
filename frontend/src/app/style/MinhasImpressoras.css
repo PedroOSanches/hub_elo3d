@@ -30,6 +30,7 @@ body {
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 16px;
+    height: auto;
 }
 
 .impressoras_cabecalho h1 {
@@ -247,6 +248,20 @@ tbody tr:last-child td {
 @media (max-width: 480px) {
     .impressoras {
         padding: 28px 16px 40px;
+    }
+
+    .resumo {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .resumo_card {
+        min-width: 0;
+        padding: 16px 20px;
+    }
+
+    .resumo_card div {
+        min-width: 0;
     }
 
     .impressoras_cabecalho h1 {

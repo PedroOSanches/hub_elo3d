@@ -26,6 +26,7 @@ class ProjectRow extends HTMLElement {
     const safeDueDate = escapeHTML(dueDate);
 
     this.dataset.project = `${name} ${printer}`.toLowerCase();
+    
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="style/components/project_row.css?v=4">
       <div class="row${compact ? ' row--compact' : ''}${hideDetail ? ' row--no-detail' : ''}" role="row">
@@ -38,6 +39,8 @@ class ProjectRow extends HTMLElement {
         </div>`}
       </div>
     `;
+
+
 
     const detailLink = this.shadowRoot.querySelector('.project-detail-link');
     detailLink?.addEventListener('click', event => {

@@ -307,3 +307,268 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .page__title { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media (max-width: 860px) {
+  .page {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px 24px 48px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .grid > *,
+  .stack,
+  .stack > .card {
+    min-width: 0;
+  }
+
+  .identity {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .identity__text {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .identity__text p {
+    overflow-wrap: break-word;
+  }
+
+  .stack > .card .card__head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 20px 18px 16px;
+  }
+
+  .stack > .card .card__head h2 {
+    width: 100%;
+    min-width: 0;
+    font-size: 18px;
+  }
+
+  .stack > .card .profile-button {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    align-self: stretch;
+    --app-button-width: 100%;
+    --app-button-height: 44px;
+    --app-button-font-size: 14px;
+  }
+
+  .stack > .card .list,
+  .stack > .card .members {
+    padding: 12px 18px 20px;
+    min-width: 0;
+  }
+
+  .member__info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .member__name,
+  .member__mail {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 24px 16px 40px;
+  }
+
+  .page__title-row {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .page__title {
+    font-size: 30px;
+  }
+
+  .logout-profile-button {
+    padding: 9px 20px;
+    font-size: 13px;
+  }
+
+  .identity {
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 20px;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .identity__logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .identity__text {
+    width: 100%;
+    flex: none;
+  }
+
+  .identity__text h2 {
+    font-size: 24px;
+  }
+
+  .identity__text p {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .identity .badge {
+    max-width: 100%;
+    padding: 8px 18px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .grid {
+    margin-top: 20px;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .stack > .card .card__head {
+    padding: 18px 14px 14px;
+  }
+
+  .stack > .card .list,
+  .stack > .card .members {
+    padding: 10px 14px 18px;
+  }
+
+  .field,
+  .list__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .member {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .member__name {
+    font-size: 14px;
+  }
+
+  .member__mail {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page {
+    padding-inline: 12px;
+  }
+
+  .identity {
+    padding: 22px 14px;
+  }
+
+  .stack > .card .card__head h2 {
+    font-size: 16px;
+  }
+
+  .stack > .card .profile-button {
+    --app-button-font-size: 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  .stack > .card .card__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .stack > .card .card__head h2 {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .stack > .card .card__head .profile-button {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    grid-column: 1;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    justify-self: stretch;
+    align-self: auto;
+  }
+
+  #card-conta-institucional .card__head,
+  #card-gerenciamento-membros .card__head {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 860px) {
+  #card-conta-institucional .card__head,
+  #card-gerenciamento-membros .card__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 44px;
+    row-gap: 18px;
+    align-items: start;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 22px;
+  }
+
+  #card-conta-institucional .card__head > app-button,
+  #card-gerenciamento-membros .card__head > app-button {
+    display: block;
+    position: static !important;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    max-width: 100%;
+    margin: 0;
+    transform: none !important;
+    --app-button-height: 44px;
+  }
+
+  #card-conta-institucional .list,
+  #card-gerenciamento-membros .members {
+    position: relative;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 861px) and (max-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid > *,
+  .stack {
+    min-width: 0;
+  }
+}

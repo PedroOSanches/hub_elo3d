@@ -42,8 +42,20 @@
     ></project-summary-card>
   </section>
 
-  <section class="projects-table-card" aria-label="Lista de projetos">
-    <div class="projects-table-wrapper">
+         
+<section class="projects-table-card" aria-label="Lista de projetos">
+  <div class="projects-mobile-search">
+    <label for="project-search-mobile">Buscar projeto</label>
+    <div class="projects-mobile-search-field">
+      <span aria-hidden="true">⌕</span>
+      <input
+        id="project-search-mobile"
+        type="search"
+        placeholder="Pesquisar meus projetos"
+      >
+    </div>
+  </div>
+  <div class="projects-table-wrapper">
       <div class="projects-table" role="table">
         <div class="projects-table-header" role="row">
           <div role="columnheader">Projeto</div>

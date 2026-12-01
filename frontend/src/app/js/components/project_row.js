@@ -11,6 +11,7 @@ class ProjectRow extends HTMLElement {
     const statusLabel = this.getAttribute('status-label') || 'Status';
     const dueDate = this.getAttribute('due-date') || '-';
     const compact = this.hasAttribute('compact');
+    const hideDetail = this.hasAttribute('hide-detail');
     const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({
       '&': '&amp;',
       '<': '&lt;',
@@ -26,13 +27,13 @@ class ProjectRow extends HTMLElement {
 
     this.dataset.project = `${name} ${printer}`.toLowerCase();
     this.shadowRoot.innerHTML = `
-      <link rel="stylesheet" href="style/components/project_row.css?v=3">
-      <div class="row${compact ? ' row--compact' : ''}" role="row">
+      <link rel="stylesheet" href="style/components/project_row.css?v=4">
+      <div class="row${compact ? ' row--compact' : ''}${hideDetail ? ' row--no-detail' : ''}" role="row">
         <div role="cell">${safeName}</div>
         <div role="cell">${safePrinter}</div>
         <div role="cell">${safeDueDate}</div>
         ${compact ? '' : `<div role="cell"><span class="status-label status-label--${safeStatus}">${safeStatusLabel}</span></div>`}
-        ${compact ? '' : `<div role="cell">
+        ${compact || hideDetail ? '' : `<div role="cell">
           <button class="project-detail-link" type="button" aria-label="Ver ${safeName}">›</button>
         </div>`}
       </div>

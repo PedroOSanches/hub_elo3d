@@ -88,7 +88,7 @@ const routes = {
   "/dashboard-parceiro": {
     page: "pages/dashboard-parceiro.html",
     title: "Dashboard - Elo3D Hub",
-    style: "style/dashboard-parceiro.css?v=4",
+    style: "style/dashboard-parceiro.css?v=6",
     background: "#F4F0E5",
   },
   "/perfil": {
@@ -460,6 +460,7 @@ window.initDashboardParceiro = async function () {
       row.setAttribute("status", status.className);
       row.setAttribute("status-label", status.label);
       row.setAttribute("due-date", formatDashboardDate(project.date_end));
+      row.setAttribute("hide-detail", "");
       projectList.append(row);
     });
   }

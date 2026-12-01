@@ -6,7 +6,7 @@ import {
   atualizarStatusProjeto,
   baixarArquivo,
   atualizarImpressora,
-} from "./projetos.js?v=6";
+} from "./projetos.js?v=7";
 
 const statusLabels = {
   waiting_for_partner: "Aguardando parceiro",
@@ -239,7 +239,10 @@ async function initProjectsPage() {
       const arquivosEl = document.getElementById("project-modal-files");
       if (arquivosEl) {
         arquivosEl.replaceChildren();
-        const arquivos = detalhes.files || [];
+        const projetoDaLista = projetos.find(
+          (projeto) => String(projeto.id) === String(rowId),
+        );
+        const arquivos = projetoDaLista?.files || [];
 
         if (!arquivos.length) {
           const vazio = document.createElement("p");

@@ -191,10 +191,6 @@ const gerarUrlsDownload = async (arquivos) => {
 };
 
 const baixarArquivo = async (arquivo) => {
-  if (arquivo.download_url) {
-    window.location.href = arquivo.download_url;
-    return;
-  }
   if (!arquivo.object_key) {
     throw new Error("Arquivo sem object_key; não é possível gerar o download.");
   }

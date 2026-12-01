@@ -646,10 +646,9 @@ window.initProjetosAACD = async function () {
     descricao.addEventListener("input", atualizarContadorDescricao);
 
     arquivoInput.addEventListener("change", () => {
-        const arquivo = arquivoInput.files[0];
-
+        const arquivos = Array.from(arquivoInput.files);
         document.getElementById("nome-arquivo").textContent =
-            arquivo ? arquivo.name : "";
+            arquivos.map(arquivo => arquivo.name).join(", ");
     });
 
     // O mesmo content_type precisa ir na geração da URL e no PUT (ele fica assinado na URL).
@@ -657,7 +656,8 @@ window.initProjetosAACD = async function () {
 
     // POST /projects/upload/generate_upload_url, depois PUT em cada URL assinada.
     async function enviarArquivos(nomeProjeto, arquivos) {
-        const resposta = await window.apiFetch(`${API()}/projects/storage/upload`, {            method: "POST",
+        const resposta = await window.apiFetch(`${API()}/projects/storage/upload`, {
+            method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 project_name: nomeProjeto,
@@ -704,14 +704,16 @@ window.initProjetosAACD = async function () {
 
         const dados = new FormData(form);
         const titulo = String(dados.get("nome")).trim();
-        const arquivo = arquivoInput.files[0] || null;
+        const arquivosSelecionados = Array.from(arquivoInput.files);
 
         const textoOriginal = botaoAdicionar.textContent;
         botaoAdicionar.disabled = true;
         botaoAdicionar.textContent = "Enviando...";
 
         try {
-            const files = arquivo ? await enviarArquivos(titulo, [arquivo]) : [];
+            const files = arquivosSelecionados.length
+                ? await enviarArquivos(titulo, arquivosSelecionados)
+                : [];
 
             // POST /projects/create (caminho ainda não confirmado no Swagger)
             const resposta = await window.apiFetch(`${API()}/projects/create`, {
@@ -753,6 +755,7 @@ window.initProjetosAACD = async function () {
             renderizarProjetos();
             fecharModal();
             form.reset();
+            document.getElementById("nome-arquivo").textContent = "";
             atualizarContadorDescricao();
             window.showToast("Projeto adicionado com sucesso.");
         } catch (erro) {

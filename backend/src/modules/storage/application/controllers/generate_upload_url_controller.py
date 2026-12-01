@@ -1,4 +1,6 @@
 
+from uuid import uuid7
+
 from src.modules.storage.application.usecases.generate_upload_url_usecase import (
     UploadUrlUsecase,
 )
@@ -22,6 +24,6 @@ class UploadUrlController:
 
         project_name = "_".join(request.project_name.lower().split())
         return self.usecase(
-            path=project_name,
+            path=f'/{project_name}_{uuid7()}',
             files=request.files
         )

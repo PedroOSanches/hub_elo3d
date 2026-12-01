@@ -76,7 +76,7 @@ const routes = {
   "/projetos-disponiveis": {
     page: "pages/ProjetosDisponiveis.html",
     title: "Projetos Disponíveis - Elo3D",
-    style: "style/ProjetosDisponiveis.css?v=1",
+    style: "style/ProjetosDisponiveis.css?v=2",
     background: "#F6F0E4",
   },
   "/dashboard-aacd": {

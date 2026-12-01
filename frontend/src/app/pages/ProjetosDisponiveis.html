@@ -46,20 +46,11 @@
                     <fieldset class="grupo">
                         <legend>Tipo de dispositivo</legend>
                         <div class="grupo_opcoes">
-                            <label class="check"><input type="checkbox"> <span>Órtese</span></label>
-                            <label class="check"><input type="checkbox"> <span>Prótese</span></label>
-                            <label class="check"><input type="checkbox"> <span>Adaptação</span></label>
-                            <label class="check"><input type="checkbox"> <span>Acessório</span></label>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="grupo">
-                        <legend>Tecnologia de impressão</legend>
-                        <div class="grupo_opcoes">
-                            <label class="check"><input type="checkbox"> <span>FDM</span></label>
-                            <label class="check"><input type="checkbox"> <span>DLP</span></label>
-                            <label class="check"><input type="checkbox"> <span>SLA</span></label>
-                            <label class="check"><input type="checkbox"> <span>Outro</span></label>
+                            <label class="check"><input type="checkbox" name="tipo-dispositivo" value="orthosis"> <span>Órtese</span></label>
+                            <label class="check"><input type="checkbox" name="tipo-dispositivo" value="prosthesis"> <span>Prótese</span></label>
+                            <label class="check"><input type="checkbox" name="tipo-dispositivo" value="adapter"> <span>Adaptação</span></label>
+                            <label class="check"><input type="checkbox" name="tipo-dispositivo" value="accessory"> <span>Acessório</span></label>
+                            <label class="check"><input type="checkbox" name="tipo-dispositivo" value="other"> <span>Outro</span></label>
                         </div>
                     </fieldset>
 
@@ -67,20 +58,15 @@
                         <label for="material">Material</label>
                         <select id="material">
                             <option value="">Selecione um material</option>
-                            <option>PLA</option>
-                            <option>PETG</option>
-                            <option>ABS</option>
-                            <option>TPU</option>
-                            <option>Resina</option>
                         </select>
                     </div>
 
                     <fieldset class="grupo">
                         <legend>Urgência</legend>
                         <div class="grupo_opcoes grupo_opcoes--linha">
-                            <label class="check"><input type="checkbox"> <span>Baixa</span></label>
-                            <label class="check"><input type="checkbox"> <span>Média</span></label>
-                            <label class="check"><input type="checkbox"> <span>Alta</span></label>
+                            <label class="check"><input type="checkbox" name="urgencia" value="low"> <span>Baixa</span></label>
+                            <label class="check"><input type="checkbox" name="urgencia" value="medium"> <span>Média</span></label>
+                            <label class="check"><input type="checkbox" name="urgencia" value="high"> <span>Alta</span></label>
                         </div>
                     </fieldset>
     

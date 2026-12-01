@@ -2,7 +2,19 @@ import {
   carregarProjetosDisponiveis,
   aceitarProjeto,
   carregarImpressoras,
-} from './projetos.js?v=3';async function initProjetosDisponiveis() {
+  carregarFilamentos,
+  baixarArquivo,
+} from './projetos.js?v=3';
+
+const TIPOS_DISPOSITIVO = Object.freeze({
+  orthosis: "Órtese",
+  prosthesis: "Prótese",
+  adapter: "Adaptação",
+  accessory: "Acessório",
+  other: "Outro",
+});
+
+async function initProjetosDisponiveis() {
   const app = document.getElementById("app");
 
   document.getElementById("filtros-projetos-disponiveis-style")?.remove();
@@ -38,8 +50,7 @@ import {
     processo: document.getElementById("modal-processo"),
     tipo: document.getElementById("modal-tipo"),
     equipamento: document.getElementById("modal-equipamento"),
-    arquivoNome: document.getElementById("modal-arquivo-nome"),
-    arquivoLink: document.getElementById("modal-arquivo"),
+    arquivosLista: document.getElementById("modal-arquivos-lista"),
   };
 
   const tbody = app.querySelector(".lista_tabela tbody");
@@ -51,6 +62,27 @@ import {
 
   if (!tbody || !painel || !busca || !materialSelect || !aplicar || !limpar)
     return;
+
+  try {
+    const filamentos = await carregarFilamentos();
+    if (!Array.isArray(filamentos)) {
+      throw new Error("A API retornou uma lista de materiais inválida.");
+    }
+
+    materialSelect.replaceChildren(new Option("Selecione um material", ""));
+    filamentos.forEach((filamento) => {
+      materialSelect.add(new Option(filamento.tipo, filamento.tipo));
+    });
+
+    if (filamentos.length === 0) {
+      materialSelect.replaceChildren(new Option("Nenhum material cadastrado", ""));
+    }
+  } catch (error) {
+    console.error("Erro ao carregar materiais para o filtro:", error);
+    materialSelect.replaceChildren(
+      new Option("Não foi possível carregar os materiais", ""),
+    );
+  }
 
   let projetos = [];
   try {
@@ -99,14 +131,10 @@ import {
       const prazoFormatado = projeto.date_end
         ? new Date(projeto.date_end).toLocaleDateString("pt-BR")
         : "-";
-      const tipo = projeto.category || "Órtese";
+      const categoria = projeto.category || "";
+      const tipo = TIPOS_DISPOSITIVO[categoria] || categoria || "Órtese";
       const processo = projeto.technical_info || "FDM";
       const equipamento = "Prusa i3 MK3S+ (FDM, 250x210x10mm)";
-
-      const arquivoObj =
-        projeto.files && projeto.files[0] ? projeto.files[0] : null;
-      const arquivoNome = arquivoObj ? arquivoObj.title : "arquivo.stl";
-      const arquivoUrl = arquivoObj ? arquivoObj.object_key : "#";
 
       tr.innerHTML = `
                 <td>${titulo}</td>
@@ -119,12 +147,12 @@ import {
                         data-titulo="${titulo}"
                         data-prazo="${prazoFormatado}"
                         data-material="${filamento}"
+                        data-urgencia="${projeto.urgency || ""}"
+                        data-categoria="${categoria}"
                         data-processo="${processo}"
                         data-tipo="${tipo}"
                         data-id="${projeto.id}"
-                        data-equipamento="${equipamento}"
-                        data-arquivo="${arquivoNome}"
-                        data-arquivo-url="${arquivoUrl}">
+                        data-equipamento="${equipamento}">
                         <svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true">
                             <polyline points="2,2 10,10 2,18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
@@ -151,11 +179,57 @@ import {
         campos.processo.textContent = d.processo;
         campos.tipo.textContent = d.tipo;
         campos.equipamento.textContent = d.equipamento;
-        campos.arquivoNome.textContent = d.arquivo;
-        campos.arquivoLink.href = d.arquivoUrl || "#";
         projetoAtual = { id: d.id };
+        const projeto = projetos.find((item) => String(item.id) === d.id);
+        const arquivos = Array.isArray(projeto?.files) ? projeto.files : [];
 
         modal.showModal();
+        campos.arquivosLista.replaceChildren();
+
+        if (arquivos.length === 0) {
+          campos.arquivosLista.textContent = "Nenhum arquivo anexado.";
+          return;
+        }
+
+        arquivos.forEach((arquivo, index) => {
+          const botaoDownload = document.createElement("button");
+          botaoDownload.type = "button";
+          botaoDownload.className = "modal_download";
+          botaoDownload.setAttribute(
+            "aria-label",
+            `Baixar ${arquivo.title || `arquivo ${index + 1}`}`,
+          );
+
+          const informacoes = document.createElement("span");
+          informacoes.className = "modal_download-infos";
+
+          const nome = document.createElement("strong");
+          nome.textContent = arquivo.title || `Arquivo ${index + 1}`;
+
+          const descricao = document.createElement("small");
+          descricao.textContent = "Arquivo para produção";
+
+          informacoes.append(nome, descricao);
+          botaoDownload.appendChild(informacoes);
+          botaoDownload.addEventListener("click", async () => {
+            botaoDownload.disabled = true;
+            try {
+              await baixarArquivo(arquivo);
+            } catch (error) {
+              console.error("Erro ao baixar arquivo do projeto:", error);
+              window.showToast(
+                window.getToastErrorMessage(
+                  error,
+                  "Não foi possível baixar o arquivo.",
+                ),
+                "error",
+              );
+            } finally {
+              botaoDownload.disabled = false;
+            }
+          });
+          campos.arquivosLista.appendChild(botaoDownload);
+        });
       };
     });
   };
@@ -235,6 +309,12 @@ import {
   const filtrar = () => {
     const texto = normalizar(busca.value);
     const materialSelecionado = normalizar(materialSelect.value);
+    const tiposSelecionados = Array.from(
+      painel.querySelectorAll('input[name="tipo-dispositivo"]:checked'),
+    ).map((checkbox) => normalizar(checkbox.value));
+    const urgenciasSelecionadas = Array.from(
+      painel.querySelectorAll('input[name="urgencia"]:checked'),
+    ).map((checkbox) => normalizar(checkbox.value));
 
     const linhas = [...tbody.querySelectorAll("tr")];
 
@@ -253,8 +333,15 @@ import {
       const matchTexto = !texto || pesquisa.includes(texto);
       const matchMaterial =
         !materialSelecionado || filamentoTexto.includes(materialSelecionado);
+      const matchUrgencia =
+        urgenciasSelecionadas.length === 0 ||
+        urgenciasSelecionadas.includes(normalizar(d.urgencia));
+      const matchTipo =
+        tiposSelecionados.length === 0 ||
+        tiposSelecionados.includes(normalizar(d.categoria));
 
-      linha.style.display = matchTexto && matchMaterial ? "" : "none";
+      linha.style.display =
+        matchTexto && matchMaterial && matchUrgencia && matchTipo ? "" : "none";
     });
   };
 
@@ -270,6 +357,16 @@ import {
   limpar.addEventListener("click", () => {
     busca.value = "";
     materialSelect.value = "";
+    painel
+      .querySelectorAll('input[name="urgencia"]')
+      .forEach((checkbox) => {
+        checkbox.checked = false;
+      });
+    painel
+      .querySelectorAll('input[name="tipo-dispositivo"]')
+      .forEach((checkbox) => {
+        checkbox.checked = false;
+      });
     renderTabela(projetos);
   });
 }

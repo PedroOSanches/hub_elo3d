@@ -1,7 +1,10 @@
-from typing import Any
 
-from src.modules.storage.application.usecases.generate_download_url_usecase import DownloadUsecase
-from src.modules.storage.application.web.schemas.download_response_schema import DownloadResponseSchema
+from src.modules.storage.application.usecases.generate_download_url_usecase import (
+    DownloadUsecase,
+)
+from src.modules.storage.application.web.schemas.download_response_schema import (
+    DownloadResponseSchema,
+)
 
 
 class DownloadController:

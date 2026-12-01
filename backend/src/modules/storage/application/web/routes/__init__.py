@@ -4,7 +4,7 @@ from src.modules.storage.application.web.routes.generate_upload_url_route import
     generate_upload_route,
 )
 from src.modules.storage.application.web.routes.generete_download_url_router import (
-    download_route
+    download_route,
 )
 
 storage_router = APIRouter()

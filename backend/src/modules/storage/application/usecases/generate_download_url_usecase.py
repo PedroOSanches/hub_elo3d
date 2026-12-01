@@ -1,6 +1,8 @@
 from typing import Any
 
-from src.modules.storage.domain.gateways.gateway_storage_interface import IGatewayStorage
+from src.modules.storage.domain.gateways.gateway_storage_interface import (
+    IGatewayStorage,
+)
 
 
 class DownloadUsecase:

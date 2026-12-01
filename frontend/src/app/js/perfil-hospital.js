@@ -19,6 +19,15 @@ async function initPerfilHospital() {
   }
 
   const user = await userResponse.json();
+  const securityUserName = $('#security-user-name');
+  const securityUserEmail = $('#security-user-email');
+  if (securityUserName) {
+    securityUserName.textContent = user.name || user.email || '—';
+  }
+  if (securityUserEmail) {
+    securityUserEmail.textContent = user.email || '—';
+  }
+
   const address = user.address || {};
   const formInfo = $('#form-info');
   if (formInfo) {
@@ -38,33 +47,7 @@ async function initPerfilHospital() {
     $('#card-gerenciamento-membros')?.remove();
   }
 
-  const modalResponse = await fetch('pages/components/senha-modal.html');
-  if (!modalResponse.ok) {
-    throw new Error('Não foi possível carregar o modal de senha.');
-  }
-
-  document.getElementById('app').insertAdjacentHTML(
-    'beforeend',
-    await modalResponse.text()
-  );
-
-  if (!document.getElementById('senha-modal-style')) {
-    const modalStyle = document.createElement('link');
-    modalStyle.id = 'senha-modal-style';
-    modalStyle.rel = 'stylesheet';
-    modalStyle.href = 'style/components/senha-modal.css';
-    document.head.appendChild(modalStyle);
-  }
-
-  /* ---------- Toast ---------- */
-  const toast = $('#toast');
-  let toastTimer;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => (toast.hidden = true), 3000);
-  }
+  await window.initPasswordModal(sessionUser.user_id);
 
   const institutionId =
     user.institution_id || (user.role === 'hospital' ? user.user_id : null);
@@ -98,13 +81,16 @@ async function initPerfilHospital() {
   }
 
   function renderMembros() {
-    const ul = $('#members'); 
+    const ul = $('#members');
+    const count = $('#count-membros');
+    if (!ul || !count) return;
+
     if (!members.length) {
       const li = document.createElement('li');
       li.className = 'member';
       li.textContent = 'Nenhum membro cadastrado.';
       ul.replaceChildren(li);
-      $('#count-membros').textContent = '0';
+      count.textContent = '0';
       return;
     }
     ul.replaceChildren(
@@ -123,7 +109,7 @@ async function initPerfilHospital() {
         return li;
       })
     );
-    $('#count-membros').textContent = members.length;
+    count.textContent = members.length;
   }
   renderMembros();
 
@@ -171,43 +157,9 @@ async function initPerfilHospital() {
     const nome = $('#f-nome').value;
     $('#inst-nome').textContent = nome;
     setEdicao(false);
-    showToast('Informações atualizadas.');
+    window.showToast('Informações atualizadas.');
   });
 
-  /* ---------- Alterar senha ---------- */
-  const dlg = $('#dlg-senha');
-  const formSenha = $('#form-senha');
-  const erro = $('#senha-erro');
-
-  $('#btn-senha').addEventListener('click', () => {
-    formSenha.reset();
-    erro.hidden = true;
-    dlg.showModal();
-  });
-  $('#senha-cancelar').addEventListener('click', () => dlg.close());
-
-  formSenha.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const atual = $('#s-atual').value;
-    const nova = $('#s-nova').value;
-    const conf = $('#s-conf').value;
-
-    let msg = '';
-    if (!atual) msg = 'Informe a senha atual.';
-    else if (nova.length < 8) msg = 'A nova senha deve ter pelo menos 8 caracteres.';
-    else if (nova === atual) msg = 'A nova senha deve ser diferente da atual.';
-    else if (nova !== conf) msg = 'A confirmação não confere com a nova senha.';
-
-    if (msg) {
-      erro.textContent = msg;
-      erro.hidden = false;
-      return;
-    }
-
-    // TODO: enviar para a API (POST /conta/senha)
-    dlg.close();
-    showToast('Senha alterada com sucesso.');
-  });
 }
 
 window.initPerfilHospital = initPerfilHospital;

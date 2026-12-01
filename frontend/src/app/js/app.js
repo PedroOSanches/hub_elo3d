@@ -2,6 +2,24 @@ const app = document.getElementById("app");
 const ROUTER_API_BASE_URL = window.ENV.API_BASE_URL;
 let refreshPromise = null;
 let sessionRedirectInProgress = false;
+let routeLoadingCount = 0;
+
+function beginRouteLoading() {
+  routeLoadingCount += 1;
+  const loader = document.getElementById("route-loading");
+  if (!loader) return;
+  loader.hidden = false;
+  loader.setAttribute("aria-busy", "true");
+}
+
+function endRouteLoading() {
+  routeLoadingCount = Math.max(0, routeLoadingCount - 1);
+  if (routeLoadingCount > 0) return;
+  const loader = document.getElementById("route-loading");
+  if (!loader) return;
+  loader.hidden = true;
+  loader.setAttribute("aria-busy", "false");
+}
 
 const routes = {
   "/": {
@@ -58,7 +76,7 @@ const routes = {
   "/projetos-disponiveis": {
     page: "pages/ProjetosDisponiveis.html",
     title: "Projetos Disponíveis - Elo3D",
-    style: "style/ProjetosDisponiveis.css",
+    style: "style/ProjetosDisponiveis.css?v=1",
     background: "#F6F0E4",
   },
   "/dashboard-aacd": {
@@ -253,6 +271,7 @@ async function apiFetch(url, options = {}) {
   const { retryOnUnauthorized = true, ...requestOptions } = options;
   const response = await fetch(url, {
     ...requestOptions,
+    cache: requestOptions.cache ?? "no-store",
     credentials: "include",
   });
 
@@ -460,6 +479,15 @@ window.initDashboardParceiro = async function () {
 };
 
 async function renderRoute() {
+  beginRouteLoading();
+  try {
+    await renderRouteContent();
+  } finally {
+    endRouteLoading();
+  }
+}
+
+async function renderRouteContent() {
   const currentRoute = getCurrentRoute();
 
   if (protectedRoutes.has(currentRoute) && !(await ensureAuthenticated())) {
@@ -499,7 +527,7 @@ async function renderRoute() {
     }
 
     if (route.page === "pages/perfil-hospital.html") {
-      window.initPerfilHospital?.();
+      await window.initPerfilHospital?.();
     }
 
     if (route.page === "pages/gerenciamento.html") {
@@ -537,7 +565,7 @@ async function renderRoute() {
     }
 
     if (route.page === "pages/projetos-aacd.html") {
-      window.initProjetosAACD?.();
+      await window.initProjetosAACD?.();
     }
 
     if (route.page === "pages/rede-aacd.html") {
@@ -581,6 +609,7 @@ document.addEventListener("click", async (event) => {
 });
 
 async function logout() {
+  let logoutSucceeded = false;
   try {
     const response = await fetch(`${ROUTER_API_BASE_URL}/auth/logout`, {
       method: "POST",
@@ -590,11 +619,19 @@ async function logout() {
     if (!response.ok) {
       throw new Error("A API não conseguiu encerrar a sessão.");
     }
+    logoutSucceeded = true;
   } catch (error) {
     console.error("Não foi possível fazer logout:", error);
+    window.showToast(
+      error instanceof Error ? error.message : "Não foi possível encerrar a sessão.",
+      "error",
+    );
   } finally {
     localStorage.removeItem("elo3d-user");
     localStorage.removeItem("elo3d-role");
+    if (logoutSucceeded) {
+      window.showToast("Você saiu da sua conta.");
+    }
     window.history.pushState({}, "", "/");
     await renderRoute();
   }

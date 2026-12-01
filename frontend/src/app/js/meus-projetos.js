@@ -4,7 +4,9 @@ import {
   resgatarImpressora,
   carregarImpressoras,
   atualizarStatusProjeto,
-} from "./projetos.js?v=4";
+  baixarArquivo,
+  atualizarImpressora,
+} from "./projetos.js?v=6";
 
 const statusLabels = {
   waiting_for_partner: "Aguardando parceiro",
@@ -22,7 +24,35 @@ const etapaLabels = {
   delivered: "Entregue",
 };
 const formatarDia = (iso) =>
-  new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  new Date(iso).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+  });
+
+const formatarTamanho = (bytes) => {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
+};
+
+const tiposPorContentType = {
+  "model/stl": "STL",
+  "application/pdf": "PDF",
+  "text/plain": "TXT",
+  "image/png": "PNG",
+  "image/jpeg": "JPG",
+};
+
+const tipoDoArquivo = (arquivo) => {
+  const ext = (arquivo.title || "").split(".").slice(1).pop();
+  return (ext || tiposPorContentType[arquivo.content_type] || "").toUpperCase();
+};
+
+const iconeDoArquivo = (tipo) => {
+  if (["STL", "3MF", "OBJ"].includes(tipo)) return "file-box";
+  if (["PNG", "JPG", "JPEG"].includes(tipo)) return "file-image";
+  return "file-text";
+};
 
 const statusAtual = (projeto) => {
   const entradas = Object.entries(projeto.order_status || {});
@@ -126,34 +156,56 @@ async function initProjectsPage() {
       (a, b) => Date.parse(a[1]) - Date.parse(b[1]),
     );
     const atual = statusAtual(projeto);
+    const entregue = atual === "delivered";
     if (badge) badge.textContent = etapaLabels[atual] || atual;
 
     const partes = etapas.map(([status, data], i) => {
-      const ehAtual = i === etapas.length - 1;
+      const ehUltima = i === etapas.length - 1;
+      const ehAtual = ehUltima && !entregue;
+      const conector =
+        ehUltima && entregue
+          ? ""
+          : `<div class="project-modal__connector ${ehAtual ? "" : "is-complete"}"></div>`;
       return `
         <div class="project-modal__step ${ehAtual ? "is-current" : "is-complete"}" ${ehAtual ? 'aria-current="step"' : ""}>
           <span><i data-lucide="${ehAtual ? "settings-2" : "check"}"></i></span>
           <small>${etapaLabels[status] || status} <em>${formatarDia(data)}</em></small>
         </div>
-        <div class="project-modal__connector ${ehAtual ? "" : "is-complete"}"></div>`;
+        ${conector}`;
     });
 
-    timeline.innerHTML = `
-      ${partes.join("")}
-      <div class="project-modal__step project-modal__step--action">
-        <button class="project-modal__timeline-add" type="button" data-open-status aria-label="Adicionar status">
-          <i data-lucide="plus"></i>
-        </button>
-        <small>Adicionar status</small>
-      </div>`;
+    const botaoAdicionar = entregue
+      ? ""
+      : `
+        <div class="project-modal__step project-modal__step--action">
+          <button class="project-modal__timeline-add" type="button" data-open-status aria-label="Adicionar status">
+            <i data-lucide="plus"></i>
+          </button>
+          <small>Adicionar status</small>
+        </div>`;
+
+    timeline.innerHTML = `${partes.join("")}${botaoAdicionar}`;
+
+    modal
+      .querySelectorAll("[data-open-status]")
+      .forEach((b) => (b.hidden = entregue));
 
     window.lucide?.createIcons();
     timeline
       .querySelector("[data-open-status]")
-      .addEventListener("click", () => (statusModal.hidden = false));
+      ?.addEventListener("click", () => (statusModal.hidden = false));
   };
 
-  const abrirDetalhes = async (rowId) => {
+  const abrirDetalhes = async (rowId, row) => {
+    const detailButton = row.shadowRoot?.querySelector(".project-detail-link");
+    if (!detailButton || detailButton.disabled) return;
+
+    const originalAriaLabel = detailButton.getAttribute("aria-label");
+    detailButton.disabled = true;
+    detailButton.classList.add("is-loading");
+    detailButton.setAttribute("aria-busy", "true");
+    detailButton.setAttribute("aria-label", "Carregando detalhes do projeto");
+
     try {
       const detalhes = await resgatarProjeto(rowId);
       projetoAtualId = rowId;
@@ -172,7 +224,8 @@ async function initProjectsPage() {
             printer.textContent = `Equipamento: ${impressora.apelido || "Impressora"} (${impressora.modelo || "FDM"})`;
         } catch (e) {
           if (printer)
-            printer.textContent = "Equipamento vinculado (detalhes indisponíveis)";
+            printer.textContent =
+              "Equipamento vinculado (detalhes indisponíveis)";
         }
       } else if (printer) {
         printer.textContent = "Nenhuma impressora atribuída";
@@ -183,10 +236,72 @@ async function initProjectsPage() {
       if (categoryEl) categoryEl.textContent = detalhes.category || "-";
       if (urgencyEl) urgencyEl.textContent = detalhes.urgency || "-";
 
+      const arquivosEl = document.getElementById("project-modal-files");
+      if (arquivosEl) {
+        arquivosEl.replaceChildren();
+        const arquivos = detalhes.files || [];
+
+        if (!arquivos.length) {
+          const vazio = document.createElement("p");
+          vazio.className = "project-modal__files-empty";
+          vazio.textContent = "Nenhum arquivo anexado.";
+          arquivosEl.append(vazio);
+        }
+
+        arquivos.forEach((arquivo) => {
+          const tipo = tipoDoArquivo(arquivo);
+          const descricao = [
+            tipo ? `Arquivo ${tipo}` : "Arquivo",
+            formatarTamanho(arquivo.size),
+          ]
+            .filter(Boolean)
+            .join(" · ");
+
+          const botao = document.createElement("button");
+          botao.type = "button";
+          botao.className = "project-modal__file-link";
+          botao.setAttribute("aria-label", `Baixar ${arquivo.title}`);
+          botao.innerHTML = `
+            <span class="project-modal__file-icon" aria-hidden="true"><i data-lucide="${iconeDoArquivo(tipo)}"></i></span>
+            <span class="project-modal__file-details"><strong></strong><small></small></span>
+            <i data-lucide="download" aria-hidden="true"></i>`;
+          botao.querySelector("strong").textContent = arquivo.title || "Arquivo";
+          botao.querySelector("small").textContent = descricao;
+
+          botao.addEventListener("click", async () => {
+            botao.disabled = true;
+            try {
+              await baixarArquivo(arquivo);
+            } catch (e) {
+              console.error("Erro ao baixar arquivo:", e);
+              window.showToast(
+                window.getToastErrorMessage(e, "Não foi possível baixar o arquivo."),
+                "error",
+              );
+            } finally {
+              botao.disabled = false;
+            }
+          });
+
+          arquivosEl.append(botao);
+        });
+
+        window.lucide?.createIcons();
+      }
+
       modal.hidden = false;
       document.body.classList.add("modal-open");
     } catch (err) {
       console.error("Erro ao resgatar detalhes do projeto:", err);
+      window.showToast(
+        window.getToastErrorMessage(err, "Não foi possível carregar os detalhes do projeto."),
+        "error",
+      );
+    } finally {
+      detailButton.disabled = false;
+      detailButton.classList.remove("is-loading");
+      detailButton.setAttribute("aria-busy", "false");
+      detailButton.setAttribute("aria-label", originalAriaLabel || "Ver projeto");
     }
   };
 
@@ -227,10 +342,9 @@ async function initProjectsPage() {
     });
   };
 
-  // um único listener para todas as linhas
-  container?.addEventListener("click", (event) => {
+  container?.addEventListener("project-detail-request", (event) => {
     const row = event.target.closest("project-row");
-    if (row?.dataset.id) abrirDetalhes(row.dataset.id);
+    if (row?.dataset.id) abrirDetalhes(row.dataset.id, row);
   });
 
   renderProjects(projetos);
@@ -300,7 +414,7 @@ async function initProjectsPage() {
   botaoSalvar?.addEventListener("click", async () => {
     const novoStatus = lerStatusSelecionado();
     if (!novoStatus || !projetoAtualId) {
-      alert("Selecione um status.");
+      window.showToast("Selecione um status.", "error");
       return;
     }
 
@@ -309,18 +423,60 @@ async function initProjectsPage() {
     timeline.classList.add("is-loading");
 
     try {
-      const atualizado = await atualizarStatusProjeto(projetoAtualId, novoStatus);
+      const atualizado = await atualizarStatusProjeto(
+        projetoAtualId,
+        novoStatus,
+      );
 
-      const i = projetos.findIndex((p) => String(p.id) === String(projetoAtualId));
+      const i = projetos.findIndex(
+        (p) => String(p.id) === String(projetoAtualId),
+      );
       if (i >= 0) projetos[i] = { ...projetos[i], ...atualizado };
 
-      renderTimeline(projetos[i] ?? atualizado);
+      const projeto = projetos[i] ?? atualizado;
+
+      if (
+        ["finalized", "delivered"].includes(novoStatus) &&
+        projeto.printer_id
+      ) {
+        const aindaEmUso = projetos.some(
+          (p) =>
+            String(p.id) !== String(projetoAtualId) &&
+            String(p.printer_id) === String(projeto.printer_id) &&
+            ["received", "in_progress"].includes(statusAtual(p)),
+        );
+
+        if (!aindaEmUso) {
+          try {
+            await atualizarImpressora(projeto.printer_id, {
+              status: "disponivel",
+            });
+            const imp = impressorasPorId.get(String(projeto.printer_id));
+            if (imp) imp.status = "disponivel";
+          } catch (e) {
+            console.error(
+              "Status salvo, mas não foi possível liberar a impressora:",
+              e,
+            );
+            window.showToast(
+              "Status salvo, mas não foi possível liberar a impressora.",
+              "error",
+            );
+          }
+        }
+      }
+
+      renderTimeline(projeto);
       renderProjects(projetos);
       atualizarResumo();
       closeStatusModal();
+      window.showToast("Status do projeto atualizado.");
     } catch (err) {
       console.error("Erro ao atualizar status:", err);
-      alert("Não foi possível atualizar o status.");
+      window.showToast(
+        window.getToastErrorMessage(err, "Não foi possível atualizar o status."),
+        "error",
+      );
     } finally {
       botaoSalvar.disabled = false;
       botaoSalvar.classList.remove("is-loading");

@@ -26,7 +26,7 @@ class ProjectRow extends HTMLElement {
 
     this.dataset.project = `${name} ${printer}`.toLowerCase();
     this.shadowRoot.innerHTML = `
-      <link rel="stylesheet" href="style/components/project_row.css?v=2">
+      <link rel="stylesheet" href="style/components/project_row.css?v=3">
       <div class="row${compact ? ' row--compact' : ''}" role="row">
         <div role="cell">${safeName}</div>
         <div role="cell">${safePrinter}</div>

@@ -180,19 +180,41 @@ import {
     botaoAceitar.onclick = async () => {
       if (!projetoAtual?.id) return;
       if (!selectImpressora.value) {
-        alert("Selecione a impressora que vai produzir o projeto.");
+        window.showToast("Selecione a impressora que vai produzir o projeto.", "error");
         return;
       }
+
+      const textoOriginal = botaoAceitar.textContent;
       botaoAceitar.disabled = true;
+      botaoAceitar.classList.add("is-loading");
+      botaoAceitar.setAttribute("aria-busy", "true");
+      botaoAceitar.textContent = "Aceitando...";
       try {
         await aceitarProjeto(projetoAtual.id, selectImpressora.value);
-        modal.close();
-        await initProjetosDisponiveis(); // recarrega a lista
       } catch (e) {
         console.error(e);
-        alert("Não foi possível aceitar o projeto.");
+        window.showToast(
+          window.getToastErrorMessage(e, "Não foi possível aceitar o projeto."),
+          "error",
+        );
+        return;
       } finally {
         botaoAceitar.disabled = false;
+        botaoAceitar.classList.remove("is-loading");
+        botaoAceitar.setAttribute("aria-busy", "false");
+        botaoAceitar.textContent = textoOriginal;
+      }
+
+      modal.close();
+      window.showToast("Projeto aceito com sucesso.");
+      try {
+        await initProjetosDisponiveis();
+      } catch (e) {
+        console.error("Projeto aceito, mas não foi possível atualizar a lista:", e);
+        window.showToast(
+          "Projeto aceito, mas não foi possível atualizar a lista.",
+          "error",
+        );
       }
     };
 

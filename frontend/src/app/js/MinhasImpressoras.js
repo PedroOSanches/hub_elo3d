@@ -346,10 +346,14 @@ document.getElementById('btn-excluir').addEventListener('click', async () => {
 
         modalDetalhes.close()
         impressoraAtual = null
+        window.showToast('Impressora excluída com sucesso.')
         
     } catch(err){
         console.error(err)
-        alert('Não foi possivel excluir a impressora.')
+        window.showToast(
+            window.getToastErrorMessage(err, 'Não foi possível excluir a impressora.'),
+            'error'
+        )
     } finally{
         btnExcluir.disabled = false
     }    
@@ -374,8 +378,9 @@ form.addEventListener('submit', async (e) => {
         if (form.dataset.modo === 'adicionar'){
             const novaImpressora = await registrarImpressora(dados)
             impressoras.push(novaImpressora)
-            popularImpressoras(impressoras)
+            await popularImpressoras(impressoras)
             modalForm.close();
+            window.showToast('Impressora cadastrada com sucesso.')
         } else if (form.dataset.modo === 'editar'){
             const id = impressoraAtual.dataset.id;
             const camposAlterados = obterCamposAlterados(dados);
@@ -401,9 +406,14 @@ form.addEventListener('submit', async (e) => {
             
             impressoraAtual = null;
             impressoraOriginal = null;
+            window.showToast('Impressora atualizada com sucesso.')
         }
     } catch (err){
-        throw console.log(err)
+        console.error(err)
+        window.showToast(
+            window.getToastErrorMessage(err, 'Não foi possível salvar a impressora.'),
+            'error'
+        )
     } finally{
         btnEnviar.disabled = false
     }

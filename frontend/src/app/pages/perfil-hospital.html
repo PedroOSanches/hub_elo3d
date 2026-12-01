@@ -93,15 +93,15 @@
             <h2 id="t-conta">Conta e segurança</h2>
             <app-button
               class="profile-button"
-              id="btn-senha"
               type="button"
+              data-open-password
               text="Alterar senha">
             </app-button>
           </header>
 
           <dl class="list">
-            <div class="list__row"><dt>Usuário</dt><dd>equipe_aacd</dd></div>
-            <div class="list__row"><dt>E-mail de acesso</dt><dd>equipeaacd@aacd.org.br</dd></div>
+            <div class="list__row"><dt>Usuário</dt><dd id="security-user-name">—</dd></div>
+            <div class="list__row"><dt>E-mail de acesso</dt><dd id="security-user-email">—</dd></div>
             <div class="list__row"><dt>Senha</dt><dd><span class="dots" aria-label="Senha oculta">••••••••••••</span></dd></div>
           </dl>
         </section>
@@ -123,8 +123,6 @@
       </div>
     </div>
   </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 </body>
 </html>

@@ -9,7 +9,8 @@
     second-text="Meus Projetos"
     second-href="/meus-projetos"
     third-text="Projetos Disponíveis"
-    third-href="/projetos-disponiveis">
+    third-href="/projetos-disponiveis"
+  >
   </app-navbar>
 </header>
 
@@ -20,10 +21,25 @@
   </section>
 
   <section class="project-summary" aria-label="Resumo dos projetos">
-    <project-summary-card id="summary-total" variant="total" value="…" label="Total de projetos" icon="printer"></project-summary-card>
-    <project-summary-card id="summary-done" variant="done" value="…" label="Concluídos"></project-summary-card>
-    <project-summary-card id="summary-progress" variant="progress" value="…" label="Em andamento"></project-summary-card>
-    <project-summary-card id="summary-waiting" variant="waiting" value="…" label="Em espera"></project-summary-card>
+    <project-summary-card
+      id="summary-total"
+      variant="total"
+      value="…"
+      label="Total de projetos"
+      icon="printer"
+    ></project-summary-card>
+    <project-summary-card
+      id="summary-done"
+      variant="done"
+      value="…"
+      label="Concluídos"
+    ></project-summary-card>
+    <project-summary-card
+      id="summary-progress"
+      variant="progress"
+      value="…"
+      label="Em andamento"
+    ></project-summary-card>
   </section>
 
   <section class="projects-table-card" aria-label="Lista de projetos">
@@ -35,11 +51,15 @@
           <div role="columnheader">Status</div>
           <div role="columnheader">Prazo</div>
           <div role="columnheader">
-              <label class="project-search">
-                <span class="sr-only">Buscar projeto</span>
-                <span aria-hidden="true">⌕</span>
-                <input id="project-search" type="search" placeholder="Buscar projeto">
-              </label>
+            <label class="project-search">
+              <span class="sr-only">Buscar projeto</span>
+              <span aria-hidden="true">⌕</span>
+              <input
+                id="project-search"
+                type="search"
+                placeholder="Buscar projeto"
+              />
+            </label>
           </div>
         </div>
         <div id="projects-list" role="rowgroup" aria-busy="true">

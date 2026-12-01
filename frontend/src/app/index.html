@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="style/rede.css?v=4" />
     <link rel="stylesheet" href="style/QuemSomos.css" />
     <link rel="stylesheet" href="style/components/footer.css" />
+    <link rel="stylesheet" href="style/components/route-loading.css?v=1" />
+    <link rel="stylesheet" href="style/components/password-toggle.css?v=1" />
     <link rel="stylesheet" href="style/home.css" />
     <link
       rel="stylesheet"
@@ -31,20 +33,23 @@
     <script src="js/components/custom_navbar.js?v=7" defer></script>
     <script src="js/components/custom_card_rede.js?v=3" defer></script>
     <script src="js/components/custom_button.js" defer></script>
+    <script src="js/components/password-toggle.js?v=1" defer></script>
+    <script src="js/components/toast.js?v=2" defer></script>
     <script src="js/components/project_summary_card.js?v=1" defer></script>
     <script src="js/components/project_row.js?v=4" defer></script>
-    <script src="js/login.js?v=3" defer></script>
-    <script type="module" src="js/meus-projetos.js?v=4" defer></script>
-    <script type="module" src="js/ProjetosDisponiveis.js?v=4"></script>
+    <script src="js/login.js?v=4" defer></script>
+    <script src="js/components/senha-modal.js?v=3" defer></script>
+    <script type="module" src="js/meus-projetos.js?v=8" defer></script>
+    <script type="module" src="js/ProjetosDisponiveis.js?v=6"></script>
     <script type="module" src="js/home.js?v=4" defer></script>
-    <script src="js/MinhasImpressoras.js?v=1" defer></script>
-    <script src="js/app.js?v=21" defer></script>
-    <script src="js/perfil-parceiro.js?v=2" defer></script>
-    <script src="js/perfil-hospital.js?v=2" defer></script>
+    <script src="js/MinhasImpressoras.js?v=2" defer></script>
+    <script src="js/app.js?v=28" defer></script>
+    <script src="js/perfil-parceiro.js?v=4" defer></script>
+    <script src="js/perfil-hospital.js?v=7" defer></script>
     <script src="js/components/team_member.js?v=3" defer></script>
-    <script src="js/gerenciamento.js?v=6" defer></script>
+    <script src="js/gerenciamento.js?v=7" defer></script>
     <script src="js/dashboard-aacd.js?v=1" defer></script>
-    <script src="js/projetos-aacd.js" defer></script>
+    <script src="js/projetos-aacd.js?v=1" defer></script>
     <script src="js/rede-aacd.js" defer></script>
     <script src="js/components/card-dashboard.js?v=2" defer></script>
     <script src="js/impressoras-api.js"></script>
@@ -78,5 +83,18 @@
   </head>
   <body>
     <div id="app" aria-live="polite"></div>
+    <div
+      id="route-loading"
+      class="route-loading"
+      role="status"
+      aria-live="polite"
+      aria-busy="false"
+      hidden
+    >
+      <div class="route-loading__content">
+        <span class="route-loading__spinner" aria-hidden="true"></span>
+        <span>Carregando...</span>
+      </div>
+    </div>
   </body>
 </html>

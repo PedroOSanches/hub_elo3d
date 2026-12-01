@@ -124,6 +124,7 @@ async function initGerenciamento() {
   function mostrarErro(texto) {
     message.textContent = texto;
     message.hidden = false;
+    window.showToast(texto, "error");
   }
 
   function openMemberModal(member = null) {
@@ -237,6 +238,7 @@ async function initGerenciamento() {
         renderMembers(search.value);
         modal.close();
         editingMember = null;
+        window.showToast("Membro atualizado.");
         return;
       }
 
@@ -292,6 +294,7 @@ async function initGerenciamento() {
       renderMembers(search.value);
       modal.close();
       editingMember = null;
+      window.showToast("Membro adicionado.");
     } finally {
       enviando = false;
     }
@@ -312,7 +315,7 @@ async function initGerenciamento() {
   list.addEventListener("member-delete", async (event) => {
     const member = members.find((item) => item.userId === event.detail.userId);
     if (!member?.userId) {
-      window.alert("Não foi possível identificar o membro para exclusão.");
+      window.showToast("Não foi possível identificar o membro para exclusão.", "error");
       return;
     }
 
@@ -327,20 +330,21 @@ async function initGerenciamento() {
         { method: "DELETE" },
       );
     } catch {
-      window.alert("Erro de conexão. Tente novamente.");
+      window.showToast("Erro de conexão. Tente novamente.", "error");
       return;
     }
 
     if (!response.ok) {
-      // O modal está fechado aqui, então o erro vai num alert.
-      window.alert(
+      window.showToast(
         await lerErroDaApi(response, "Não foi possível excluir o membro."),
+        "error",
       );
       return;
     }
 
     members = members.filter((item) => item.userId !== member.userId);
     renderMembers(search.value);
+    window.showToast("Membro excluído.");
   });
 
   renderMembers();

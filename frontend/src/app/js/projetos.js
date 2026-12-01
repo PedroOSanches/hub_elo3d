@@ -121,10 +121,7 @@ const gerarUrlsUpload = async (nomeProjeto, arquivos) => {
     })),
   };
   try {
-    const response = await api_router.post(
-      `/projects/upload/generate_upload_url`,
-      request,
-    );
+    const response = await api_router.post(`/projects/storage/upload`, request);
     await api_router.post("/auth/refresh");
     return response.data;
   } catch (err) {
@@ -171,6 +168,41 @@ const enviarArquivosProjeto = async (nomeProjeto, arquivos) => {
     size: arquivos[i].size,
     content_type: arquivos[i].type || "model/stl",
   }));
+};
+
+// ---------- Impressora ----------
+
+const atualizarImpressora = async (id, dados) => {
+  const response = await api_router.patch(`/printer/update/${id}`, dados);
+  await api_router.post("/auth/refresh");
+  return response.data;
+};
+
+// ---------- Download de arquivos ----------
+
+const gerarUrlsDownload = async (arquivos) => {
+  const request = arquivos.map((arquivo) => ({
+    object_key: arquivo.object_key,
+    file_name: arquivo.title,
+  }));
+  const response = await api_router.post(`/projects/storage/download`, request);
+  await api_router.post("/auth/refresh");
+  return response.data;
+};
+
+const baixarArquivo = async (arquivo) => {
+  if (arquivo.download_url) {
+    window.location.href = arquivo.download_url;
+    return;
+  }
+  if (!arquivo.object_key) {
+    throw new Error("Arquivo sem object_key; não é possível gerar o download.");
+  }
+  const resposta = await gerarUrlsDownload([arquivo]);
+  const item = Array.isArray(resposta) ? resposta[0] : resposta;
+  const url = typeof item === "string" ? item : item?.download_url || item?.url;
+  if (!url) throw new Error("A API não retornou o link de download.");
+  window.location.href = url;
 };
 
 // ---------- Apoio à tela de projetos ----------
@@ -224,4 +256,7 @@ export {
   carregarFilamentos,
   resgatarImpressora,
   atualizarStatusProjeto,
+  atualizarImpressora,
+  gerarUrlsDownload,
+  baixarArquivo,
 };

@@ -493,10 +493,25 @@ window.initProjetosAACD = async function () {
                     "detalhe-tecnologia",
                     `Tecnologia: ${impressora.tecnologia_impressao || "—"}`
                 );
+
+                // ---- dados do parceiro (dono da impressora) ----
+                if (impressora.usuario_id) {
+                    preencherTexto("detalhe-parceiro", "Carregando...");
+
+                    const respParceiro = await window.apiFetch(
+                        `${API()}/user/get_user/${encodeURIComponent(impressora.usuario_id)}`
+                    );
+                    if (!respParceiro.ok) throw new Error(String(respParceiro.status));
+                    const parceiro = await respParceiro.json();
+
+                    if (detalheAtualId !== id) return;
+                    preencherTexto("detalhe-parceiro", parceiro.name || "Não informado");
+                    preencherTexto("detalhe-contato", parceiro.phone || "Contato não informado");
+                }
             } catch (erro) {
-                console.error("Falha ao carregar a impressora:", erro);
+                console.error("Falha ao carregar impressora/parceiro:", erro);
                 if (detalheAtualId === id) {
-                    preencherTexto("detalhe-impressora", "Não foi possível carregar");
+                    preencherTexto("detalhe-parceiro", "Não foi possível carregar");
                 }
             }
         }
@@ -517,17 +532,21 @@ window.initProjetosAACD = async function () {
                 { method: "DELETE" }
             );
         } catch {
-            window.alert("Erro de conexão. Tente novamente.");
+            window.showToast("Erro de conexão. Tente novamente.", "error");
             return;
         }
 
         if (!resposta.ok) {
-            window.alert(await lerErroDaApi(resposta, "Não foi possível excluir o projeto."));
+            window.showToast(
+                await lerErroDaApi(resposta, "Não foi possível excluir o projeto."),
+                "error",
+            );
             return;
         }
 
         projetos = projetos.filter(p => p.id !== id);
         renderizarProjetos();
+        window.showToast("Projeto excluído com sucesso.");
     }
 
     /* ---------- Ações dos cards ---------- */
@@ -594,6 +613,7 @@ window.initProjetosAACD = async function () {
     function mostrarErroForm(texto) {
         erroForm.textContent = texto;
         erroForm.hidden = false;
+        window.showToast(texto, "error");
     }
 
     function limparErroForm() {
@@ -637,8 +657,7 @@ window.initProjetosAACD = async function () {
 
     // POST /projects/upload/generate_upload_url, depois PUT em cada URL assinada.
     async function enviarArquivos(nomeProjeto, arquivos) {
-        const resposta = await window.apiFetch(`${API()}/projects/upload/generate_upload_url`, {
-            method: "POST",
+        const resposta = await window.apiFetch(`${API()}/projects/storage/upload`, {            method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 project_name: nomeProjeto,
@@ -735,6 +754,7 @@ window.initProjetosAACD = async function () {
             fecharModal();
             form.reset();
             atualizarContadorDescricao();
+            window.showToast("Projeto adicionado com sucesso.");
         } catch (erro) {
             console.error(erro);
             mostrarErroForm(

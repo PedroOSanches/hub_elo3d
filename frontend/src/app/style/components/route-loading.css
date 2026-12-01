@@ -1,0 +1,46 @@
+.route-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: rgba(244, 240, 229, 0.78);
+}
+
+.route-loading[hidden] {
+  display: none;
+}
+
+.route-loading__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(34, 27, 24, 0.14);
+  color: #333333;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+}
+
+.route-loading__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(161, 0, 41, 0.2);
+  border-top-color: #a10029;
+  border-radius: 50%;
+  animation: route-loading-spin 0.8s linear infinite;
+}
+
+@keyframes route-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading__spinner {
+    animation: none;
+  }
+}

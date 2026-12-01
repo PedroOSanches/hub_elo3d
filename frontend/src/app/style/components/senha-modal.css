@@ -1,67 +1,108 @@
 .password-modal {
-  position: fixed;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: min(420px, calc(100vw - 32px));
-  margin: 0;
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
   padding: 28px;
   border: 0;
-  border-radius: 7px;
-  box-shadow: 0 20px 60px rgba(40, 10, 15, .35);
+  border-radius: 12px;
+  background: #ffffff;
   color: #111111;
   font-family: "Sora", system-ui, sans-serif;
+  box-shadow: 0 20px 60px rgba(40, 10, 15, 0.35);
 }
 
 .password-modal::backdrop {
-  background: rgba(40, 10, 15, .45);
+  background: rgba(40, 10, 15, 0.5);
 }
 
 .password-modal h2 {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-size: 20px;
 }
 
 .password-modal__field {
   display: grid;
-  gap: 4px;
-  padding: 8px 0;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 
 .password-modal__field label {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .password-modal__field input {
   width: 100%;
-  box-sizing: border-box;
-  padding: 6px 8px;
-  border: 1.5px solid #ded8ce;
-  border-radius: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #bcb6ad;
+  border-radius: 7px;
   background: #ffffff;
   color: #111111;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
+}
+
+.password-modal__field input:focus-visible,
+.password-modal button:focus-visible {
+  outline: 3px solid #f2bf18;
+  outline-offset: 2px;
 }
 
 .password-modal__field small {
-  padding-left: 4px;
   color: #777274;
   font-size: 12px;
+  line-height: 1.5;
 }
 
-.password-modal__error {
-  margin: 8px 0 0;
-  color: #b3261e;
+.password-modal__feedback {
+  margin: 0 0 14px;
   font-size: 13px;
+  line-height: 1.5;
 }
 
-.password-modal__error[hidden] {
+.password-modal__feedback[hidden] {
   display: none;
+}
+
+.password-modal__feedback--error {
+  color: #b3261e;
 }
 
 .password-modal__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.password-modal__actions button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #9f002d;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-modal__cancel {
+  background: #ffffff;
+  color: #9f002d;
+}
+
+.password-modal__submit {
+  background: #9f002d;
+  color: #ffffff;
+}
+
+.password-modal__submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 480px) {
+  .password-modal {
+    padding: 24px 20px;
+  }
 }

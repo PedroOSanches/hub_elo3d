@@ -1,147 +1,137 @@
-  <header class="partner-header">
-    <app-navbar
-      logo="assets/Group 3.png"
-      logo-href="/dashboard"
-      icon="assets/icons/icon-perfil.svg"
-      css="style/components/navbar.css"
-      profile-href="/perfil-hospital"
-      first-text="Projetos"
-      first-href="/projetos-aacd"
-      second-text="Rede"
-      second-href="/rede-aacd"
-      third-text="Gerenciamento"
-      third-href="/gerenciamento">
-    </app-navbar>
-  </header>
+<header class="partner-header">
+  <app-navbar logo="assets/logo_navbar.svg" logo-href="/dashboard" icon="assets/icons/icon-perfil.svg"
+    css="style/components/navbar.css" profile-href="/perfil-hospital" first-text="Projetos" first-href="/projetos-aacd"
+    second-text="Rede" second-href="/rede-aacd" third-text="Gerenciamento" third-href="/gerenciamento">
+  </app-navbar>
+</header>
 
 <main class="aacd-dashboard">
 
-    <header class="aacd-dashboard__welcome">
-        <p>Olá,</p>
-        <h1 id="aacd-user-name">Carregando...</h1>
-    </header>
+  <header class="aacd-dashboard__welcome">
+    <p>Olá,</p>
+    <h1 id="aacd-user-name">Carregando...</h1>
+  </header>
 
-    
-    
-    <section class="aacd-dashboard__indicators" aria-label="Resumo geral">
 
-      <article class="aacd-dashboard__indicator">
-        <div class="aacd-dashboard__indicator-icon">
-            <img src="../assets/icons/icon-projetos-andamento.svg" alt="">
+
+  <section class="aacd-dashboard__indicators" aria-label="Resumo geral">
+
+    <article class="aacd-dashboard__indicator">
+      <div class="aacd-dashboard__indicator-icon">
+        <img src="../assets/icons/icon-projetos-andamento.svg" alt="">
+      </div>
+
+      <div class="aacd-dashboard__indicator-info">
+        <strong data-indicador="andamento">—</strong>
+        <span>Projetos em andamento</span>
+      </div>
+    </article>
+
+    <article class="aacd-dashboard__indicator">
+      <div class="aacd-dashboard__indicator-icon">
+        <img src="../assets/icons/icon-projetos-concluidos.svg" alt="">
+      </div>
+
+      <div class="aacd-dashboard__indicator-info">
+        <strong data-indicador="concluidos">—</strong>
+        <span>Projetos concluídos</span>
+      </div>
+    </article>
+
+    <article class="aacd-dashboard__indicator">
+      <div class="aacd-dashboard__indicator-icon">
+        <img src="../assets/icons/icon-projetos-disponiveis.svg" alt="">
+      </div>
+
+      <div class="aacd-dashboard__indicator-info">
+        <strong data-indicador="disponiveis">—</strong>
+        <span>Projetos disponíveis</span>
+      </div>
+    </article>
+
+    <article class="aacd-dashboard__indicator">
+      <div class="aacd-dashboard__indicator-icon">
+        <img src="../assets/icons/icon-parceiros.svg" alt="">
+      </div>
+
+      <div class="aacd-dashboard__indicator-info">
+        <strong data-indicador="parceiros">—</strong>
+        <span>Parceiros</span>
+      </div>
+    </article>
+
+  </section>
+
+
+
+  <section class="aacd-dashboard__overview" aria-label="Visão geral dos projetos e recursos">
+
+    <div class="aacd-dashboard__projects">
+      <div class="aacd-dashboard__section-header">
+        <h2>Projetos em andamento</h2>
+
+        <a href="/projetos-aacd?status=andamento" class="aacd-dashboard__see-all">
+          Ver todos &rarr;
+        </a>
+      </div>
+
+      <div class="aacd-dashboard__project-list" data-dashboard-projects aria-live="polite">
+        <p class="aacd-dashboard__empty">Carregando projetos...</p>
+      </div>
+
+    </div>
+
+    <div class="aacd-dashboard__sidebar">
+
+      <section class="aacd-dashboard__printers">
+
+
+        <div class="aacd-dashboard__section-header">
+          <h2>Impressoras na rede</h2>
         </div>
 
-        <div class="aacd-dashboard__indicator-info">
-            <strong data-indicador="andamento">—</strong>
-            <span>Projetos em andamento</span>
-        </div>
-      </article>
+        <div class="aacd-dashboard__printer-stats">
 
-      <article class="aacd-dashboard__indicator">
-        <div class="aacd-dashboard__indicator-icon">
-            <img src="../assets/icons/icon-projetos-concluidos.svg" alt="">
-        </div>
+          <div class="aacd-dashboard__printer-stat">
+            <strong data-impressora="disponiveis">—</strong>
+            <span class="aacd-dashboard__printer-label">
+              <span class="aacd-dashboard__status-dot available"></span>
+              Disponíveis
+            </span>
+          </div>
 
-        <div class="aacd-dashboard__indicator-info">
-            <strong data-indicador="concluidos">—</strong>
-            <span>Projetos concluídos</span>
-        </div>
-      </article>
+          <div class="aacd-dashboard__printer-stat">
+            <strong data-impressora="emUso">—</strong>
+            <span class="aacd-dashboard__printer-label">
+              <span class="aacd-dashboard__status-dot in-use"></span>
+              Em uso
+            </span>
+          </div>
 
-      <article class="aacd-dashboard__indicator">
-        <div class="aacd-dashboard__indicator-icon">
-            <img src="../assets/icons/icon-projetos-disponiveis.svg" alt="">
-        </div>
-
-        <div class="aacd-dashboard__indicator-info">
-            <strong data-indicador="disponiveis">—</strong>
-            <span>Projetos disponíveis</span>
-        </div>
-      </article>
-
-      <article class="aacd-dashboard__indicator">
-        <div class="aacd-dashboard__indicator-icon">
-            <img src="../assets/icons/icon-parceiros.svg" alt="">
-        </div>
-
-        <div class="aacd-dashboard__indicator-info">
-            <strong data-indicador="parceiros">—</strong>
-            <span>Parceiros</span>
-        </div>
-      </article>
-
-    </section>
-
-
-    
-    <section class="aacd-dashboard__overview"
-         aria-label="Visão geral dos projetos e recursos">
-
-       <div class="aacd-dashboard__projects">
-           <div class="aacd-dashboard__section-header">
-              <h2>Projetos em andamento</h2>
-
-              <a href="/projetos-aacd?status=andamento" class="aacd-dashboard__see-all">
-                Ver todos &rarr;
-              </a>
-            </div>
-
-           <div class="aacd-dashboard__project-list" data-dashboard-projects aria-live="polite">
-             <p class="aacd-dashboard__empty">Carregando projetos...</p>
-           </div>
-
-        </div>
-
-       <div class="aacd-dashboard__sidebar">
-
-         <section class="aacd-dashboard__printers">
-             
-
-           <div class="aacd-dashboard__section-header">
-              <h2>Impressoras na rede</h2>
-            </div>
-
-           <div class="aacd-dashboard__printer-stats">
-
-             <div class="aacd-dashboard__printer-stat">
-                  <strong data-impressora="disponiveis">—</strong>
-                  <span class="aacd-dashboard__printer-label">
-                     <span class="aacd-dashboard__status-dot available"></span>
-                         Disponíveis
-                     </span>
-                </div>
-
-              <div class="aacd-dashboard__printer-stat">
-                   <strong data-impressora="emUso">—</strong>
-                   <span class="aacd-dashboard__printer-label">
-                       <span class="aacd-dashboard__status-dot in-use"></span>
-                         Em uso
-                   </span>
-                </div>
-
-                <div class="aacd-dashboard__printer-stat">
-                  <strong data-impressora="indisponiveis">—</strong>
-                  <span class="aacd-dashboard__printer-label">
-                     <span class="aacd-dashboard__status-dot unavailable"></span>
-                         Indisponíveis
-                     </span>
-                </div>
-
-            </div>
-
-         </section>
-
-
-         <section class="aacd-dashboard__activity">
-             <h2>Atividade recente</h2>
-             <ul class="aacd-dashboard__activity-list" aria-live="polite">
-                 <li class="aacd-dashboard__empty">Carregando atividades...</li>
-             </ul>
-            
-         </section>
+          <div class="aacd-dashboard__printer-stat">
+            <strong data-impressora="indisponiveis">—</strong>
+            <span class="aacd-dashboard__printer-label">
+              <span class="aacd-dashboard__status-dot unavailable"></span>
+              Indisponíveis
+            </span>
+          </div>
 
         </div>
 
-</section>
+      </section>
+
+
+      <section class="aacd-dashboard__activity">
+        <h2>Atividade recente</h2>
+        <ul class="aacd-dashboard__activity-list" aria-live="polite">
+          <li class="aacd-dashboard__empty">Carregando atividades...</li>
+        </ul>
+
+      </section>
+
+    </div>
+
+  </section>
 
 
 

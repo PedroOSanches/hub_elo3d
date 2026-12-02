@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,23 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="perfil-hospital.css">
 </head>
+
 <body>
 
-    <header class="partner-header">
-        <app-navbar
-            logo="assets/Group 3.png"
-            icon="assets/icons/icon-perfil.svg"
-            logo-href="/dashboard"
-            css="style/components/navbar.css"
-            profile-href="/perfil-hospital"
-            first-text="Projetos"
-            first-href="/projetos-aacd"
-            second-text="Rede"
-            second-href="/rede-aacd"
-            third-text="Gerenciamento"
-            third-href="/gerenciamento">
-        </app-navbar>
-    </header>
+  <header class="partner-header">
+    <app-navbar logo="assets/logo_navbar.svg" icon="assets/icons/icon-perfil.svg" logo-href="/dashboard"
+      css="style/components/navbar.css" profile-href="/perfil-hospital" first-text="Projetos"
+      first-href="/projetos-aacd" second-text="Rede" second-href="/rede-aacd" third-text="Gerenciamento"
+      third-href="/gerenciamento">
+    </app-navbar>
+  </header>
 
   <main class="page">
     <div class="page__title-row">
@@ -49,7 +43,7 @@
       <section class="card" aria-labelledby="t-info">
         <header class="card__head">
           <h2 id="t-info">Informações da instituição</h2>
-          
+
         </header>
 
         <form id="form-info" class="fields" novalidate>
@@ -67,20 +61,14 @@
           </div>
           <div class="field">
             <label for="f-end">Endereço</label>
-            <textarea id="f-end" name="endereco" rows="2" readonly>Rua Loefgren, 2109 - Vila Clementino - São Paulo/SP, 04040-030</textarea>
+            <textarea id="f-end" name="endereco" rows="2"
+              readonly>Rua Loefgren, 2109 - Vila Clementino - São Paulo/SP, 04040-030</textarea>
           </div>
 
           <div class="actions" id="edit-actions" hidden>
-            <app-button
-              class="profile-button profile-button--ghost"
-              type="button"
-              id="btn-cancelar"
-              text="Cancelar">
+            <app-button class="profile-button profile-button--ghost" type="button" id="btn-cancelar" text="Cancelar">
             </app-button>
-            <app-button
-              class="profile-button"
-              type="submit"
-              text="Salvar alterações">
+            <app-button class="profile-button" type="submit" text="Salvar alterações">
             </app-button>
           </div>
         </form>
@@ -91,29 +79,30 @@
         <section class="card" id="card-conta-institucional" aria-labelledby="t-conta">
           <header class="card__head">
             <h2 id="t-conta">Conta e segurança</h2>
-            <app-button
-              class="profile-button"
-              type="button"
-              data-open-password
-              text="Alterar senha">
+            <app-button class="profile-button" type="button" data-open-password text="Alterar senha">
             </app-button>
           </header>
 
           <dl class="list">
-            <div class="list__row"><dt>Usuário</dt><dd id="security-user-name">—</dd></div>
-            <div class="list__row"><dt>E-mail de acesso</dt><dd id="security-user-email">—</dd></div>
-            <div class="list__row"><dt>Senha</dt><dd><span class="dots" aria-label="Senha oculta">••••••••••••</span></dd></div>
+            <div class="list__row">
+              <dt>Usuário</dt>
+              <dd id="security-user-name">—</dd>
+            </div>
+            <div class="list__row">
+              <dt>E-mail de acesso</dt>
+              <dd id="security-user-email">—</dd>
+            </div>
+            <div class="list__row">
+              <dt>Senha</dt>
+              <dd><span class="dots" aria-label="Senha oculta">••••••••••••</span></dd>
+            </div>
           </dl>
         </section>
 
         <section class="card" id="card-gerenciamento-membros" aria-labelledby="t-membros">
           <header class="card__head">
             <h2 id="t-membros">Membros da equipe <span class="count" id="count-membros">2</span></h2>
-            <app-button
-              class="profile-button"
-              id="btn-membros"
-              href="/gerenciamento"
-              text="Gerenciar membros">
+            <app-button class="profile-button" id="btn-membros" href="/gerenciamento" text="Gerenciar membros">
             </app-button>
           </header>
 
@@ -125,4 +114,5 @@
   </main>
 
 </body>
+
 </html>

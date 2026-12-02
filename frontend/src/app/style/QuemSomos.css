@@ -48,7 +48,7 @@ body {
 }
 
 .logo img {
-    width: 100%;
+    width: min(90vw, 500px);
     max-width: 500px;
     height: auto;
 }

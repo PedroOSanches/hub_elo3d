@@ -1,35 +1,25 @@
 <header class="partner-header">
-    <app-navbar
-        logo="assets/Group 3.png"
-        icon="assets/icons/icon-perfil.svg"
-        css="style/components/navbar.css"
-        profile-href="/perfil-hospital"
-        first-text="Projetos"
-        first-href="/projetos-aacd"
-        second-text="Rede"
-        second-href="/rede-aacd"
-        third-text="Gerenciamento"
-        third-href="/gerenciamento">
+    <app-navbar logo="assets/logo_navbar.svg" icon="assets/icons/icon-perfil.svg" css="style/components/navbar.css"
+        profile-href="/perfil-hospital" first-text="Projetos" first-href="/projetos-aacd" second-text="Rede"
+        second-href="/rede-aacd" third-text="Gerenciamento" third-href="/gerenciamento">
     </app-navbar>
 </header>
 <main class="team-page">
     <div class="team-page__header">
         <div>
             <h1>Membros da equipe</h1>
-                <label class="team-search">
-                   <span class="sr-only">Buscar membro</span>
-                   <svg class="team-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                     <circle cx="11" cy="11" r="7"></circle>
-                     <path d="m20 20-4-4"></path>
-                   </svg>
-                   <input id="member-search" type="search" placeholder="Buscar membro">
-                </label>
+            <label class="team-search">
+                <span class="sr-only">Buscar membro</span>
+                <svg class="team-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+                <input id="member-search" type="search" placeholder="Buscar membro">
+            </label>
 
         </div>
-        <app-button
-            class="team-page__add"
-            type="button"
-            text="+ Adicionar membro">
+        <app-button class="team-page__add" type="button" text="+ Adicionar membro">
         </app-button>
     </div>
 

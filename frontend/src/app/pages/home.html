@@ -1,27 +1,21 @@
 <header>
-  <app-navbar
-    logo="assets/Group 3.png"
-    icon="assets/icons/icon-perfil.svg"
-    css="style/components/navbar.css"
-    logo-href="/inicio"
-    profile-href="/login"
-    first-text="Como funciona"
-    first-href="/como-funciona"
-    second-text="Rede"
-    second-href="/rede"
-    third-text="Sobre"
-    third-href="/quem-somos">
+  <app-navbar logo="assets/logo_navbar.svg" icon="assets/icons/icon-perfil.svg" css="style/components/navbar.css"
+    logo-href="/inicio" profile-href="/login" first-text="Como funciona" first-href="/como-funciona" second-text="Rede"
+    second-href="/rede" third-text="Sobre" third-href="/quem-somos">
   </app-navbar>
 </header>
 
 <main>
   <section class="hero" id="inicio">
     <div class="hero__content">
-      <h1 class="hero__title">CONECTANDO<br>TECNOLOGIA <span class="hero__highlight">A</span><br><span class="hero__highlight">MAIS AUTONOMIA</span></h1>
-      <p class="hero__description">Unimos a AACD a uma rede de laboratórios e parceiros de impressão 3D para transformar tecnologia em soluções que promovem autonomia.</p>
+      <h1 class="hero__title">CONECTANDO<br>TECNOLOGIA <span class="hero__highlight">A</span><br><span
+          class="hero__highlight">MAIS AUTONOMIA</span></h1>
+      <p class="hero__description">Unimos a AACD a uma rede de laboratórios e parceiros de impressão 3D para transformar
+        tecnologia em soluções que promovem autonomia.</p>
       <a href="/como-funciona" class="hero__button">Conheça o projeto</a>
     </div>
-    <div class="hero__image"><img src="assets/mapa-brasil.png" alt="Mapa do Brasil representando a conexão entre a AACD e os laboratórios parceiros"></div>
+    <div class="hero__image"><img src="assets/mapa-brasil.png"
+        alt="Mapa do Brasil representando a conexão entre a AACD e os laboratórios parceiros"></div>
   </section>
 
   <section class="how-it-works-section" id="como-funciona">
@@ -31,13 +25,25 @@
         <p class="brand-subtitle">Do projeto à transformação</p>
       </header>
       <div class="steps-wrapper">
-        <div class="step-item"><div class="step-icon-circle"><i class="fa-regular fa-paste"></i></div><p class="step-text">A AACD cadastra<br>a demanda</p></div>
+        <div class="step-item">
+          <div class="step-icon-circle"><i class="fa-regular fa-paste"></i></div>
+          <p class="step-text">A AACD cadastra<br>a demanda</p>
+        </div>
         <div class="step-connector"></div>
-        <div class="step-item"><div class="step-icon-circle"><i class="fa-solid fa-user-group"></i></div><p class="step-text">A rede encontra<br>o projeto</p></div>
+        <div class="step-item">
+          <div class="step-icon-circle"><i class="fa-solid fa-user-group"></i></div>
+          <p class="step-text">A rede encontra<br>o projeto</p>
+        </div>
         <div class="step-connector"></div>
-        <div class="step-item"><div class="step-icon-circle"><i class="fa-solid fa-cube"></i></div><p class="step-text">Produção<br>Colaborativa</p></div>
+        <div class="step-item">
+          <div class="step-icon-circle"><i class="fa-solid fa-cube"></i></div>
+          <p class="step-text">Produção<br>Colaborativa</p>
+        </div>
         <div class="step-connector"></div>
-        <div class="step-item"><div class="step-icon-circle"><i class="fa-regular fa-heart"></i></div><p class="step-text">Mais autonomia<br>para quem precisa</p></div>
+        <div class="step-item">
+          <div class="step-icon-circle"><i class="fa-regular fa-heart"></i></div>
+          <p class="step-text">Mais autonomia<br>para quem precisa</p>
+        </div>
       </div>
     </div>
   </section>
@@ -49,30 +55,18 @@
         <p class="description">Conheça os laboratórios, instituições e voluntários que fazem parte do Elo3D Hub.</p>
       </header>
 
-      <div class="cards-grid" id="rede-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px;">
-        
-        <lab-card 
-          variant="category"
-          title="Laboratórios" 
-          icon="ri-flask-line"
-          placeholder="Foto do laboratório"
+      <div class="cards-grid" id="rede-cards"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px;">
+
+        <lab-card variant="category" title="Laboratórios" icon="ri-flask-line" placeholder="Foto do laboratório"
           description="FabLabs e espaços maker que imprimem as peças e levam a tecnologia até quem precisa."></lab-card>
         </lab-card>
 
-        <lab-card 
-          variant="category"
-          title="Instituições" 
-          icon="ri-community-line"
-          placeholder="Foto da instituição"
-          description="Organizações como a AACD, que cadastram demandas de tecnologia assistiva e acompanham cada entrega."
-          >
+        <lab-card variant="category" title="Instituições" icon="ri-community-line" placeholder="Foto da instituição"
+          description="Organizações como a AACD, que cadastram demandas de tecnologia assistiva e acompanham cada entrega.">
         </lab-card>
 
-        <lab-card 
-          variant="category"
-          title="Voluntários" 
-          icon="ri-heart-line"
-          placeholder="Foto de voluntários"
+        <lab-card variant="category" title="Voluntários" icon="ri-heart-line" placeholder="Foto de voluntários"
           description="Pessoas com uma impressora 3D que doam tempo e material para transformar peças em autonomia.">
         </lab-card>
 
@@ -83,17 +77,42 @@
   <section class="quem-somos" id="quem-somos">
     <div class="texto">
       <h2>Quem <span>Somos</span></h2>
-      <p>O Elo3D Hub é uma iniciativa que conecta a AACD a uma rede de laboratórios, instituições e voluntários de impressão 3D. Acreditamos que a tecnologia, quando compartilhada, pode gerar mais autonomia, inclusão e qualidade de vida.</p>
+      <p>O Elo3D Hub é uma iniciativa que conecta a AACD a uma rede de laboratórios, instituições e voluntários de
+        impressão 3D. Acreditamos que a tecnologia, quando compartilhada, pode gerar mais autonomia, inclusão e
+        qualidade de vida.</p>
     </div>
-    <div class="logo"><img src="assets/LOGOAmareloVermelho.png" alt="Logo do Elo3D Hub"></div>
+    <div class="logo"><img src="assets/logo_elo.svg" alt="Logo do Elo3D Hub"></div>
   </section>
 </main>
 
 <footer class="footer" id="contato">
   <div class="footer-container">
-    <div class="footer-brand"><img src="assets/aacd-seeklogo 1.png" alt="Logo AACD" class="footer-logo"><div class="footer-slogan"><p>Vida é <span class="highlight">movimento</span></p><p class="footer-sub">Há mais de 70 anos<br>promovendo inclusão<br>e qualidade de vida</p></div></div>
-    <div class="footer-item"><div class="footer-icon"><i class="ri-map-pin-line"></i></div><div class="footer-text"><h4>Endereço</h4><p>Rua Borges Lagoa, 1505 –<br>Ibirapuera, São Paulo – SP</p></div></div>
-    <div class="footer-item"><div class="footer-icon"><i class="ri-phone-line"></i></div><div class="footer-text"><h4>Telefone</h4><p>(11) 5576-0777</p></div></div>
-    <div class="footer-item"><div class="footer-icon"><i class="ri-mail-line"></i></div><div class="footer-text"><h4>E-mail</h4><p>aacd@aacd.com.br</p></div></div>
+    <div class="footer-brand"><img src="assets/aacd-seeklogo 1.png" alt="Logo AACD" class="footer-logo">
+      <div class="footer-slogan">
+        <p>Vida é <span class="highlight">movimento</span></p>
+        <p class="footer-sub">Há mais de 70 anos<br>promovendo inclusão<br>e qualidade de vida</p>
+      </div>
+    </div>
+    <div class="footer-item">
+      <div class="footer-icon"><i class="ri-map-pin-line"></i></div>
+      <div class="footer-text">
+        <h4>Endereço</h4>
+        <p>Rua Borges Lagoa, 1505 –<br>Ibirapuera, São Paulo – SP</p>
+      </div>
+    </div>
+    <div class="footer-item">
+      <div class="footer-icon"><i class="ri-phone-line"></i></div>
+      <div class="footer-text">
+        <h4>Telefone</h4>
+        <p>(11) 5576-0777</p>
+      </div>
+    </div>
+    <div class="footer-item">
+      <div class="footer-icon"><i class="ri-mail-line"></i></div>
+      <div class="footer-text">
+        <h4>E-mail</h4>
+        <p>aacd@aacd.com.br</p>
+      </div>
+    </div>
   </div>
 </footer>

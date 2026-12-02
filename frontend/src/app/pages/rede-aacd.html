@@ -1,18 +1,10 @@
 <header class="partner-header">
-    <app-navbar
-      logo="assets/Group 3.png"
-      logo-href="/dashboard"
-      icon="assets/icons/icon-perfil.svg"
-      css="style/components/navbar.css"
-      profile-href="/perfil-hospital"
-      first-text="Projetos"
-      first-href="/projetos-aacd"
-      second-text="Rede"
-      second-href="/rede-aacd"
-      third-text="Gerenciamento"
-      third-href="/gerenciamento">
+    <app-navbar logo="assets/logo_navbar.svg" logo-href="/dashboard" icon="assets/icons/icon-perfil.svg"
+        css="style/components/navbar.css" profile-href="/perfil-hospital" first-text="Projetos"
+        first-href="/projetos-aacd" second-text="Rede" second-href="/rede-aacd" third-text="Gerenciamento"
+        third-href="/gerenciamento">
     </app-navbar>
-  </header>
+</header>
 <main class="rede-aacd">
 
     <header class="rede-aacd__header">
@@ -25,33 +17,17 @@
                 Buscar parceiro
             </label>
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
                 <circle cx="10.8" cy="10.8" r="6.8"></circle>
                 <path d="M16 16L21 21"></path>
             </svg>
 
-            <input
-                type="search"
-                id="rede-busca"
-                placeholder="Buscar parceiro..."
-                autocomplete="off"
-            >
+            <input type="search" id="rede-busca" placeholder="Buscar parceiro..." autocomplete="off">
         </div>
     </section>
 
-    <section
-        id="rede-lista-parceiros"
-        class="rede-aacd__list"
-        aria-label="Parceiros da rede"
-    ></section>
+    <section id="rede-lista-parceiros" class="rede-aacd__list" aria-label="Parceiros da rede"></section>
 
     <p class="rede-aacd__empty" id="rede-sem-resultados" hidden>
         Nenhum parceiro encontrado.
@@ -62,19 +38,10 @@
 <div class="rede-aacd-modal" id="rede-modal-parceiro" hidden>
     <div class="rede-aacd-modal__overlay" data-rede-fechar></div>
 
-    <section
-        class="rede-aacd-modal__content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="rede-modal-titulo"
-        tabindex="-1"
-    >
-        <button
-            type="button"
-            class="rede-aacd-modal__close"
-            data-rede-fechar
-            aria-label="Fechar detalhes do parceiro"
-        >×</button>
+    <section class="rede-aacd-modal__content" role="dialog" aria-modal="true" aria-labelledby="rede-modal-titulo"
+        tabindex="-1">
+        <button type="button" class="rede-aacd-modal__close" data-rede-fechar
+            aria-label="Fechar detalhes do parceiro">×</button>
 
         <h2 id="rede-modal-titulo">Meu <span>parceiro</span></h2>
 
@@ -82,7 +49,8 @@
             <div class="rede-aacd-modal__cards">
                 <article class="rede-aacd-modal__info-card rede-aacd-modal__info-card--identity">
                     <div class="rede-aacd-modal__icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="24" cy="24" r="20"></circle>
                             <path d="M24 38C18 33 11 28 11 21a8 8 0 0 1 13-6 8 8 0 0 1 13 6c0 7-7 12-13 17Z"></path>
                         </svg>
@@ -91,7 +59,8 @@
                         <h3 id="rede-parceiro-nome">—</h3>
                         <span class="rede-aacd-modal__active" id="rede-parceiro-status">Ativo</span>
                         <p class="rede-aacd-modal__address">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
                                 <circle cx="12" cy="10" r="2.5"></circle>
                             </svg>
@@ -102,7 +71,8 @@
 
                 <article class="rede-aacd-modal__info-card rede-aacd-modal__info-card--printers">
                     <div class="rede-aacd-modal__icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="11" y="4" width="26" height="12" rx="3"></rect>
                             <rect x="5" y="15" width="38" height="22" rx="5"></rect>
                             <rect x="12" y="28" width="24" height="16" rx="3"></rect>
@@ -116,18 +86,26 @@
                 <article class="rede-aacd-modal__info-card rede-aacd-modal__info-card--contact">
                     <div class="rede-aacd-modal__contact-heading">
                         <div class="rede-aacd-modal__icon">
-                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M8 37l2-9a18 18 0 1 1 9 9Z"></path>
                             </svg>
                         </div>
                         <h3>Contato</h3>
                     </div>
                     <p class="rede-aacd-modal__contact-line">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M4 4h16v16H4z" />
+                            <path d="m4 6 8 7 8-7" />
+                        </svg>
                         <span id="rede-parceiro-email" class="rede-aacd-modal__email">—</span>
                     </p>
                     <p class="rede-aacd-modal__contact-line">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 10 7l-2 3a17 17 0 0 0 6 6l3-2 3.5 3.5a2 2 0 0 1-.5 3A18 18 0 0 1 3.5 4a2 2 0 0 1 3-.5Z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M6.5 3.5 10 7l-2 3a17 17 0 0 0 6 6l3-2 3.5 3.5a2 2 0 0 1-.5 3A18 18 0 0 1 3.5 4a2 2 0 0 1 3-.5Z" />
+                        </svg>
                         <span id="rede-parceiro-telefone">—</span>
                     </p>
                 </article>

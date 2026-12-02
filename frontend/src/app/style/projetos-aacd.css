@@ -1261,6 +1261,7 @@
 @media (max-width: 768px) {
     .projetos-aacd__tabs {
         display: flex;
+        flex-direction: column;
         width: 100%;
         max-width: 100%;
         overflow-x: auto;

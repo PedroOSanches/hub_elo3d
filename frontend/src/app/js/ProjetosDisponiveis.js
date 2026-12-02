@@ -240,12 +240,14 @@ async function initProjetosDisponiveis() {
     try {
       const impressoras = await carregarImpressoras();
       selectImpressora.length = 1; // mantém só o placeholder
-      impressoras.forEach((p) => {
-        const opt = document.createElement("option");
-        opt.value = p.id;
-        opt.textContent = p.apelido;
-        selectImpressora.appendChild(opt);
-      });
+      impressoras
+        .filter((p) => p.status === "disponivel")
+        .forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.apelido;
+          selectImpressora.appendChild(opt);
+        });
     } catch (e) {
       console.error("Erro ao carregar impressoras:", e);
     }

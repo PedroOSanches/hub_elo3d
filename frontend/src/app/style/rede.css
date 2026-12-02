@@ -112,6 +112,7 @@
     }
 
     .logo img {
+        width: min(90vw, 500px);
         max-width: 280px;
     }
 }

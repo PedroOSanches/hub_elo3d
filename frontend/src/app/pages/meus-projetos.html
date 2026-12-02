@@ -1,16 +1,7 @@
 <header class="projects-header">
-  <app-navbar
-    logo="assets/Group 3.png"
-    icon="assets/icons/icon-perfil.svg"
-    css="style/components/navbar.css"
-    profile-href="/perfil"
-    first-text="Minhas Impressoras"
-    first-href="/minhas-impressoras"
-    second-text="Meus Projetos"
-    second-href="/meus-projetos"
-    third-text="Projetos Disponíveis"
-    third-href="/projetos-disponiveis"
-  >
+  <app-navbar logo="assets/logo_navbar.svg" icon="assets/icons/icon-perfil.svg" css="style/components/navbar.css"
+    profile-href="/perfil" first-text="Minhas Impressoras" first-href="/minhas-impressoras" second-text="Meus Projetos"
+    second-href="/meus-projetos" third-text="Projetos Disponíveis" third-href="/projetos-disponiveis">
   </app-navbar>
 </header>
 
@@ -21,41 +12,23 @@
   </section>
 
   <section class="project-summary" aria-label="Resumo dos projetos">
-    <project-summary-card
-      id="summary-total"
-      variant="total"
-      value="…"
-      label="Total de projetos"
-      icon="printer"
-    ></project-summary-card>
-    <project-summary-card
-      id="summary-done"
-      variant="done"
-      value="…"
-      label="Concluídos"
-    ></project-summary-card>
-    <project-summary-card
-      id="summary-progress"
-      variant="progress"
-      value="…"
-      label="Em andamento"
-    ></project-summary-card>
+    <project-summary-card id="summary-total" variant="total" value="…" label="Total de projetos"
+      icon="printer"></project-summary-card>
+    <project-summary-card id="summary-done" variant="done" value="…" label="Concluídos"></project-summary-card>
+    <project-summary-card id="summary-progress" variant="progress" value="…"
+      label="Em andamento"></project-summary-card>
   </section>
 
-         
-<section class="projects-table-card" aria-label="Lista de projetos">
-  <div class="projects-mobile-search">
-    <label for="project-search-mobile">Buscar projeto</label>
-    <div class="projects-mobile-search-field">
-      <span aria-hidden="true">⌕</span>
-      <input
-        id="project-search-mobile"
-        type="search"
-        placeholder="Pesquisar meus projetos"
-      >
+
+  <section class="projects-table-card" aria-label="Lista de projetos">
+    <div class="projects-mobile-search">
+      <label for="project-search-mobile">Buscar projeto</label>
+      <div class="projects-mobile-search-field">
+        <span aria-hidden="true">⌕</span>
+        <input id="project-search-mobile" type="search" placeholder="Pesquisar meus projetos">
+      </div>
     </div>
-  </div>
-  <div class="projects-table-wrapper">
+    <div class="projects-table-wrapper">
       <div class="projects-table" role="table">
         <div class="projects-table-header" role="row">
           <div role="columnheader">Projeto</div>
@@ -66,11 +39,7 @@
             <label class="project-search">
               <span class="sr-only">Buscar projeto</span>
               <span aria-hidden="true">⌕</span>
-              <input
-                id="project-search"
-                type="search"
-                placeholder="Buscar projeto"
-              />
+              <input id="project-search" type="search" placeholder="Buscar projeto" />
             </label>
           </div>
         </div>

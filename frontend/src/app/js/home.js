@@ -40,4 +40,3 @@ function renderizarRede(parceiros) {
 
 
 
-document.addEventListener("DOMContentLoaded", iniciarRede);

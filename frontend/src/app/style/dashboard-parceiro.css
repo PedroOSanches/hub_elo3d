@@ -3,6 +3,8 @@
 }
 
 .partner-dashboard {
+  display: flex;
+  flex-direction: column;
   min-height: calc(100vh - 65px);
   padding: 24px 40px 18px;
   box-sizing: border-box;
@@ -12,7 +14,13 @@
 }
 
 .partner-welcome {
-  margin-bottom: 12px;
+  margin-bottom: 12px
+}
+
+@media (max-width: 768px) {
+  .partner-welcome {
+  margin-bottom: calc(12px + 2.20vh);
+}
 }
 
 .partner-welcome p {

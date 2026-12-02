@@ -29,10 +29,10 @@ class Environments:
         self.neo_pass = os.environ.get("NEO_PASS", '')
         self.neo_database = os.environ.get("NEO_DATABASE")
 
-        self.aws_access_key_id = os.environ.get("AWS_ACCESS_KEY_ID", "")
-        self.aws_secret_access_key = os.environ.get("AWS_SECRET_ACCESS_KEY", "")
-        self.aws_default_region = os.environ.get("AWS_DEFAULT_REGION", "us-east-1")
-        self.aws_s3_bucket_name = os.environ.get("AWS_S3_BUCKET_NAME", "")
+        self.aws_access_key_id = os.environ.get("ELOHUB_AWS_ACCESS_KEY_ID", "")
+        self.aws_secret_access_key = os.environ.get("ELOHUB_AWS_SECRET_ACCESS_KEY", "")
+        self.aws_default_region = os.environ.get("ELOHUB_AWS_DEFAULT_REGION", "us-east-1")
+        self.aws_s3_bucket_name = os.environ.get("ELOHUB_AWS_S3_BUCKET_NAME", "")
 
         self.jwt_secret: str = os.environ.get("JWT_SECRET", '')
 
@@ -45,13 +45,13 @@ class Environments:
                 if origin.strip()
                 ]
         if not self.aws_s3_bucket_name:
-            raise EnvironmentError('AWS_S3_BUCKET')
+            raise EnvironmentError('ELOHUB_AWS_S3_BUCKET')
         
         if not self.aws_access_key_id:
-            raise EnvironmentError('AWS_ACCESS_KEY_ID')
+            raise EnvironmentError('ELOHUB_AWS_ACCESS_KEY_ID')
         
         if not self.aws_secret_access_key:
-            raise EnvironmentError('AWS_SECRET_ACCESS_KEY')
+            raise EnvironmentError('ELOHUB_AWS_SECRET_ACCESS_KEY')
         
         if not self.jwt_secret:
             raise EnvironmentError('JWT_SECRET')

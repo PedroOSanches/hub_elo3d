@@ -24,6 +24,6 @@ class UploadUrlController:
 
         project_name = "_".join(request.project_name.lower().split())
         return self.usecase(
-            path=f'/{project_name}_{uuid7()}',
+            path=f'{project_name}_{uuid7()}',
             files=request.files
         )

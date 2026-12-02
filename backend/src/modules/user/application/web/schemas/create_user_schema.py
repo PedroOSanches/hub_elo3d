@@ -2,6 +2,7 @@ import re
 from typing import Any
 from uuid import UUID
 
+from src.modules.user.domain.errors.user_usecase_errors import PasswordNotValid
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -90,16 +91,16 @@ class CreateUserRequestSchema(BaseModel):
     @classmethod
     def validate_password(cls, password: str) -> str:
         if not re.search(r"[a-z]", password):
-            raise ValueError("Password must contain a lowercase letter")
+            raise PasswordNotValid("Password must contain a lowercase letter")
 
         if not re.search(r"[A-Z]", password):
-            raise ValueError("Password must contain an uppercase letter")
+            raise PasswordNotValid("Password must contain an uppercase letter")
 
         if not re.search(r"\d", password):
-            raise ValueError("Password must contain a number")
+            raise PasswordNotValid("Password must contain a number")
 
-        if not re.search(r"[@$!%*?&]", password):
-            raise ValueError("Password must contain a special character")
+        if not re.search(r"[@$!%*?&#-_]", password):
+            raise PasswordNotValid("Password must contain a special character")
 
         return password
 

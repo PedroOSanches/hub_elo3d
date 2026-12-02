@@ -1,4 +1,5 @@
 from boto3 import client
+from botocore.config import Config
 
 from src.shared.environments.environments import env
 
@@ -17,5 +18,8 @@ class AWSClientFactory:
             region_name=self.aws_default_region,
             aws_access_key_id=self.aws_access_key_id,
             aws_secret_access_key=self.aws_secret_access_key,
+            config=Config(
+                signature_version='s3v4'
+            )
             
         )

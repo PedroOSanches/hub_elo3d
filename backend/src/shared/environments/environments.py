@@ -47,6 +47,12 @@ class Environments:
         if not self.aws_s3_bucket_name:
             raise EnvironmentError('AWS_S3_BUCKET')
         
+        if not self.aws_access_key_id:
+            raise EnvironmentError('AWS_ACCESS_KEY_ID')
+        
+        if not self.aws_secret_access_key:
+            raise EnvironmentError('AWS_SECRET_ACCESS_KEY')
+        
         if not self.jwt_secret:
             raise EnvironmentError('JWT_SECRET')
         

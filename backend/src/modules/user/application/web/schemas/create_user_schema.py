@@ -2,7 +2,6 @@ import re
 from typing import Any
 from uuid import UUID
 
-from src.modules.user.domain.errors.user_usecase_errors import PasswordNotValid
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -13,6 +12,7 @@ from pydantic import (
 )
 
 from src.modules.user.domain.enums.role_enum import ROLE
+from src.modules.user.domain.errors.user_usecase_errors import PasswordNotValid
 from src.shared.errors.controller_error import MissingParameters, WrongTypeParameter
 
 

@@ -1,4 +1,8 @@
-from src.shared.errors.usecase_error import DuplicatedError, NotFoundError, UnprocessableEntity
+from src.shared.errors.usecase_error import (
+    DuplicatedError,
+    NotFoundError,
+    UnprocessableEntity,
+)
 
 
 class NoUsersFound(NotFoundError):

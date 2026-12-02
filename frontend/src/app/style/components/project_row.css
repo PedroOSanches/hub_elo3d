@@ -155,3 +155,43 @@
     line-height: 1;
   }
 }}}
+
+
+@media (max-width: 799px) {
+    :host .row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px 10px;
+        min-height: auto;
+        padding: 16px 12px;
+        font-size: 12px;
+    }
+
+    :host .row > div {
+        min-width: 0;
+        padding: 0;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    :host .row > div:first-child {
+        grid-column: 1 / -1;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    :host .project-action {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    :host .project-action::before {
+        display: none;
+    }
+
+    :host .status-label {
+        font-size: 11px;
+        white-space: normal;
+    }
+}

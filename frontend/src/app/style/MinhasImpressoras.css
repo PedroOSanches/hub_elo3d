@@ -247,6 +247,8 @@ tbody tr:last-child td {
 
 @media (max-width: 480px) {
     .impressoras {
+        width: 100%;
+        height: 100%;
         padding: 28px 16px 40px;
     }
 

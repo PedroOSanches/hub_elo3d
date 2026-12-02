@@ -1,11 +1,12 @@
 :host {
-  display: block;
-  width: 100%;
-  height: 65px;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000;
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 65px;
+    z-index: 1000;
 }
 
 * {
@@ -47,11 +48,14 @@
   align-items: center;
   justify-content: center;
   flex: 1;
+  min-width: 0;
   height: 100%;
   color: #ffffff;
   text-decoration: none;
   font-size: 18px;
   font-weight: 500;
+  overflow-wrap: anywhere;
+  text-align: center;
   transition: opacity 0.2s ease;
 }
 
@@ -130,7 +134,7 @@
 
 @media (min-width: 901px) and (max-width: 1200px) {
   .nav-logo { padding: 0 23px; }
-  .nav-item { font-size: clamp(12px, 1.45vw, 17px); white-space: nowrap; }
+  .nav-item { font-size: clamp(12px, 1.45vw, 17px); }
   .nav-item.dark-first,
   .nav-item.light,
   .nav-item.dark { margin-left: -25px; padding-left: 30px; }

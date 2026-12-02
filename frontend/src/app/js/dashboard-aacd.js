@@ -92,8 +92,8 @@ function criarCardProjeto(project) {
 
   const link = document.createElement("a");
   link.className = "aacd-dashboard__project-link";
-  link.href = "/projetos-aacd";
-  link.setAttribute("aria-label", `Ver projetos relacionados a ${title.textContent}`);
+  link.href = `/projetos-aacd?status=andamento&projeto=${encodeURIComponent(project.id)}`;
+  link.setAttribute("aria-label", `Ver detalhes do projeto ${title.textContent}`);
   link.textContent = "→";
 
   card.append(idContainer, projectInfo, link);

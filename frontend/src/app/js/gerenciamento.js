@@ -88,7 +88,7 @@ async function initGerenciamento() {
     addButton?.remove();
   }
 
-  const modalResponse = await fetch("pages/components/membro-modal.html");
+  const modalResponse = await fetch("pages/components/membro-modal.html?v=2");
   if (!modalResponse.ok) {
     throw new Error("Não foi possível carregar o modal de membro.");
   }
@@ -109,6 +109,7 @@ async function initGerenciamento() {
   const form = document.getElementById("member-form");
   const modalTitle = document.getElementById("member-modal-title");
   const passwordField = document.getElementById("member-password-field");
+  const passwordLabel = passwordField.querySelector("label");
   const passwordInput = document.getElementById("member-password");
   const emailInput = form.elements.email;
   const message = document.getElementById("member-form-message");
@@ -134,7 +135,9 @@ async function initGerenciamento() {
     message.textContent = "";
     modalTitle.textContent = member ? "Editar membro" : "Adicionar membro";
     setButtonText(submitButton, member ? "Salvar" : "Adicionar");
-    passwordField.hidden = Boolean(member);
+    passwordLabel.textContent = member
+      ? "Nova senha (opcional):"
+      : "Senha do primeiro acesso:";
     passwordInput.required = !member;
     emailInput.readOnly = Boolean(member);
 
@@ -216,6 +219,9 @@ async function initGerenciamento() {
                 user_id: editingMember.userId,
                 new_name: updatedMember.name,
                 new_phone: updatedMember.phone,
+                ...(passwordInput.value && {
+                  new_password: passwordInput.value,
+                }),
               }),
             },
           );
@@ -252,7 +258,7 @@ async function initGerenciamento() {
       const request = {
         name: updatedMember.name,
         email: updatedMember.email,
-        password: data.get("password"),
+        password: passwordInput.value,
         phone: updatedMember.phone,
         role: "user_hospital",
         institution_id: institutionId,

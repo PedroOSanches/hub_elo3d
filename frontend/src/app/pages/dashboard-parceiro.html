@@ -1,4 +1,19 @@
-
+  <header class="partner-header">
+    <app-navbar
+      logo="assets/Group 3.png"
+      logo-href="/dashboard"
+      icon="assets/icons/icon-perfil.svg"
+      css="style/components/navbar.css"
+      profile-href="/perfil"
+      first-text="Minhas Impressoras"
+      first-href="/minhas-impressoras"
+      second-text="Meus Projetos"
+      second-href="/meus-projetos"
+      third-text="Projetos Disponíveis"
+      third-href="/projetos-disponiveis">
+    </app-navbar>
+  </header>
+  
   <main class="partner-dashboard">
     <header class="partner-welcome">
       <p>Olá,</p>
@@ -39,26 +54,6 @@
           </div>
         </div>
       </article>
-
-      <div class="partner-project-table">
-        <div class="partner-project-head">
-          <span>Projeto</span>
-          <span>Impressora</span>
-          <span>Prazo</span>
-          <span>Status</span>
-          <span></span>
-        </div>
-
-        <div id="partner-project-list">
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="progress" status-label="Em produção" due-date="03/10/2026"></project-row>
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-          <project-row compact name="Órtese de punho" printer="Prusa i3 MK3S+" status="done" status-label="Finalizada" due-date="03/10/2026"></project-row>
-        </div>
-      </div>
     </article>
 
     <div class="partner-side">

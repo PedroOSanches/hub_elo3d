@@ -70,7 +70,7 @@ const routes = {
   "/meus-projetos": {
     page: "pages/meus-projetos.html",
     title: "Meus Projetos - Elo3D",
-    style: "style/meus-projetos.css?v=2",
+    style: "style/meus-projetos.css?v=3",
     background: "#F6F0E4",
   },
   "/projetos-disponiveis": {

@@ -117,6 +117,7 @@ async function initProjectsPage() {
 
   const container = document.getElementById("projects-list");
   const search = document.getElementById("project-search");
+  const mobileSearch = document.getElementById("project-search-mobile");
 
   // Carregar os projetos aceitos (/projects/get_all) e as impressoras
   let projetos = [];
@@ -368,16 +369,20 @@ async function initProjectsPage() {
   renderProjects(projetos);
   atualizarResumo();
 
-  // Filtro de busca em tempo real
-  if (search) {
-    search.addEventListener("input", () => {
-      const query = search.value.trim().toLowerCase();
-      const filtrados = projetos.filter((p) =>
-        (p.title || "").toLowerCase().includes(query),
+  const searchInputs = [search, mobileSearch].filter(Boolean);
+  searchInputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      const query = input.value.trim().toLowerCase();
+      searchInputs.forEach((otherInput) => {
+        if (otherInput !== input) otherInput.value = input.value;
+      });
+      renderProjects(
+        projetos.filter((projeto) =>
+          (projeto.title || "").toLowerCase().includes(query),
+        ),
       );
-      renderProjects(filtrados);
     });
-  }
+  });
 
   const closeModal = () => {
     modal.hidden = true;
@@ -397,29 +402,8 @@ async function initProjectsPage() {
   });
   modal.querySelectorAll("[data-modal-close]").forEach((element) => {
     element.addEventListener("click", closeModal);
-  
-  const filterProjects = query => {
-   const normalizedQuery = query.trim().toLowerCase();
-
-    rows.forEach(row => {
-     row.hidden = normalizedQuery !== '' &&
-       !row.dataset.project.includes(normalizedQuery);
-    });
-   };
-
-   [search, mobileSearch].forEach(input => {
-     if (input) {
-       input.addEventListener('input', () => {
-         filterProjects(input.value);
-       });
-      }
-    });
-
-
-  document.addEventListener('project-detail-request', openModal);
-  modal.querySelectorAll('[data-open-status]').forEach(button => {
-    button.addEventListener('click', openStatusModal);
   });
+
   statusModal.querySelectorAll("[data-status-close]").forEach((element) => {
     element.addEventListener("click", closeStatusModal);
   });

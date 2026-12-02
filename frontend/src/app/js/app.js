@@ -49,6 +49,12 @@ const routes = {
     background: "#F6E8DA",
     target: "quem-somos",
   },
+  "/termos-de-uso": {
+    page: "pages/termos-de-uso.html",
+    title: "Termos de Uso - Elo3D Hub",
+    style: "style/termos-de-uso.css?v=1",
+    background: "#F6E8DA",
+  },
   "/login": {
     page: "pages/login.html",
     title: "Login - Hub Elo3D",
@@ -138,6 +144,7 @@ const publicRoutes = new Set([
   "/como-funciona",
   "/rede",
   "/quem-somos",
+  "/termos-de-uso",
   "/login",
   "/cadastro",
   "/cadastro/instituicao",

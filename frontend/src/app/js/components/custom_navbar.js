@@ -20,6 +20,9 @@ class CustomNavbar extends HTMLElement {
     const secondHref = this.getAttribute('second-href');
     const thirdText = this.getAttribute('third-text');
     const thirdHref = this.getAttribute('third-href');
+    const fourthText = this.getAttribute('fourth-text');
+    const fourthHref = this.getAttribute('fourth-href');
+    const hasFourthItem = Boolean(fourthText && fourthHref);
 
     if (!logo || !icon || !firstText || !firstHref || !secondText || !secondHref || !thirdText || !thirdHref) {
       console.error('O componente app-navbar precisa dos atributos "logo", "icon", "first-text", "first-href", "second-text", "second-href", "third-text" e "third-href".');
@@ -30,13 +33,14 @@ class CustomNavbar extends HTMLElement {
 
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="${css}">
-      <nav class="navbar" aria-label="Navegação principal">
+      <nav class="navbar${hasFourthItem ? ' navbar--with-fourth' : ''}" aria-label="Navegação principal">
         <a href="${logoHref}" class="nav-logo">
           <img src="${logo}" alt="${logoAlt}">
         </a>
         <a href="${firstHref}" class="nav-item dark-first">${firstText}</a>
         <a href="${secondHref}" class="nav-item light">${secondText}</a>
         <a href="${thirdHref}" class="nav-item dark">${thirdText}</a>
+        ${hasFourthItem ? `<a href="${fourthHref}" class="nav-item fourth">${fourthText}</a>` : ''}
         <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-mobile-menu" aria-label="Abrir menu">
           <svg class="nav-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -54,6 +58,7 @@ class CustomNavbar extends HTMLElement {
           <a href="${firstHref}" class="nav-mobile-item nav-mobile-item--dark">${firstText}</a>
           <a href="${secondHref}" class="nav-mobile-item nav-mobile-item--light">${secondText}</a>
           <a href="${thirdHref}" class="nav-mobile-item nav-mobile-item--dark">${thirdText}</a>
+          ${hasFourthItem ? `<a href="${fourthHref}" class="nav-mobile-item nav-mobile-item--light">${fourthText}</a>` : ''}
         </div>
       </nav>
     `;

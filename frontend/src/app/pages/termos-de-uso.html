@@ -1,0 +1,142 @@
+<div class="terms-navbar">
+  <app-navbar 
+      logo="assets/logo_navbar.svg" 
+      icon="assets/icons/icon-perfil.svg" 
+      css="style/components/navbar.css?v=2"
+      logo-href="/inicio" 
+      profile-href="/login" 
+      first-text="Como funciona" 
+      first-href="/como-funciona" 
+      second-text="Rede"
+      second-href="/rede" 
+      third-text="Sobre" 
+      third-href="/quem-somos" 
+      fourth-text="Termos de Uso"
+      fourth-href="/termos-de-uso">
+  </app-navbar>
+</div>
+
+<main class="terms-page">
+  <div class="terms-container">
+    <header class="terms-heading">
+      <h1 id="terms-title">Termos de Uso</h1>
+    </header>
+
+    <article class="terms-card" aria-labelledby="terms-title">
+      <section class="terms-section">
+        <h2>I. Definições</h2>
+        <dl class="terms-definitions">
+          <div><dt>Plataforma:</dt><dd>o sistema web Elo3D Hub e suas funcionalidades.</dd></div>
+          <div><dt>Instituição:</dt><dd>usuário que cadastra projetos e solicita a produção de peças (perfil hospitalar).</dd></div>
+          <div><dt>Parceiro:</dt><dd>usuário que cadastra impressoras 3D e aceita projetos para produzir.</dd></div>
+          <div><dt>Projeto:</dt><dd>solicitação de produção cadastrada pela Instituição, com título, categoria, quantidade, prazo, urgência, filamento, descrição, informações técnicas e arquivos anexos.</dd></div>
+          <div><dt>Equipe:</dt><dd>membros adicionados por uma Instituição ou Parceiro, com acesso à conta da organização.</dd></div>
+        </dl>
+      </section>
+
+      <section class="terms-section">
+        <h2>II. Cadastro e conta</h2>
+        <ol>
+          <li>O acesso depende de cadastro com e-mail e senha, e do aceite destes Termos.</li>
+          <li>Você deve informar dados verdadeiros e mantê-los atualizados.</li>
+          <li>Você é responsável por manter sua senha em sigilo e por tudo o que for feito com a sua conta.</li>
+          <li>Em caso de uso indevido da conta, avise imediatamente pelo e-mail <a href="mailto:elohub3d@gmail.com">elohub3d@gmail.com</a>.</li>
+          <li>A sessão expira por segurança, e pode ser necessário fazer login novamente.</li>
+        </ol>
+      </section>
+
+      <section class="terms-section">
+        <h2>III. Como a plataforma funciona</h2>
+        <ol>
+          <li>A Instituição cadastra um Projeto, que fica com o status Aguardando parceiro.</li>
+          <li>Parceiros veem os projetos disponíveis compatíveis com suas impressoras e filamentos, e podem aceitar um projeto indicando a impressora que será usada.</li>
+          <li>Após o aceite, o Parceiro atualiza o andamento: Recebido, Em produção, Finalizado e Entregue.</li>
+          <li>A impressora vinculada ao projeto pode ser marcada como em uso durante a produção e liberada ao final.</li>
+          <li>A plataforma pode recomendar projetos com base em critérios como filamento aceito e disponibilidade da impressora. Essa recomendação não garante que existirão projetos disponíveis.</li>
+        </ol>
+      </section>
+
+      <section class="terms-section">
+        <h2>IV. Responsabilidades da Instituição</h2>
+        <ul>
+          <li>Fornecer informações corretas e completas no Projeto, incluindo prazos, quantidade, material e especificações técnicas.</li>
+          <li>Garantir que tem autorização para usar e compartilhar os arquivos enviados (modelos 3D, documentos, imagens).</li>
+          <li>Não incluir dados pessoais ou de saúde identificáveis de pacientes nos arquivos, títulos ou descrições, a menos que haja base legal e as medidas de proteção exigidas pela LGPD.</li>
+          <li>Responsabilizar-se pela indicação clínica, adequação e prescrição de qualquer dispositivo solicitado, bem como pela avaliação final antes do uso.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>V. Responsabilidades do Parceiro</h2>
+        <ul>
+          <li>Cadastrar impressoras e filamentos com informações reais, mantendo o status atualizado.</li>
+          <li>Aceitar apenas projetos que tenha condições de produzir dentro do prazo e das especificações.</li>
+          <li>Atualizar o status do projeto de forma fiel ao andamento real.</li>
+          <li>Usar os arquivos recebidos exclusivamente para a produção do projeto, sem copiá-los, distribuí-los ou reutilizá-los.</li>
+          <li>Zelar pela qualidade, limpeza e segurança das peças produzidas.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>VI. Natureza da plataforma e limitação de responsabilidade</h2>
+        <ol>
+          <li>O Elo3D Hub é um intermediador tecnológico. Não fabrica as peças, não presta serviço clínico e não substitui avaliação profissional de saúde.</li>
+          <li>A plataforma não garante a qualidade, a segurança, a adequação clínica ou o cumprimento de prazos pelas peças produzidas. Essas responsabilidades são dos usuários envolvidos.</li>
+          <li>A plataforma não se responsabiliza por indisponibilidade temporária, falhas de conexão ou perda de dados decorrentes de fatores fora de seu controle, nos limites da lei.</li>
+          <li>Peças produzidas por impressão 3D que não sejam validadas por profissional habilitado não devem ser tratadas como produtos de saúde certificados.</li>
+        </ol>
+      </section>
+
+      <section class="terms-section">
+        <h2>VII. Arquivos e propriedade intelectual</h2>
+        <ol>
+          <li>Os arquivos enviados continuam sendo de propriedade de quem os criou ou os licenciou.</li>
+          <li>Ao enviar um arquivo, você autoriza a plataforma a armazená-lo e a disponibilizá-lo ao Parceiro que aceitar o Projeto, apenas para fins de produção.</li>
+          <li>O nome, a marca, o layout e o código da plataforma pertencem a EloHub 3D e não podem ser copiados ou reutilizados sem autorização.</li>
+          <li>É proibido enviar arquivos que violem direitos de terceiros, contenham malware ou sejam ilícitos. Os formatos aceitos incluem PDF, STL, 3MF, OBJ, PNG e JPG.</li>
+        </ol>
+      </section>
+
+      <section class="terms-section">
+        <h2>VIII. Condutas proibidas</h2>
+        <p>É proibido:</p>
+        <ul>
+          <li>Acessar contas ou dados de outros usuários sem autorização.</li>
+          <li>Tentar burlar a autenticação, sobrecarregar ou explorar falhas da plataforma.</li>
+          <li>Cadastrar projetos ou impressoras falsos, ou informações enganosas.</li>
+          <li>Usar a plataforma para fins ilícitos ou para produzir itens proibidos por lei.</li>
+          <li>Compartilhar a conta com pessoas fora da Equipe autorizada.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>IX. Gerenciamento de equipe</h2>
+        <p>O titular da conta organizacional pode adicionar e remover membros da Equipe e é responsável pelas ações realizadas por eles na plataforma.</p>
+      </section>
+
+      <section class="terms-section">
+        <h2>X. Suspensão e encerramento</h2>
+        <ol>
+          <li>Você pode solicitar o encerramento da sua conta a qualquer momento.</li>
+          <li>A plataforma pode suspender ou encerrar contas que violem estes Termos, com aviso quando possível.</li>
+          <li>Projetos em andamento devem ser concluídos ou formalmente encerrados entre as partes antes do encerramento da conta.</li>
+        </ol>
+      </section>
+
+      <section class="terms-section">
+        <h2>XI. Privacidade e proteção de dados</h2>
+        <p>O tratamento de dados pessoais segue a nossa Política de Privacidade e a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Dados de cadastro (nome, e-mail, telefone) podem ser exibidos a outros usuários envolvidos em um projeto (por exemplo, o Parceiro que aceitou o projeto), na medida necessária para a execução e o contato sobre a produção. Para exercer seus direitos como titular, escreva para <a href="mailto:elohub3d@gmail.com">elohub3d@gmail.com</a>.</p>
+      </section>
+
+      <section class="terms-section">
+        <h2>XII. Alterações destes Termos</h2>
+        <p>Estes Termos podem ser atualizados periodicamente. Mudanças relevantes serão informadas na própria plataforma. O uso continuado após a atualização indica concordância com a nova versão.</p>
+      </section>
+
+      <section class="terms-section">
+        <h2>XIII. Contato</h2>
+        <p>Dúvidas sobre estes Termos: <a href="mailto:elohub3d@gmail.com">elohub3d@gmail.com</a>.</p>
+      </section>
+    </article>
+  </div>
+</main>

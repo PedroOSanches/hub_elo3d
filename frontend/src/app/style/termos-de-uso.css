@@ -1,0 +1,137 @@
+.terms-navbar {
+  height: 65px;
+}
+
+.terms-page {
+  min-height: 100vh;
+  padding: 98px clamp(20px, 6vw, 88px) 56px;
+  box-sizing: border-box;
+  background: #f6e8da;
+  color: #25211f;
+  font-family: "Sora", sans-serif;
+}
+
+.terms-container {
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+
+.terms-heading {
+  width: auto;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.terms-eyebrow {
+  margin: 0 0 6px;
+  color: #a10029;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.terms-heading h1 {
+  margin: 0;
+  color: #171412;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.terms-card {
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #e4d8c9;
+  border-radius: 20px;
+  background: #fffdfa;
+  box-shadow: 0 8px 26px rgb(61 39 29 / 8%);
+}
+
+.terms-section {
+  padding: 24px 0;
+  border-bottom: 1px solid #eee6dc;
+  line-height: 1.7;
+}
+
+.terms-section:first-child {
+  padding-top: 0;
+}
+
+.terms-section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.terms-section h2 {
+  margin: 0 0 12px;
+  color: #a10029;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.terms-section p {
+  margin: 0;
+}
+
+.terms-section p + ul {
+  margin-top: 8px;
+}
+
+.terms-section ol,
+.terms-section ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.terms-definitions {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.terms-definitions div {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) 1fr;
+  gap: 6px 12px;
+}
+
+.terms-definitions dt {
+  font-weight: 700;
+}
+
+.terms-definitions dd {
+  margin: 0;
+}
+
+.terms-section a {
+  color: #a10029;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.terms-section a:focus-visible {
+  outline: 3px solid #b92c51;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 600px) {
+  .terms-page {
+    padding: 88px 16px 32px;
+  }
+
+  .terms-card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .terms-section {
+    padding: 20px 0;
+  }
+
+  .terms-definitions div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

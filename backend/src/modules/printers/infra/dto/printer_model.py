@@ -1,14 +1,13 @@
+from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src.modules.printers.domain.entities.printer import Printer
 from src.modules.printers.domain.entities.status_printer import StatusPrinter
 
 
 class PrinterModel(BaseModel):
-    #quando tiver DB isso vai virar documento/tabela
-
     id: UUID
     apelido: str
     modelo: str
@@ -16,6 +15,13 @@ class PrinterModel(BaseModel):
     usuario_id: UUID
     filamentos_aceitos: list[UUID]
     status: str
+    largura: int
+    altura: int
+    profundidade: int
+
+    latest_project: datetime | None = Field(
+        default=None
+    )
 
     @classmethod
     def from_entity(cls, entity: Printer) -> PrinterModel:
@@ -27,6 +33,10 @@ class PrinterModel(BaseModel):
             usuario_id=entity.usuario_id,
             filamentos_aceitos=list(entity.filamentos_aceitos),
             status=entity.status.value,
+            largura=entity.largura,
+            altura=entity.altura,
+            profundidade=entity.profundidade,
+            latest_project=entity.latest_project
         )
 
     def to_entity(self) -> Printer:
@@ -38,4 +48,8 @@ class PrinterModel(BaseModel):
             usuario_id=self.usuario_id,
             filamentos_aceitos=list(self.filamentos_aceitos),
             status=StatusPrinter(self.status),
+            largura=self.largura,
+            altura=self.altura,
+            profundidade=self.profundidade,
+            latest_project=self.latest_project
         )

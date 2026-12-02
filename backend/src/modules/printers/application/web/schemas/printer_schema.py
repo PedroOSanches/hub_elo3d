@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
 
@@ -15,3 +16,9 @@ class PrinterResponseSchema(BaseModel):
     usuario_id: uuid.UUID
     filamentos_aceitos: list[uuid.UUID]
     status: StatusPrinter
+
+    altura: int
+    largura: int
+    profundidade: int
+
+    latest_project: datetime | None

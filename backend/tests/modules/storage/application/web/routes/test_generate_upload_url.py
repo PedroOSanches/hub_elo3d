@@ -29,7 +29,7 @@ def client(access_token):
 def test_generate_upload_url(client: TestClient):
 
     response = client.post(
-        '/api/projects/upload/generate_upload_url',
+        '/api/projects/storage/upload',
         json={
             'project_name': 'teste ortese',
             "files": [
@@ -49,7 +49,7 @@ def test_generate_upload_url(client: TestClient):
 def test_generate_upload_url_mime_type_invalid(client: TestClient):
 
     response = client.post(
-        '/api/projects/upload/generate_upload_url',
+        '/api/projects/storage/upload',
         json={
             'project_name': 'Teste clear',
             "files": [

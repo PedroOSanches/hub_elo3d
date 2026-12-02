@@ -74,6 +74,9 @@ def printer():
         tecnologia_impressao="FDM",
         usuario_id=uuid7(),
         status=StatusPrinter.DISPONIVEL,
+        largura=100,
+        altura=100,
+        profundidade=100,
     )
     printer.alterar_status(StatusPrinter.EM_USO)
     return printer

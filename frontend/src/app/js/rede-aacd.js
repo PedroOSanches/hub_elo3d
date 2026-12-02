@@ -1,72 +1,4 @@
-
-const parceirosRedeAACD = [
-    {
-        id: "001",
-        nome: "FabLab Mauá",
-        cidade: "São Caetano do Sul - SP",
-        endereco: "Av. Barão de Mauá, 1681, Jardim Pedroso, São Caetano do Sul - SP",
-        anoParceria: 2026,
-        telefone: "(11) 4239-3000",
-        email: "ana.silva@maua.br",
-        impressoras: 8,
-        projetosAtivos: 5,
-        projetos: [
-            { nome: "Órtese de punho", adocao: "24/09/2026", conclusao: "—" },
-            { nome: "Suporte de caneta adaptado", adocao: "09/09/2026", conclusao: "—" },
-            { nome: "Adaptador de colher", adocao: "15/08/2026", conclusao: "22/09/2026" },
-            { nome: "Prótese transtibial", adocao: "12/08/2026", conclusao: "—" }
-        ]
-    },
-    {
-        id: "002",
-        nome: "Laboratório de Impressão ABC",
-        cidade: "São Caetano do Sul - SP",
-        endereco: "São Caetano do Sul - SP",
-        anoParceria: 2026,
-        telefone: "(11) 99999-9999",
-        email: "contato@laboratorioabc.com.br",
-        impressoras: 3,
-        projetosAtivos: 0,
-        projetos: [
-            { nome: "Órtese de joelho", adocao: "10/08/2026", conclusao: "22/08/2026" },
-            { nome: "Adaptador de talher", adocao: "05/09/2026", conclusao: "18/09/2026" }
-        ]
-    },
-    {
-        id: "003",
-        nome: "FabLab Santo André",
-        cidade: "Santo André - SP",
-        endereco: "Santo André - SP",
-        anoParceria: 2026,
-        telefone: "(11) 98888-8888",
-        email: "contato@fablabsantoandre.com.br",
-        impressoras: 6,
-        projetosAtivos: 5,
-        projetos: [
-            { nome: "Prótese de mão", adocao: "14/09/2026", conclusao: "—" },
-            { nome: "Órtese de tornozelo", adocao: "20/09/2026", conclusao: "—" },
-            { nome: "Suporte adaptado", adocao: "25/09/2026", conclusao: "—" }
-        ]
-    },
-    {
-        id: "004",
-        nome: "Centro de Prototipagem Mauá",
-        cidade: "São Bernardo do Campo - SP",
-        endereco: "São Bernardo do Campo - SP",
-        anoParceria: 2026,
-        telefone: "(11) 97777-7777",
-        email: "contato@prototipagemmaua.com.br",
-        impressoras: 5,
-        projetosAtivos: 5,
-        projetos: [
-            { nome: "Órtese de punho", adocao: "01/10/2026", conclusao: "—" },
-            { nome: "Corset toracolombar", adocao: "04/10/2026", conclusao: "—" },
-            { nome: "Adaptador de escova", adocao: "08/10/2026", conclusao: "—" }
-        ]
-    }
-];
-
-window.initRedeAACD = function () {
+window.initRedeAACD = async function () {
     const pagina = document.querySelector(".rede-aacd");
     const lista = document.getElementById("rede-lista-parceiros");
     const busca = document.getElementById("rede-busca");
@@ -76,6 +8,7 @@ window.initRedeAACD = function () {
     if (!pagina || !lista || !busca || !vazio || !modal) return;
 
     if (pagina.dataset.inicializada === "true") return;
+    const parceirosRedeAACD = await rede();
     pagina.dataset.inicializada = "true";
 
     const conteudoModal = modal.querySelector(".rede-aacd-modal__content");

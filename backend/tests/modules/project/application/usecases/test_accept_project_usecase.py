@@ -49,6 +49,9 @@ def test_accept_project_successfully():
         tecnologia_impressao="FDM",
         usuario_id=user_id,
         status=StatusPrinter.DISPONIVEL,
+        largura=100,
+        altura=100,
+        profundidade=100,
     )
 
     project_repository.get_project.return_value = project
@@ -105,6 +108,9 @@ def test_cannot_accept_project_with_unavailable_printer(status):
         tecnologia_impressao="FDM",
         usuario_id=uuid4(),
         status=status,
+        largura=100,
+        altura=100,
+        profundidade=100,
     )
 
     project_repository.get_project.return_value = project
@@ -152,6 +158,9 @@ def test_cannot_accept_printer_owned_by_another_user():
         tecnologia_impressao="FDM",
         usuario_id=uuid4(),
         status=StatusPrinter.DISPONIVEL,
+        largura=100,
+        altura=100,
+        profundidade=100,
     )
 
     project_repository.get_project.return_value = project

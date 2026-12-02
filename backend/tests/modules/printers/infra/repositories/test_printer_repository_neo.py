@@ -56,6 +56,9 @@ def make_printer(**kw) -> Printer:
         tecnologia_impressao="FDM",
         usuario_id=uuid7(),
         filamentos_aceitos=[uuid7()],
+        altura=100,
+        largura=100,
+        profundidade=100,
     )
     data.update(kw)
     return Printer(**data)
@@ -69,6 +72,9 @@ def row(printer: Printer) -> dict:
             "modelo": printer.modelo,
             "tecnologia_impressao": printer.tecnologia_impressao,
             "status": printer.status.value,
+            "altura": printer.altura,
+            "largura": printer.largura,
+            "profundidade": printer.profundidade,
         },
         "user_id": str(printer.usuario_id),
         "filament_ids": [str(f) for f in printer.filamentos_aceitos],

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
 
 from src.modules.printers.application.controllers.create_printer_controller import (
     CreatePrinterController,
@@ -34,8 +34,9 @@ def get_create_printer_dependencies() -> CreatePrinterController:
     response_model=PrinterResponseSchema,
 )
 async def create_printer(
-    request: CreatePrinterRequestSchema,
+    request: Request,
+    body: CreatePrinterRequestSchema,
     controller: CreatePrinterController = Depends(get_create_printer_dependencies),
 ):
-
-    return controller(request)
+    user_id = request.state.current_user['user_id']
+    return controller(body, user_id)

@@ -32,6 +32,11 @@ async function initPerfilParceiro() {
         const field = element.dataset.profileField;
         element.textContent = values[field] || 'Não informado';
     });
+    document.getElementById('security-user-name').textContent =
+        user.name || user.email || '—';
+    document.getElementById('security-user-email').textContent =
+        user.email || '—';
+    await window.initPasswordModal(sessionUser.user_id);
 
     const valoresContato = document
         .querySelector('section[aria-labelledby="titulo-contato"]')
@@ -65,9 +70,10 @@ async function initPerfilParceiro() {
 
     const showUpdateError = (error) => {
         console.error(error);
-        window.alert(error instanceof Error
-            ? error.message
-            : 'Não foi possível atualizar o perfil.');
+        window.showToast(
+            window.getToastErrorMessage(error, 'Não foi possível atualizar o perfil.'),
+            'error'
+        );
     };
 
     const contactResponse = await fetch('pages/components/contato-modal.html');
@@ -93,7 +99,7 @@ async function initPerfilParceiro() {
     formContato.email.disabled = true;
     modalContato.querySelector('[data-email-bloqueado]').addEventListener(
         'click',
-        () => window.alert('O e-mail não pode ser alterado.')
+        () => window.showToast('O e-mail não pode ser alterado.', 'info')
     );
 
     document.querySelector('[data-open-contato]').addEventListener('click', () => {
@@ -114,6 +120,7 @@ async function initPerfilParceiro() {
             valoresContato[1].textContent = originalEmail;
             valoresContato[2].textContent = updatedUser.phone;
             modalContato.close();
+            window.showToast('Dados de contato atualizados.');
         } catch (error) {
             showUpdateError(error);
         }
@@ -198,6 +205,7 @@ async function initPerfilParceiro() {
             valoresEndereco[2].textContent =
                 `${updatedAddress.city} - ${updatedAddress.state}`;
             modalEndereco.close();
+            window.showToast('Endereço atualizado.');
         } catch (error) {
             showUpdateError(error);
         }

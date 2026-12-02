@@ -27,6 +27,9 @@
   font-size: .72rem;
 }
 
+.row--no-detail {
+  grid-template-columns: 22% 22% 16% 40%;
+}
 
 .row--compact > div {
   padding: 0 12px;
@@ -64,6 +67,34 @@
   cursor: pointer;
 }
 
+.project-detail-link.is-loading {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  font-size: 0;
+  cursor: wait;
+}
+
+.project-detail-link.is-loading::after {
+  position: absolute;
+  inset: 0;
+  width: 19px;
+  height: 19px;
+  margin: auto;
+  border: 2px solid rgb(185 0 60 / 20%);
+  border-top-color: #b9003c;
+  border-radius: 50%;
+  content: "";
+  animation: project-detail-spin 0.75s linear infinite;
+}
+
+@keyframes project-detail-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-detail-link.is-loading::after {
+    animation: none;
 @media (max-width: 800px) {
   :host(:not([compact])) {
     display: block;

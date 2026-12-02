@@ -57,6 +57,20 @@ function normalizaTelefone(telefone) {
     return `+55${number}`;
 }
 
+function validarRequisitosSenha(senha) {
+  const requisitos = [
+    [senha.length >= 8, 'ao menos 8 caracteres'],
+    [/[a-z]/.test(senha), 'uma letra minúscula'],
+    [/[A-Z]/.test(senha), 'uma letra maiúscula'],
+    [/\d/.test(senha), 'um número'],
+    [/[@$!%*?&]/.test(senha), 'um caractere especial entre @$!%*?&'],
+  ];
+
+  return requisitos
+    .filter(([atendido]) => !atendido)
+    .map(([, descricao]) => descricao);
+}
+
 async function parseApiResponse(response, successMessage) {
   const body = await response.json().catch(() => ({}));
 
@@ -119,11 +133,13 @@ function initLoginPage() {
       return await callback();
     } catch (error) {
       console.error(error);
+      const errorMessage = error instanceof Error && error.message
+        ? error.message
+        : 'Não foi possível concluir. Tente novamente.';
+      window.showToast(errorMessage, 'error');
       mensagem(
         form,
-        error instanceof Error && error.message
-          ? error.message
-          : 'Não foi possível concluir. Tente novamente.'
+        errorMessage
       );
       return null;
     } finally {
@@ -137,13 +153,26 @@ function initLoginPage() {
     if (!valido(formLogin)) return;
     const resposta = await enviando(formLogin, () => api.login(dadosDo(formLogin)));
     if (resposta) {
-      const usuario = await api.getUser();
+      let usuario;
+      try {
+        usuario = await api.getUser();
+      } catch (error) {
+        const errorMessage = error instanceof Error
+          ? error.message
+          : 'Não foi possível carregar os dados do usuário.';
+        console.error(error);
+        window.showToast(errorMessage, 'error');
+        mensagem(formLogin, errorMessage);
+        return;
+      }
+
       const role = usuario.role || resposta.role;
 
       if (role) {
         localStorage.setItem("elo3d-role", role);
       }
       mensagem(formLogin, resposta.mensagem, resposta.ok);
+      window.showToast(resposta.mensagem || 'Usuário logado com sucesso.');
       window.history.pushState({}, '', '/dashboard');
       window.dispatchEvent(new PopStateEvent('popstate'));
     }
@@ -159,6 +188,16 @@ function initLoginPage() {
     if (dados.senha !== dados.confirma) {
       mensagem(formParceiro, 'As senhas não conferem.');
       document.getElementById('cad-confirma').focus();
+      return;
+    }
+
+    const requisitosPendentes = validarRequisitosSenha(dados.senha);
+    if (requisitosPendentes.length) {
+      mensagem(
+        formParceiro,
+        `A senha precisa ter ${requisitosPendentes.join(', ')}.`
+      );
+      document.getElementById('cad-senha').focus();
       return;
     }
 
@@ -199,6 +238,7 @@ function initLoginPage() {
     const resposta = await enviando(formInstituicao, () => api.cadastrar({ ...parceiro, ...dadosDo(formInstituicao) }));
     if (resposta) {
       mensagem(formInstituicao, resposta.mensagem, resposta.ok);
+      window.showToast(resposta.mensagem || 'Cadastro realizado com sucesso.');
       window.history.pushState({}, '', '/login');
       window.dispatchEvent(new PopStateEvent('popstate'));
     }

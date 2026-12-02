@@ -3,5 +3,5 @@ from enum import StrEnum
 
 class StatusPrinter(StrEnum):
     DISPONIVEL = "disponivel"
-    EM_USO = "em uso"
+    EM_USO = "em_uso"
     INATIVA = "inativa"

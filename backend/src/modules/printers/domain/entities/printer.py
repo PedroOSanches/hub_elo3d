@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID, uuid7
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -15,6 +16,13 @@ class Printer(BaseModel):
     usuario_id: UUID 
     filamentos_aceitos: list[UUID] = Field(default_factory=list)
     status: StatusPrinter = StatusPrinter.DISPONIVEL
+
+    largura: int
+    altura: int
+    profundidade: int
+    latest_project: datetime | None = Field(
+        default=None
+    )
 
     @field_validator("filamentos_aceitos")
     @classmethod

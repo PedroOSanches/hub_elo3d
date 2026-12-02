@@ -1,10 +1,22 @@
 class ProjectSummaryCard extends HTMLElement {
+  static get observedAttributes() {
+    return ['value', 'label', 'variant', 'icon'];
+  }
+
   constructor() {
     super();
     this.attachShadow({ mode: 'open' });
   }
 
   connectedCallback() {
+    this.render();
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue !== newValue && this.isConnected) this.render();
+  }
+
+  render() {
     const variant = this.getAttribute('variant') || 'total';
     const value = this.getAttribute('value') || '0';
     const label = this.getAttribute('label') || '';

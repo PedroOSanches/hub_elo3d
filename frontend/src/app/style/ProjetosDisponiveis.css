@@ -575,18 +575,36 @@ tbody tr:last-child td {
     overflow-wrap: anywhere;
 }
 
+.modal_lista-arquivos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 220px;
+    margin-top: 28px;
+    overflow-y: auto;
+}
+
+select#modal-impressora {
+    padding: 5px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+}
+
 .modal_download {
     display: flex;
     align-items: center;
     gap: 12px;
     min-width: 0;
-    margin-top: 28px;
+    margin-top: 0;
     padding: 14px;
     border: 1px solid #E5C5BF;
     border-radius: 12px;
     background: #FFFCF9;
     color: #242424;
+    font: inherit;
+    text-align: left;
     text-decoration: none;
+    cursor: pointer;
     transition: border-color .2s, background-color .2s;
 }
 
@@ -679,6 +697,35 @@ tbody tr:last-child td {
     background: #980030;
 }
 
+.modal_aceitar.is-loading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: wait;
+}
+
+.modal_aceitar.is-loading::before {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgb(255 255 255 / 45%);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    content: "";
+    animation: aceitar-projeto-spin 0.75s linear infinite;
+}
+
+@keyframes aceitar-projeto-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal_aceitar.is-loading::before {
+        animation: none;
+    }
+}
 
 @media (max-width: 780px) {
     .modal {

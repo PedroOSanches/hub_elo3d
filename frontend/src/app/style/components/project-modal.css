@@ -612,3 +612,33 @@ body.modal-open {
     flex: 1 1 8px;
   }
 }
+
+.project-modal__file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button.project-modal__file-link {
+  appearance: none;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.project-modal__file-link:hover {
+  filter: brightness(0.98);
+}
+
+button.project-modal__file-link:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.project-modal__files-empty {
+  margin: 0;
+  color: #8a7a72;
+  font-size: 14px;
+}

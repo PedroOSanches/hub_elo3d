@@ -46,6 +46,10 @@ def create_printer(repo, user_id=None, apelido="AD5X 1"):
         tecnologia_impressao="FDM",
         usuario_id=user_id or uuid4(),
         filamentos_aceitos=[],
+        status=StatusPrinter.DISPONIVEL,
+        altura=100,
+        largura=100,
+        profundidade=100,
     )
 
 
@@ -68,6 +72,10 @@ class TestCreatePrinterUsecase:
                 tecnologia_impressao="FDM",
                 usuario_id=uuid4(),
                 filamentos_aceitos=[],
+                status=StatusPrinter.DISPONIVEL,
+                altura=100,
+                largura=100,
+                profundidade=100,
             )
 
         assert repo.get_all_printers() == []

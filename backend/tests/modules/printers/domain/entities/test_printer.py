@@ -13,6 +13,9 @@ def make_printer(**kwargs) -> Printer:
         "modelo": "Flashforge AD5X",
         "tecnologia_impressao": "FDM",
         "usuario_id": uuid4(),
+        "altura": 100,
+        "largura": 100,
+        "profundidade": 100,
     }
     data.update(kwargs)
     return Printer(**data)

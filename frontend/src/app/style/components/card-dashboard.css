@@ -45,6 +45,12 @@
   scrollbar-width: thin;
   scrollbar-color: #a00037 transparent;
 }
+.empty-state {
+  margin: 14px 0;
+  color: #5f5a53;
+  font-size: 0.8rem;
+  text-align: center;
+}
 .card-inner::-webkit-scrollbar {
   width: 6px;
 }

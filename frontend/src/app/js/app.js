@@ -2,6 +2,24 @@ const app = document.getElementById("app");
 const ROUTER_API_BASE_URL = window.ENV.API_BASE_URL;
 let refreshPromise = null;
 let sessionRedirectInProgress = false;
+let routeLoadingCount = 0;
+
+function beginRouteLoading() {
+  routeLoadingCount += 1;
+  const loader = document.getElementById("route-loading");
+  if (!loader) return;
+  loader.hidden = false;
+  loader.setAttribute("aria-busy", "true");
+}
+
+function endRouteLoading() {
+  routeLoadingCount = Math.max(0, routeLoadingCount - 1);
+  if (routeLoadingCount > 0) return;
+  const loader = document.getElementById("route-loading");
+  if (!loader) return;
+  loader.hidden = true;
+  loader.setAttribute("aria-busy", "false");
+}
 
 const routes = {
   "/": {
@@ -58,19 +76,19 @@ const routes = {
   "/projetos-disponiveis": {
     page: "pages/ProjetosDisponiveis.html",
     title: "Projetos Disponíveis - Elo3D",
-    style: "style/ProjetosDisponiveis.css",
+    style: "style/ProjetosDisponiveis.css?v=2",
     background: "#F6F0E4",
   },
   "/dashboard-aacd": {
     page: "pages/dashboard-aacd.html",
     title: "Dashboard AACD - Elo3D Hub",
-    style: "style/dashboard-aacd.css",
+    style: "style/dashboard-aacd.css?v=1",
     background: "#F4F0E5",
   },
   "/dashboard-parceiro": {
     page: "pages/dashboard-parceiro.html",
     title: "Dashboard - Elo3D Hub",
-    style: "style/dashboard-parceiro.css?v=3",
+    style: "style/dashboard-parceiro.css?v=6",
     background: "#F4F0E5",
   },
   "/perfil": {
@@ -110,6 +128,10 @@ const routes = {
     background: "#F4F0E5",
   },
 };
+const api_router = axios.create({
+  baseURL: ROUTER_API_BASE_URL,
+  withCredentials: true,
+});
 
 const publicRoutes = new Set([
   "/",
@@ -121,7 +143,7 @@ const publicRoutes = new Set([
   "/cadastro/instituicao",
 ]);
 const protectedRoutes = new Set(
-  Object.keys(routes).filter((route) => !publicRoutes.has(route))
+  Object.keys(routes).filter((route) => !publicRoutes.has(route)),
 );
 protectedRoutes.add("/dashboard");
 
@@ -211,10 +233,7 @@ function showAuthMessage(title, text) {
 function handleExpiredSession() {
   localStorage.removeItem("elo3d-user");
   localStorage.removeItem("elo3d-role");
-  showAuthMessage(
-    "Sessão expirada",
-    "Faça login novamente para continuar."
-  );
+  showAuthMessage("Sessão expirada", "Faça login novamente para continuar.");
 
   if (!publicRoutes.has(getCurrentRoute()) && !sessionRedirectInProgress) {
     sessionRedirectInProgress = true;
@@ -223,7 +242,7 @@ function handleExpiredSession() {
       sessionRedirectInProgress = false;
       showAuthMessage(
         "Sessão expirada",
-        "Faça login novamente para continuar."
+        "Faça login novamente para continuar.",
       );
     });
   }
@@ -252,6 +271,7 @@ async function apiFetch(url, options = {}) {
   const { retryOnUnauthorized = true, ...requestOptions } = options;
   const response = await fetch(url, {
     ...requestOptions,
+    cache: requestOptions.cache ?? "no-store",
     credentials: "include",
   });
 
@@ -285,7 +305,7 @@ async function ensureAuthenticated() {
   if (!response.ok) {
     if (response.status !== 401) {
       console.error(
-        `Não foi possível validar a sessão. Status: ${response.status}`
+        `Não foi possível validar a sessão. Status: ${response.status}`,
       );
     }
     return false;
@@ -302,7 +322,7 @@ async function ensureAuthenticated() {
 function showLoginRequiredMessage() {
   showAuthMessage(
     "Acesso restrito",
-    "Você precisa estar logado para acessar esta página."
+    "Você precisa estar logado para acessar esta página.",
   );
 }
 
@@ -320,30 +340,155 @@ function loadRouteStyle(stylePath) {
   document.head.appendChild(style);
 }
 
+async function getDashboardData(endpoint, label, emptyOnNotFound = false) {
+  const response = await window.apiFetch(`${ROUTER_API_BASE_URL}${endpoint}`);
+
+  if (emptyOnNotFound && response.status === 404) {
+    return [];
+  }
+
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail = Array.isArray(body?.detail)
+      ? body.detail.map((item) => item.msg).join(" ")
+      : body?.detail || body?.message;
+    throw new Error(detail || `Não foi possível carregar ${label}.`);
+  }
+
+  if (body === null) {
+    throw new Error(`A API retornou uma resposta inválida para ${label}.`);
+  }
+
+  return body;
+}
+
+window.getDashboardData = getDashboardData;
+
+function getCurrentProjectStatus(project) {
+  const statuses = Object.entries(project.order_status || {});
+  if (!statuses.length) {
+    return "waiting_for_partner";
+  }
+
+  return statuses.reduce((latest, current) =>
+    Date.parse(current[1]) > Date.parse(latest[1]) ? current : latest,
+  )[0];
+}
+
+function formatDashboardDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(
+    String(value || "").slice(0, 10),
+  );
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : "—";
+}
+
 window.initDashboardParceiro = async function () {
   await customElements.whenDefined("card-dashboard");
 
-  const impressoras = [
-    { nome: "Nome da impressora", status: "Em produção" },
-    { nome: "Nome da impressora", status: "Pausa" },
-    { nome: "Nome da impressora", status: "Pausa" },
-    { nome: "Nome da impressora", status: "Online" },
-  ];
+  const sessionUser = await getDashboardData("/auth/me", "a sessão");
+  if (!sessionUser?.user_id) {
+    throw new Error("A sessão não retornou o identificador do usuário.");
+  }
 
-  const prazos = [
-    { badgeText: "3/10", nome: "Nome do projeto", status: "Em produção" },
-    { badgeText: "4/10", nome: "Nome do projeto", status: "Finalizada" },
-    { badgeText: "4/10", nome: "Nome do projeto", status: "Finalizada" },
-  ];
+  const userId = encodeURIComponent(sessionUser.user_id);
+  const [user, projects, printers, availableProjects] = await Promise.all([
+    getDashboardData(`/user/get_user/${userId}`, "o perfil do parceiro"),
+    getDashboardData("/projects/get_all", "os projetos do parceiro"),
+    getDashboardData("/printer/list", "as impressoras do parceiro"),
+    getDashboardData(
+      "/projects/available_projects",
+      "os projetos disponíveis",
+      true,
+    ),
+  ]);
 
-  const compImpressoras = document.getElementById("card-impressoras");
-  const compPrazos = document.getElementById("card-prazos");
+  const currentStatus = (project) => getCurrentProjectStatus(project);
+  const inProgressCount = projects.filter((project) =>
+    ["received", "in_progress"].includes(currentStatus(project)),
+  ).length;
+  const completedCount = projects.filter((project) =>
+    ["finalized", "delivered"].includes(currentStatus(project)),
+  ).length;
+  const activePrintersCount = printers.filter(
+    (printer) => printer.status !== "inativa",
+  ).length;
 
-  if (compImpressoras) compImpressoras.setItems(impressoras);
-  if (compPrazos) compPrazos.setItems(prazos);
+  document.getElementById("partner-name").textContent = user.name || "Parceiro";
+  document.getElementById("partner-in-progress-count").textContent =
+    inProgressCount;
+  document.getElementById("partner-completed-count").textContent =
+    completedCount;
+  document.getElementById("partner-available-count").textContent =
+    availableProjects.length;
+  document.getElementById("partner-active-printers-count").textContent =
+    activePrintersCount;
+
+  const printersById = new Map(
+    printers.map((printer) => [String(printer.id), printer]),
+  );
+  const statusLabels = {
+    waiting_for_partner: { className: "waiting", label: "Aguardando parceiro" },
+    received: { className: "progress", label: "Recebido" },
+    in_progress: { className: "progress", label: "Em produção" },
+    finalized: { className: "done", label: "Finalizado" },
+    delivered: { className: "done", label: "Entregue" },
+  };
+  const projectList = document.getElementById("partner-project-list");
+  projectList.replaceChildren();
+
+  if (!projects.length) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "partner-project-empty";
+    emptyMessage.textContent = "Nenhum projeto associado às suas impressoras.";
+    projectList.append(emptyMessage);
+  } else {
+    const sortedProjects = [...projects].sort(
+      (left, right) => Date.parse(left.date_end) - Date.parse(right.date_end),
+    );
+
+    sortedProjects.forEach((project) => {
+      const currentProjectStatus = currentStatus(project);
+      const status = statusLabels[currentProjectStatus] || {
+        className: "waiting",
+        label: currentProjectStatus,
+      };
+      const printer = printersById.get(String(project.printer_id));
+      const row = document.createElement("project-row");
+
+      row.setAttribute("name", project.title || "Projeto");
+      row.setAttribute("printer", printer?.apelido || "—");
+      row.setAttribute("status", status.className);
+      row.setAttribute("status-label", status.label);
+      row.setAttribute("due-date", formatDashboardDate(project.date_end));
+      row.setAttribute("hide-detail", "");
+      projectList.append(row);
+    });
+  }
+
+  const printerStatusLabels = {
+    disponivel: "Online",
+    em_uso: "Em produção",
+    inativa: "Pausa",
+  };
+  const printerCard = document.getElementById("card-impressoras");
+  printerCard?.setItems(
+    printers.map((printer) => ({
+      nome: printer.apelido,
+      status: printerStatusLabels[printer.status] || printer.status,
+    })),
+  );
 };
 
 async function renderRoute() {
+  beginRouteLoading();
+  try {
+    await renderRouteContent();
+  } finally {
+    endRouteLoading();
+  }
+}
+
+async function renderRouteContent() {
   const currentRoute = getCurrentRoute();
 
   if (protectedRoutes.has(currentRoute) && !(await ensureAuthenticated())) {
@@ -383,7 +528,7 @@ async function renderRoute() {
     }
 
     if (route.page === "pages/perfil-hospital.html") {
-      window.initPerfilHospital?.();
+      await window.initPerfilHospital?.();
     }
 
     if (route.page === "pages/gerenciamento.html") {
@@ -412,20 +557,20 @@ async function renderRoute() {
     }
 
     if (route.page === "pages/dashboard-aacd.html") {
-      window.initDashboardAACD?.();
+      await window.initDashboardAACD?.();
     }
 
     if (route.page === "pages/dashboard-parceiro.html") {
-      window.initDashboardParceiro?.();
+      await window.initDashboardParceiro?.();
       await window.initProjectsPage?.();
     }
 
     if (route.page === "pages/projetos-aacd.html") {
-      window.initProjetosAACD?.();
+      await window.initProjetosAACD?.();
     }
 
     if (route.page === "pages/rede-aacd.html") {
-      window.initRedeAACD?.();
+      await window.initRedeAACD?.();
     }
   } catch (error) {
     console.error(error);
@@ -465,6 +610,7 @@ document.addEventListener("click", async (event) => {
 });
 
 async function logout() {
+  let logoutSucceeded = false;
   try {
     const response = await fetch(`${ROUTER_API_BASE_URL}/auth/logout`, {
       method: "POST",
@@ -474,15 +620,25 @@ async function logout() {
     if (!response.ok) {
       throw new Error("A API não conseguiu encerrar a sessão.");
     }
+    logoutSucceeded = true;
   } catch (error) {
     console.error("Não foi possível fazer logout:", error);
+    window.showToast(
+      error instanceof Error ? error.message : "Não foi possível encerrar a sessão.",
+      "error",
+    );
   } finally {
     localStorage.removeItem("elo3d-user");
     localStorage.removeItem("elo3d-role");
+    if (logoutSucceeded) {
+      window.showToast("Você saiu da sua conta.");
+    }
     window.history.pushState({}, "", "/");
     await renderRoute();
   }
 }
+
+
 
 document.addEventListener("app-logout", logout);
 document.addEventListener("click", (event) => {

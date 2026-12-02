@@ -29,10 +29,18 @@ class Environments:
         self.neo_pass = os.environ.get("NEO_PASS", '')
         self.neo_database = os.environ.get("NEO_DATABASE")
 
-        self.aws_access_key_id = os.environ.get("ELOHUB_AWS_ACCESS_KEY_ID", "")
-        self.aws_secret_access_key = os.environ.get("ELOHUB_AWS_SECRET_ACCESS_KEY", "")
-        self.aws_default_region = os.environ.get("ELOHUB_AWS_DEFAULT_REGION", "us-east-1")
-        self.aws_s3_bucket_name = os.environ.get("ELOHUB_AWS_S3_BUCKET_NAME", "")
+        self.aws_access_key_id = os.environ.get(
+            "ELOHUB_AWS_ACCESS_KEY_ID", ""
+            )
+        self.aws_secret_access_key = os.environ.get(
+            "ELOHUB_AWS_SECRET_ACCESS_KEY", "")
+
+        self.aws_default_region = os.environ.get(
+            "ELOHUB_AWS_DEFAULT_REGION", "us-east-1"
+            )
+        self.aws_s3_bucket_name = os.environ.get(
+            "ELOHUB_AWS_S3_BUCKET_NAME", ""
+            )
 
         self.jwt_secret: str = os.environ.get("JWT_SECRET", '')
 
